@@ -6,6 +6,8 @@ before a file is moved, and favorites, collections and attribution follow
 the copy that stays. Nothing is ever deleted outright.
 """
 
+import logging
+import sqlite3
 import threading
 from collections.abc import Callable, Collection, Iterable
 from dataclasses import dataclass
@@ -14,6 +16,8 @@ from pathlib import Path
 from .database import connect
 from .hashing import HashCancelled, content_sha256
 from .library_repository import LibraryRepository
+
+log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,6 +77,9 @@ def remove_copies(
         repository = LibraryRepository(connection)
         for copy in copies:
             try:
+                if not copy.kept.is_file():
+                    failed.append(copy.path)  # The copy meant to stay is gone.
+                    continue
                 if copy.kept not in hashes:
                     hashes[copy.kept] = content_sha256(copy.kept, cancel)
                 if (
@@ -87,7 +94,11 @@ def remove_copies(
             except OSError:
                 failed.append(copy.path)
                 continue
-            repository.replace_path(copy.path, copy.kept)
+            try:
+                repository.replace_path(copy.path, copy.kept)
+            except sqlite3.Error:
+                # Already in the trash: the next indexing drops its old entry.
+                log.warning("Could not move the library entry of %s", copy.path)
             removed += 1
             freed += copy.file_size
     finally:

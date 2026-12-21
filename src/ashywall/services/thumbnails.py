@@ -164,7 +164,9 @@ class ThumbnailCache(CacheDirectory):
             return target
         data = render_scaled_jpeg(image_path, THUMBNAIL_SIZE, quality=85)
         target.parent.mkdir(parents=True, exist_ok=True)
-        descriptor, temporary = tempfile.mkstemp(dir=target.parent, suffix=".part")
+        descriptor, temporary = tempfile.mkstemp(
+            dir=target.parent, prefix=".", suffix=".part"
+        )
         try:
             with os.fdopen(descriptor, "wb") as handle:
                 handle.write(data)

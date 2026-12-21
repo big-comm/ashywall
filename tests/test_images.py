@@ -52,7 +52,7 @@ def test_disallowed_format_is_rejected(tmp_path: Path) -> None:
 def test_pixel_limit_is_checked_before_decoding(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    path = make_image(tmp_path / "big.png", (200, 200))
+    path = make_image(tmp_path / "big.jpg", (200, 200))
     monkeypatch.setattr(image_probe, "MAX_PIXELS", 199 * 199)
     with pytest.raises(ImageProbeError, match="Unsupported image size"):
         probe_image(path)
@@ -150,3 +150,40 @@ def test_package_licenses_are_read_as_declared() -> None:
     assert parse_licenses("Name : x\n") == ()
     assert PACKAGE_NAME.match("comm-wallpapers-gnome")
     assert not PACKAGE_NAME.match("../etc")
+
+
+def _png_header_claiming(path: Path, size: tuple[int, int]) -> Path:
+    """A tiny PNG whose header announces ``size``: only the header is ever read."""
+    import struct
+    import zlib
+
+    make_image(path, (8, 8))
+    data = bytearray(path.read_bytes())
+    ihdr = bytes(data[12:16]) + struct.pack(">II", *size) + bytes(data[24:29])
+    data[16:24] = struct.pack(">II", *size)
+    data[29:33] = struct.pack(">I", zlib.crc32(ihdr))
+    path.write_bytes(bytes(data))
+    return path
+
+
+def test_formats_decoded_whole_have_a_lower_pixel_limit(tmp_path: Path) -> None:
+    huge = _png_header_claiming(tmp_path / "huge.png", (10000, 7000))
+    with pytest.raises(ImageProbeError, match="Unsupported image size"):
+        probe_image(huge)
+    assert probe_image(_png_header_claiming(tmp_path / "8k.png", (7680, 4320)))
+
+
+def test_jpeg_keeps_the_larger_limit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = make_image(tmp_path / "wide.jpg", (300, 200))
+    monkeypatch.setattr(image_probe, "MAX_UNSCALED_PIXELS", 100)
+    assert probe_image(path).width == 300
+    with pytest.raises(ImageProbeError):
+        probe_image(make_image(tmp_path / "wide.png", (300, 200)))
+
+
+def test_memory_can_be_released_at_any_time() -> None:
+    from ashywall.ui.background_tasks import release_memory
+
+    release_memory()

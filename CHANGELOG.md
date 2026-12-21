@@ -7,6 +7,17 @@
 - Remove Duplicates, in the main menu, moves identical copies in personal
   folders and downloads to the trash and keeps favorites, collections and
   credits.
+- Memory used by full-screen pictures goes back to the system when the
+  viewer closes. Going back to the previous picture no longer decodes it
+  again, and a decode finishing after the viewer closed stops there.
+- PNG, WebP, AVIF and other formats decoded at full size are limited to
+  64 megapixels; JPEG keeps the larger limit.
+- A full disk or an unreadable cache no longer marks a wallpaper as invalid;
+  only a picture that cannot be decoded is.
+- Downloading a picture whose full resolution was already loaded no longer
+  leaves a second copy in the cache.
+- Duplicate removal skips a copy whose kept file disappeared, and a busy
+  library database no longer stops the batch.
 
 - The interface is available in the 29 BigCommunity languages. Catalogs
   follow each language's GNOME terminology and plural rules; the desktop

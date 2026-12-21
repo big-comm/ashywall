@@ -23,7 +23,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
 from ..i18n import _
 from ..services.thumbnails import decode_for_display
-from .background_tasks import BackgroundRunner
+from .background_tasks import BackgroundRunner, release_memory
 from .detail_widgets import apply_button
 from .entry_navigator import arrow_step, step_button
 
@@ -67,6 +67,11 @@ class ViewMode(StrEnum):
     ACTUAL = "actual"
 
 
+def _release_memory_once() -> bool:
+    release_memory()
+    return GLib.SOURCE_REMOVE
+
+
 def load_full_texture(path: Path) -> Gdk.Texture:
     image = decode_for_display(path)
     return Gdk.MemoryTexture.new(
@@ -103,8 +108,10 @@ class ImageViewer(Adw.Window):
         self._direction = 1
         self._cancel_fetch: threading.Event | None = None
         self._fetch_source: int | None = None
-        # The neighbor decoded ahead of time.
+        # The neighbor decoded ahead of time, and the picture just left.
         self._ready: tuple[Path, Gdk.Texture] | None = None
+        self._behind: tuple[Path, Gdk.Texture] | None = None
+        self._shown_path: Path | None = None
         self._ahead: Future[None] | None = None
         # These describe the texture on screen, which changes after loading.
         self._width = image.width
@@ -327,12 +334,13 @@ class ImageViewer(Adw.Window):
             self._fetch_source = GLib.timeout_add(FETCH_DELAY_MS, self._fetch, image)
 
     def _load(self, image: ViewerImage, path: Path) -> None:
-        if self._ready is not None and self._ready[0] == path:
-            self._on_loaded(image, self._ready[1])
-            return
+        for decoded in (self._ready, self._behind):
+            if decoded is not None and decoded[0] == path:
+                self._on_loaded(image, decoded[1], path=path)
+                return
         self._pending = self._runner.submit(
             lambda: load_full_texture(path),
-            lambda texture: self._on_loaded(image, texture),
+            lambda texture: self._on_loaded(image, texture, path=path),
             lambda error: self._on_failed(image, error),
         )
 
@@ -355,6 +363,9 @@ class ImageViewer(Adw.Window):
         if following is None or following.path is None:
             return
         path = following.path
+        if self._behind is not None and self._behind[0] == path:
+            self._ready = self._behind  # Turning back: already decoded.
+            return
 
         def keep(texture: Gdk.Texture) -> None:
             # Late results for a neighbor already left behind are dropped.
@@ -385,10 +396,22 @@ class ImageViewer(Adw.Window):
     # Loading ---------------------------------------------------------------
 
     def _on_loaded(
-        self, image: ViewerImage, texture: Gdk.Texture, reduced: bool = False
+        self,
+        image: ViewerImage,
+        texture: Gdk.Texture,
+        reduced: bool = False,
+        path: Path | None = None,
     ) -> None:
         if image is not self._image or (reduced and self._shown is image):
             return
+        if not reduced:
+            if (
+                self._texture is not None
+                and not self._reduced
+                and self._shown_path not in (None, path)
+            ):
+                self._behind = (self._shown_path, self._texture)
+            self._shown_path = path
         self._shown = image
         self._pending = None
         self._error.set_visible(False)
@@ -424,8 +447,11 @@ class ImageViewer(Adw.Window):
             self._hide_source = None
         # Drop the full-size texture right away instead of waiting for collection.
         self._picture.set_paintable(None)
-        self._texture = self._ready = None
+        self._texture = self._ready = self._behind = None
+        # A decode still running finds no image to show and stops there.
+        self._image = None
         self._source.closed()
+        GLib.timeout_add(500, _release_memory_once)
         return False
 
     # Modes -----------------------------------------------------------------

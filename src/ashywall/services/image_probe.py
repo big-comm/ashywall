@@ -15,6 +15,9 @@ IMAGE_EXTENSIONS: frozenset[str] = frozenset(
 MAX_FILE_SIZE = 512 * 1024 * 1024
 # 16384 x 16384. Checked against the header before any pixel is decoded.
 MAX_PIXELS = 16384 * 16384
+# Only JPEG can be decoded straight at a reduced size; other formats are decoded
+# whole first, so they are held to about 8K x 8K (some 250 MB as RGBA).
+MAX_UNSCALED_PIXELS = 64_000_000
 
 # Pillow's own check only warns below 2x its limit; ours (above) is strict and
 # runs on the header, so Pillow's global check is redundant.
@@ -63,7 +66,8 @@ def open_image(path: Path) -> Image.Image:
     except (UnidentifiedImageError, OSError, ValueError, SyntaxError) as error:
         raise ImageProbeError(f"Unreadable image: {error}") from error
     width, height = image.size
-    if width <= 0 or height <= 0 or width * height > MAX_PIXELS:
+    limit = MAX_PIXELS if image.format == "JPEG" else MAX_UNSCALED_PIXELS
+    if width <= 0 or height <= 0 or width * height > limit:
         image.close()
         raise ImageProbeError(f"Unsupported image size {width}x{height}")
     return image

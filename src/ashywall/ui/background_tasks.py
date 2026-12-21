@@ -1,5 +1,7 @@
 """Run blocking work off the main loop and deliver results on it."""
 
+import ctypes
+import ctypes.util
 import logging
 from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
@@ -9,6 +11,23 @@ from gi.repository import GLib
 
 ResultT = TypeVar("ResultT")
 log = logging.getLogger(__name__)
+
+
+_libc_name = ctypes.util.find_library("c")
+try:
+    _malloc_trim = ctypes.CDLL(_libc_name).malloc_trim if _libc_name else None
+except (OSError, AttributeError):  # Not glibc.
+    _malloc_trim = None
+
+
+def release_memory() -> None:
+    """Return freed heap pages to the system after large images were decoded.
+
+    glibc keeps them in per-thread arenas otherwise, so the process stays
+    hundreds of megabytes larger than what it uses.
+    """
+    if _malloc_trim is not None:
+        _malloc_trim(0)
 
 
 def run_on_main(callback: Callable[..., Any], *args: Any) -> None:

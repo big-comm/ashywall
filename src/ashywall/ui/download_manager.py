@@ -91,16 +91,21 @@ class DownloadManager:
                 run_on_main(self._notify_progress, key, received, total)
 
         def work() -> Path:
-            return download_original(
+            # A full-resolution preview already fetched is reused.
+            cached = self._cached_original(item)
+            path = download_original(
                 item,
                 self._http,
                 target_dir,
                 hosts,
                 on_progress=report,
                 cancel=active.cancel,
-                # A full-resolution preview already fetched is reused.
-                source=self._cached_original(item),
+                source=cached,
             )
+            if cached is not None and cached != path:
+                # The download replaces it: the picture is not kept twice.
+                cached.unlink(missing_ok=True)
+            return path
 
         self._runner.submit(
             work,

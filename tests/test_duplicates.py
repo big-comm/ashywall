@@ -2,6 +2,7 @@
 
 import os
 import shutil
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -130,3 +131,24 @@ def test_changed_or_refused_files_are_left_alone(library) -> None:
     missing = DuplicateCopy(download.with_name("gone.png"), kept, 1)
     assert remove_copies(database, [missing], trashed.append).removed == 0
     assert trashed == [] and download.is_file()
+
+
+def test_a_vanished_kept_copy_stops_the_removal(library) -> None:
+    repository, database, download, kept, _index = library
+    copies = find_duplicates(repository)
+    kept.unlink()
+    trashed: list[Path] = []
+    assert remove_copies(database, copies, trashed.append).failed == (download,)
+    assert trashed == [] and download.is_file()
+
+
+def test_a_busy_library_does_not_stop_the_batch(library, monkeypatch) -> None:
+    repository, database, download, _kept, _index = library
+
+    def locked(*_args):
+        raise sqlite3.OperationalError("database is locked")
+
+    monkeypatch.setattr(LibraryRepository, "replace_path", locked)
+    trashed: list[Path] = []
+    summary = remove_copies(database, find_duplicates(repository), trashed.append)
+    assert (summary.removed, summary.failed, trashed) == (1, (), [download])

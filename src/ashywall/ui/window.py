@@ -13,6 +13,7 @@ from ..models.wallpaper import Source, SourceKind, Wallpaper
 from ..providers.base import RemotePage, RemoteProvider, RemoteSort, RemoteWallpaper
 from ..services.duplicates import RemovalSummary, find_duplicates
 from ..services.http import HttpClient
+from ..services.image_probe import ImageProbeError
 from ..services.library_index import IndexProgress, IndexSummary
 from ..services.library_repository import (
     CollectionError,
@@ -29,7 +30,7 @@ from ..services.rotation import (
     RotationState,
 )
 from ..services.thumbnails import ThumbnailCache
-from .background_tasks import BackgroundRunner
+from .background_tasks import BackgroundRunner, release_memory
 from .collections_ui import CollectionPicker, ask_collection_name, collection_error_text
 from .detail_page import DetailPage
 from .detail_widgets import BrowsablePage
@@ -635,7 +636,8 @@ class MainWindow(Adw.ApplicationWindow):
         dialog.present(self)
 
     def _on_unreadable(self, entry: GalleryEntry, error: Exception) -> None:
-        if isinstance(entry, Wallpaper):
+        # A full disk or a missing permission on the cache says nothing about the file.
+        if isinstance(entry, Wallpaper) and isinstance(error, ImageProbeError):
             self._repository.mark_invalid(entry.id, str(error))
             self._update_status()
 
@@ -937,6 +939,7 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _on_index_finished(self, summary: IndexSummary) -> None:
         self._progress = None
+        release_memory()
         self._sync_rotation(update_list=True)
         self._unavailable_folders = summary.unavailable_folders
         if self._current_provider() is not None:

@@ -67,8 +67,7 @@ def arrow_step(widget: Gtk.Widget, keyval: int, state: Gdk.ModifierType) -> int:
         return 0
     focus = widget.get_root().get_focus() if widget.get_root() is not None else None
     if focus is not None and (
-        isinstance(focus, Gtk.Editable)
-        or focus.get_ancestor(Gtk.Popover) is not None
+        isinstance(focus, Gtk.Editable) or focus.get_ancestor(Gtk.Popover) is not None
     ):
         return 0
     step = {

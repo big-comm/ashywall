@@ -560,3 +560,29 @@ def test_paths_under_home_are_abbreviated(monkeypatch, tmp_path: Path) -> None:
     assert display_path(tmp_path / ".local" / "x.jpg") == "~/.local/x.jpg"
     assert display_path(tmp_path) == "~"
     assert display_path(Path("/usr/share/backgrounds")) == "/usr/share/backgrounds"
+
+
+def test_download_from_the_preview_cache_does_not_keep_two_copies(
+    tmp_path: Path,
+) -> None:
+    from ashywall.ui.download_manager import DownloadManager
+
+    body = png_bytes(tmp_path, (64, 36))
+    item = remote_item(file_size=len(body))
+    opener = FakeOpener({item.original_url: body})
+    http = HttpClient(opener=opener)
+    originals = OriginalCache(tmp_path / "originals", http, lambda _o: IMAGE_HOSTS)
+    cached = originals.ensure(item)
+    manager = DownloadManager(
+        http,
+        lambda: tmp_path / "downloads",
+        lambda _o: IMAGE_HOSTS,
+        lambda *_a: None,
+        lambda *_a: None,
+        cached_original=originals.cached,
+    )
+    manager.start(item)
+    manager._runner._executor.shutdown(wait=True)
+    saved = list((tmp_path / "downloads").iterdir())
+    assert [p.read_bytes() for p in saved] == [body]
+    assert not cached.exists() and len(opener.requests) == 1
