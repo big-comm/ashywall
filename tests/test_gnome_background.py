@@ -8,6 +8,7 @@ from gi.repository import Gio
 
 from ashywall.desktop.gnome import (
     BACKGROUND_SCHEMA,
+    SCREENSAVER_SCHEMA,
     ApplyMode,
     BackgroundState,
     DesktopError,
@@ -95,3 +96,17 @@ def test_state_round_trips_through_json(background: GnomeBackground) -> None:
     assert BackgroundState.from_json(state.to_json()) == state
     with pytest.raises(DesktopError):
         BackgroundState.from_json('["not", "a", "dict"]')
+
+
+def test_files_in_use_include_the_lock_screen(
+    background: GnomeBackground, tmp_path: Path
+) -> None:
+    source = Gio.SettingsSchemaSource.get_default()
+    if source is None or source.lookup(SCREENSAVER_SCHEMA, True) is None:
+        pytest.skip("GNOME lock screen schema not installed")
+    lock = Gio.Settings.new_with_backend(
+        SCREENSAVER_SCHEMA, Gio.memory_settings_backend_new()
+    )
+    lock.set_string("picture-uri", (tmp_path / "lock.png").as_uri())
+    in_use = GnomeBackground(background._settings, lock).files_in_use()
+    assert tmp_path / "lock.png" in in_use

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 16:58-0300\n"
+"POT-Creation-Date: 2026-12-21 18:54-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -79,7 +79,7 @@ msgstr "Koleksiyonlar"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:547
+#: src/ashywall/ui/window.py:623
 msgid "Cancel"
 msgstr "İptal"
 
@@ -103,187 +103,188 @@ msgstr "İndirilenler"
 msgid "My folder “{name}”"
 msgstr "Klasörüm “{name}”"
 
-#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/remote_detail_page.py:89
+#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:249
+#: src/ashywall/ui/remote_detail_page.py:89
 msgid "Apply"
 msgstr "Uygula"
 
-#: src/ashywall/ui/detail_page.py:138 src/ashywall/ui/remote_detail_page.py:402
+#: src/ashywall/ui/detail_page.py:129 src/ashywall/ui/remote_detail_page.py:390
 msgid "Details"
 msgstr "Ayrıntılar"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:412
+#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
 msgid "Dimensions"
 msgstr "Boyutlar"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:412
+#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} px"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:415
+#: src/ashywall/ui/detail_page.py:135 src/ashywall/ui/remote_detail_page.py:403
 msgid "Aspect Ratio"
 msgstr "En boy oranı"
 
-#: src/ashywall/ui/detail_page.py:145 src/ashywall/ui/remote_detail_page.py:418
+#: src/ashywall/ui/detail_page.py:136 src/ashywall/ui/remote_detail_page.py:406
 msgid "File Size"
 msgstr "Dosya boyutu"
 
-#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/remote_detail_page.py:422
+#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/remote_detail_page.py:410
 msgid "Format"
 msgstr "Biçim"
 
-#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/preferences_dialog.py:169
-#: src/ashywall/ui/remote_detail_page.py:419
-#: src/ashywall/ui/remote_detail_page.py:471
+#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/remote_detail_page.py:407
+#: src/ashywall/ui/remote_detail_page.py:459
 #: src/ashywall/ui/rotation_dialog.py:184
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:423
+#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:411
 msgid "Source"
 msgstr "Kaynak"
 
-#: src/ashywall/ui/detail_page.py:153
+#: src/ashywall/ui/detail_page.py:144
 msgid "Location"
 msgstr "Konum"
 
-#: src/ashywall/ui/detail_page.py:157 src/ashywall/ui/remote_detail_page.py:295
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:283
 msgid "Show in Folder"
 msgstr "Klasörde göster"
 
-#: src/ashywall/ui/detail_page.py:166
+#: src/ashywall/ui/detail_page.py:157
 msgid "Dark Style Variant"
 msgstr "Koyu biçem varyantı"
 
-#: src/ashywall/ui/detail_page.py:173 src/ashywall/ui/detail_page.py:310
-#: src/ashywall/ui/detail_page.py:319
+#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:301
+#: src/ashywall/ui/detail_page.py:310
 msgid "Author"
 msgstr "Yazar"
 
-#: src/ashywall/ui/detail_page.py:173 src/ashywall/ui/detail_page.py:175
-#: src/ashywall/ui/detail_page.py:315 src/ashywall/ui/detail_page.py:319
-#: src/ashywall/ui/detail_page.py:324
+#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:166
+#: src/ashywall/ui/detail_page.py:306 src/ashywall/ui/detail_page.py:310
+#: src/ashywall/ui/detail_page.py:315
 msgid "Not provided by this source"
 msgstr "Bu kaynak tarafından belirtilmemiş"
 
-#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:339
-#: src/ashywall/ui/detail_page.py:341 src/ashywall/ui/detail_page.py:345
+#: src/ashywall/ui/detail_page.py:166 src/ashywall/ui/detail_page.py:330
+#: src/ashywall/ui/detail_page.py:332 src/ashywall/ui/detail_page.py:336
 msgid "License"
 msgstr "Lisans"
 
-#: src/ashywall/ui/detail_page.py:178
+#: src/ashywall/ui/detail_page.py:169
 msgid "License Text"
 msgstr "Lisans metni"
 
-#: src/ashywall/ui/detail_page.py:189 src/ashywall/ui/detail_page.py:191
+#: src/ashywall/ui/detail_page.py:180 src/ashywall/ui/detail_page.py:182
 msgid "Identical Copies"
 msgstr "Özdeş kopyalar"
 
-#: src/ashywall/ui/detail_page.py:189
+#: src/ashywall/ui/detail_page.py:180
 msgid "None in the library"
 msgstr "Kitaplıkta yok"
 
-#: src/ashywall/ui/detail_page.py:193
+#: src/ashywall/ui/detail_page.py:184
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
 msgstr[0] "Aynı içeriğe sahip {count} başka dosya"
 msgstr[1] "Aynı içeriğe sahip {count} başka dosya"
 
-#: src/ashywall/ui/detail_page.py:220
+#: src/ashywall/ui/detail_page.py:211
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "Sistem — {name} paketi"
 
-#: src/ashywall/ui/detail_page.py:227
+#: src/ashywall/ui/detail_page.py:218
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license} ({name} paketi tarafından beyan edilmiş)"
 
-#: src/ashywall/ui/detail_page.py:244
+#: src/ashywall/ui/detail_page.py:235
 msgid "Open License Text"
 msgstr "Lisans metnini aç"
 
-#: src/ashywall/ui/detail_page.py:314
+#: src/ashywall/ui/detail_page.py:305
 msgid "Uploaded By"
 msgstr "Yükleyen"
 
-#: src/ashywall/ui/detail_page.py:321 src/ashywall/ui/detail_page.py:324
+#: src/ashywall/ui/detail_page.py:312 src/ashywall/ui/detail_page.py:315
 msgid "Original Source"
 msgstr "Özgün kaynak"
 
-#: src/ashywall/ui/detail_page.py:329
+#: src/ashywall/ui/detail_page.py:320
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "{provider} sayfası"
 
-#: src/ashywall/ui/detail_page.py:335
+#: src/ashywall/ui/detail_page.py:326
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license} (paketin PKGBUILD dosyasında beyan edilmiş)"
 
-#: src/ashywall/ui/detail_page.py:347
+#: src/ashywall/ui/detail_page.py:338
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr ""
 "{provider} tarafından belirtilmemiş. Görseller sahiplerinin mülkiyetinde "
 "kalır."
 
-#: src/ashywall/ui/detail_widgets.py:30 src/ashywall/ui/reading_page.py:701
+#: src/ashywall/ui/detail_widgets.py:31 src/ashywall/ui/reading_page.py:701
 msgid "Open in Browser"
 msgstr "Tarayıcıda aç"
 
-#: src/ashywall/ui/detail_widgets.py:50
+#: src/ashywall/ui/detail_widgets.py:51
 msgid "Light and Dark Styles"
 msgstr "Açık ve koyu biçemler"
 
-#: src/ashywall/ui/detail_widgets.py:51
+#: src/ashywall/ui/detail_widgets.py:52
 msgid "Light Style Only"
 msgstr "Yalnızca açık biçem"
 
-#: src/ashywall/ui/detail_widgets.py:52
+#: src/ashywall/ui/detail_widgets.py:53
 msgid "Dark Style Only"
 msgstr "Yalnızca koyu biçem"
 
-#: src/ashywall/ui/detail_widgets.py:62
+#: src/ashywall/ui/detail_widgets.py:63
 msgid "Choose light or dark style"
 msgstr "Açık ya da koyu biçem seçin"
 
-#: src/ashywall/ui/detail_widgets.py:63
+#: src/ashywall/ui/detail_widgets.py:64
 msgid "Use for the light and dark styles"
 msgstr "Açık ve koyu biçemlerde kullan"
 
-#: src/ashywall/ui/detail_widgets.py:83
+#: src/ashywall/ui/detail_widgets.py:84
 msgid "Remove from Favorites"
 msgstr "Favorilerden kaldır"
 
-#: src/ashywall/ui/detail_widgets.py:83
+#: src/ashywall/ui/detail_widgets.py:84
 msgid "Add to Favorites"
 msgstr "Favorilere ekle"
 
-#: src/ashywall/ui/detail_widgets.py:123
+#: src/ashywall/ui/detail_widgets.py:126
 #, python-brace-format
 msgid "Preview of {title}"
 msgstr "Önizleme: {title}"
 
-#: src/ashywall/ui/detail_widgets.py:132
+#: src/ashywall/ui/detail_widgets.py:135
 msgid "Could not load the preview"
 msgstr "Önizleme yüklenemedi"
 
-#: src/ashywall/ui/detail_widgets.py:137
+#: src/ashywall/ui/detail_widgets.py:140
 msgid "View Full Screen"
 msgstr "Tam ekran görüntüle"
 
-#: src/ashywall/ui/detail_widgets.py:181
+#: src/ashywall/ui/detail_widgets.py:188
 msgid "Simulate Screen Crop"
 msgstr "Ekran kırpmasını taklit et"
 
-#: src/ashywall/ui/detail_widgets.py:189
+#: src/ashywall/ui/detail_widgets.py:211
 msgid "Approximation only: panels, docks and extensions are not shown"
 msgstr ""
 "Yalnızca yaklaşık bir görünüm: paneller, rıhtımlar ve uzantılar gösterilmez"
 
-#: src/ashywall/ui/detail_widgets.py:263
+#: src/ashywall/ui/detail_widgets.py:286
 #, python-brace-format
 msgid ""
 "Simulated for a {width} × {height} display. Panels, docks and extensions are "
@@ -291,6 +292,47 @@ msgid ""
 msgstr ""
 "{width} × {height} ekran için taklit edildi. Paneller, rıhtımlar ve "
 "uzantılar gösterilmez."
+
+#: src/ashywall/ui/duplicates_dialog.py:35
+msgid "Remove Duplicates"
+msgstr "Yinelenenleri kaldır"
+
+#: src/ashywall/ui/duplicates_dialog.py:49
+msgid "No Duplicates"
+msgstr "Yinelenen yok"
+
+#: src/ashywall/ui/duplicates_dialog.py:51
+msgid "There are no copies to remove from your folders and downloads."
+msgstr "Klasörlerinizde ve indirilenlerde kaldırılacak kopya yok."
+
+#: src/ashywall/ui/duplicates_dialog.py:69
+msgid ""
+"These files have exactly the same content as another one, which stays. "
+"Favorites, collections and credits follow it."
+msgstr ""
+"Bu dosyalar, korunan başka bir dosyayla tamamen aynı içeriğe sahip. "
+"Favoriler, koleksiyonlar ve emeği geçenler bilgisi o dosyaya aktarılır."
+
+#: src/ashywall/ui/duplicates_dialog.py:79
+#, python-brace-format
+msgid "Stays: {path}"
+msgstr "Korunan: {path}"
+
+#: src/ashywall/ui/duplicates_dialog.py:98
+#, python-brace-format
+msgid "Move {count} File to Trash ({size})"
+msgid_plural "Move {count} Files to Trash ({size})"
+msgstr[0] "{count} dosyayı çöpe taşı ({size})"
+msgstr[1] "{count} dosyayı çöpe taşı ({size})"
+
+#: src/ashywall/ui/entry_navigator.py:87
+msgid "Previous Wallpaper"
+msgstr "Önceki duvar kağıdı"
+
+#: src/ashywall/ui/entry_navigator.py:87 src/ashywall/ui/rotation_dialog.py:101
+#: src/ashywall/ui/window.py:207
+msgid "Next Wallpaper"
+msgstr "Sonraki duvar kağıdı"
 
 #: src/ashywall/ui/errors.py:12
 msgid "The server could not be reached. Check your connection and try again."
@@ -363,7 +405,7 @@ msgstr "Önce en büyükler"
 
 #: src/ashywall/ui/gallery_page.py:87 src/ashywall/ui/gallery_page.py:99
 #: src/ashywall/ui/gallery_page.py:191 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:158 src/ashywall/ui/window.py:330
+#: src/ashywall/ui/window.py:168 src/ashywall/ui/window.py:341
 msgid "Wallpapers"
 msgstr "Duvar kağıtları"
 
@@ -464,60 +506,64 @@ msgstr "Süzgeçleri temizle"
 msgid "Search {provider}"
 msgstr "{provider} içinde ara"
 
-#: src/ashywall/ui/image_viewer.py:76
+#: src/ashywall/ui/image_viewer.py:136
+msgid "Could not open the image"
+msgstr "Görsel açılamadı"
+
+#: src/ashywall/ui/image_viewer.py:202
+msgid "As Wallpaper"
+msgstr "Duvar kağıdı gibi"
+
+#: src/ashywall/ui/image_viewer.py:203
+msgid "Fill the screen, as the desktop shows it (W)"
+msgstr "Ekranı, masaüstünün gösterdiği gibi doldur (W)"
+
+#: src/ashywall/ui/image_viewer.py:207
+msgid "Whole Image"
+msgstr "Görselin tamamı"
+
+#: src/ashywall/ui/image_viewer.py:208
+msgid "Fit the whole image on the screen (F)"
+msgstr "Görselin tamamını ekrana sığdır (F)"
+
+#: src/ashywall/ui/image_viewer.py:212
+msgid "Actual Size"
+msgstr "Gerçek boyut"
+
+#: src/ashywall/ui/image_viewer.py:213
+msgid "One image pixel per screen pixel (1)"
+msgstr "Ekran pikseli başına bir görsel pikseli (1)"
+
+#: src/ashywall/ui/image_viewer.py:233
+msgid "Close (Esc)"
+msgstr "Kapat (Esc)"
+
+#: src/ashywall/ui/image_viewer.py:308
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "Tam ekran görünüm: {title}"
 
-#: src/ashywall/ui/image_viewer.py:87
-msgid "Could not open the image"
-msgstr "Görsel açılamadı"
-
-#: src/ashywall/ui/image_viewer.py:140
-msgid "As Wallpaper"
-msgstr "Duvar kağıdı gibi"
-
-#: src/ashywall/ui/image_viewer.py:141
-msgid "Fill the screen, as the desktop shows it (W)"
-msgstr "Ekranı, masaüstünün gösterdiği gibi doldur (W)"
-
-#: src/ashywall/ui/image_viewer.py:145
-msgid "Whole Image"
-msgstr "Görselin tamamı"
-
-#: src/ashywall/ui/image_viewer.py:146
-msgid "Fit the whole image on the screen (F)"
-msgstr "Görselin tamamını ekrana sığdır (F)"
-
-#: src/ashywall/ui/image_viewer.py:150
-msgid "Actual Size"
-msgstr "Gerçek boyut"
-
-#: src/ashywall/ui/image_viewer.py:151
-msgid "One image pixel per screen pixel (1)"
-msgstr "Ekran pikseli başına bir görsel pikseli (1)"
-
-#: src/ashywall/ui/image_viewer.py:172
-msgid "Close (Esc)"
-msgstr "Kapat (Esc)"
-
-#: src/ashywall/ui/image_viewer.py:336
+#: src/ashywall/ui/image_viewer.py:311 src/ashywall/ui/image_viewer.py:529
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: src/ashywall/ui/image_viewer.py:343
+#: src/ashywall/ui/image_viewer.py:535
+msgid "reduced preview"
+msgstr "küçültülmüş önizleme"
+
+#: src/ashywall/ui/image_viewer.py:538
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr ""
 "belleği korumak için {width} × {height} boyutuna küçültülerek gösteriliyor"
 
-#: src/ashywall/ui/image_viewer.py:348
+#: src/ashywall/ui/image_viewer.py:543
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "Gerçek boyutun %{zoom} kadarı"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:199
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:210
 msgid "Preferences"
 msgstr "Tercihler"
 
@@ -555,7 +601,7 @@ msgstr ""
 "içindeki dosyaları asla silmez."
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:324
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:335
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "Okuma"
@@ -902,7 +948,7 @@ msgstr "Bu makalenin adresi geçersiz."
 msgid "The article could not be opened in the browser."
 msgstr "Makale tarayıcıda açılamadı."
 
-#: src/ashywall/ui/remote_detail_page.py:156
+#: src/ashywall/ui/remote_detail_page.py:157
 #, python-brace-format
 msgid ""
 "Reduced preview: {provider} asks apps to load originals ({size}) only when "
@@ -911,7 +957,7 @@ msgstr ""
 "Küçültülmüş önizleme: {provider}, uygulamaların özgün dosyaları ({size}) "
 "yalnızca siz istediğinizde yüklemesini istiyor."
 
-#: src/ashywall/ui/remote_detail_page.py:163
+#: src/ashywall/ui/remote_detail_page.py:164
 #, python-brace-format
 msgid ""
 "Reduced preview: your connection is metered, so the original ({size}) is not "
@@ -920,7 +966,7 @@ msgstr ""
 "Küçültülmüş önizleme: bağlantınız ölçülü olduğundan özgün dosya ({size}) "
 "kendiliğinden yüklenmez."
 
-#: src/ashywall/ui/remote_detail_page.py:168
+#: src/ashywall/ui/remote_detail_page.py:169
 #, python-brace-format
 msgid ""
 "Reduced preview: the original is large ({size}), so it is loaded only when "
@@ -929,26 +975,26 @@ msgstr ""
 "Küçültülmüş önizleme: özgün dosya büyük ({size}), bu yüzden yalnızca siz "
 "istediğinizde yüklenir."
 
-#: src/ashywall/ui/remote_detail_page.py:171
+#: src/ashywall/ui/remote_detail_page.py:172
 msgid "Load Full Resolution"
 msgstr "Tam çözünürlükte yükle"
 
-#: src/ashywall/ui/remote_detail_page.py:179
-#: src/ashywall/ui/remote_detail_page.py:336
+#: src/ashywall/ui/remote_detail_page.py:180
+#: src/ashywall/ui/remote_detail_page.py:324
 msgid "unknown size"
 msgstr "bilinmeyen boyut"
 
-#: src/ashywall/ui/remote_detail_page.py:220
+#: src/ashywall/ui/remote_detail_page.py:208
 #, python-brace-format
 msgid "Loading the full-resolution image ({size})…"
 msgstr "Tam çözünürlüklü görsel yükleniyor ({size})…"
 
-#: src/ashywall/ui/remote_detail_page.py:240
+#: src/ashywall/ui/remote_detail_page.py:228
 #, python-brace-format
 msgid "Loading the full-resolution image: {received} of {total}…"
 msgstr "Tam çözünürlüklü görsel yükleniyor: {received} / {total}…"
 
-#: src/ashywall/ui/remote_detail_page.py:261
+#: src/ashywall/ui/remote_detail_page.py:249
 #, python-brace-format
 msgid ""
 "Showing a reduced preview: the full-resolution image could not be loaded. "
@@ -957,60 +1003,60 @@ msgstr ""
 "Küçültülmüş önizleme gösteriliyor: tam çözünürlüklü görsel yüklenemedi. "
 "{reason}"
 
-#: src/ashywall/ui/remote_detail_page.py:264
+#: src/ashywall/ui/remote_detail_page.py:252
 #: src/ashywall/ui/window_states.py:200
 msgid "Try Again"
 msgstr "Yeniden dene"
 
-#: src/ashywall/ui/remote_detail_page.py:278
-#: src/ashywall/ui/remote_detail_page.py:331
+#: src/ashywall/ui/remote_detail_page.py:266
+#: src/ashywall/ui/remote_detail_page.py:319
 msgid "Not Downloaded"
 msgstr "İndirilmedi"
 
-#: src/ashywall/ui/remote_detail_page.py:279
+#: src/ashywall/ui/remote_detail_page.py:267
 msgid "Download"
 msgstr "İndir"
 
-#: src/ashywall/ui/remote_detail_page.py:286
+#: src/ashywall/ui/remote_detail_page.py:274
 msgid "Cancel Download"
 msgstr "İndirmeyi iptal et"
 
-#: src/ashywall/ui/remote_detail_page.py:321
+#: src/ashywall/ui/remote_detail_page.py:309
 #: src/ashywall/ui/wallpaper_card.py:40
 msgid "Downloaded"
 msgstr "İndirildi"
 
-#: src/ashywall/ui/remote_detail_page.py:326
+#: src/ashywall/ui/remote_detail_page.py:314
 msgid "Downloading…"
 msgstr "İndiriliyor…"
 
-#: src/ashywall/ui/remote_detail_page.py:331
+#: src/ashywall/ui/remote_detail_page.py:319
 msgid "Download Failed"
 msgstr "İndirme başarısız"
 
-#: src/ashywall/ui/remote_detail_page.py:342
+#: src/ashywall/ui/remote_detail_page.py:330
 #, python-brace-format
 msgid "Original file: {size}. It is saved to your Downloads section."
 msgstr "Özgün dosya: {size}. İndirilenler bölümüne kaydedilir."
 
-#: src/ashywall/ui/remote_detail_page.py:350
+#: src/ashywall/ui/remote_detail_page.py:338
 #, python-brace-format
 msgid "{received} of {total}"
 msgstr "{received} / {total}"
 
-#: src/ashywall/ui/remote_detail_page.py:372
+#: src/ashywall/ui/remote_detail_page.py:360
 msgid "Download cancelled"
 msgstr "İndirme iptal edildi"
 
-#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:394
 msgid "Package"
 msgstr "Paket"
 
-#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:394
 msgid "Description"
 msgstr "Açıklama"
 
-#: src/ashywall/ui/remote_detail_page.py:409
+#: src/ashywall/ui/remote_detail_page.py:397
 msgid "Featured On"
 msgstr "Öne çıkarıldığı tarih"
 
@@ -1059,10 +1105,6 @@ msgstr "Duvar kağıdını otomatik değiştir"
 #: src/ashywall/ui/rotation_dialog.py:98
 msgid "Now Showing"
 msgstr "Şu an gösterilen"
-
-#: src/ashywall/ui/rotation_dialog.py:101 src/ashywall/ui/window.py:196
-msgid "Next Wallpaper"
-msgstr "Sonraki duvar kağıdı"
 
 #: src/ashywall/ui/rotation_dialog.py:110
 msgid "Use Wallpapers From"
@@ -1120,198 +1162,221 @@ msgstr "Favori"
 msgid "Could not load image"
 msgstr "Görsel yüklenemedi"
 
-#: src/ashywall/ui/window.py:191
+#: src/ashywall/ui/window.py:201
 msgid "Refresh Library"
 msgstr "Kitaplığı yenile"
 
-#: src/ashywall/ui/window.py:192
+#: src/ashywall/ui/window.py:202
+msgid "Remove Duplicates…"
+msgstr "Yinelenenleri kaldır…"
+
+#: src/ashywall/ui/window.py:203
 msgid "Restore Previous Wallpaper"
 msgstr "Önceki duvar kağıdını geri yükle"
 
-#: src/ashywall/ui/window.py:195
+#: src/ashywall/ui/window.py:206
 msgid "Automatic Change…"
 msgstr "Otomatik değiştirme…"
 
-#: src/ashywall/ui/window.py:200
+#: src/ashywall/ui/window.py:211
 msgid "About AshyWall"
 msgstr "AshyWall hakkında"
 
-#: src/ashywall/ui/window.py:208
+#: src/ashywall/ui/window.py:219
 msgid "Main Menu"
 msgstr "Ana menü"
 
-#: src/ashywall/ui/window.py:359
+#: src/ashywall/ui/window.py:370
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "{provider} yükleniyor…"
 
-#: src/ashywall/ui/window.py:406
+#: src/ashywall/ui/window.py:418
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "Kitaplık okunamadı: {error}"
 
-#: src/ashywall/ui/window.py:518
+#: src/ashywall/ui/window.py:594
 msgid "New Collection"
 msgstr "Yeni koleksiyon"
 
-#: src/ashywall/ui/window.py:518
+#: src/ashywall/ui/window.py:594
 msgid "Create"
 msgstr "Oluştur"
 
-#: src/ashywall/ui/window.py:534
+#: src/ashywall/ui/window.py:610
 msgid "Rename Collection"
 msgstr "Koleksiyonu yeniden adlandır"
 
-#: src/ashywall/ui/window.py:534
+#: src/ashywall/ui/window.py:610
 msgid "Rename"
 msgstr "Yeniden adlandır"
 
-#: src/ashywall/ui/window.py:542
+#: src/ashywall/ui/window.py:618
 msgid "Delete Collection?"
 msgstr "Koleksiyon silinsin mi?"
 
-#: src/ashywall/ui/window.py:544
+#: src/ashywall/ui/window.py:620
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
 msgstr ""
 "“{name}” silinecek. İçindeki duvar kağıtları kitaplığınızda ve diskte kalır."
 
-#: src/ashywall/ui/window.py:548
+#: src/ashywall/ui/window.py:624
 msgid "Delete"
 msgstr "Sil"
 
-#: src/ashywall/ui/window.py:556
+#: src/ashywall/ui/window.py:632
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "“{name}” koleksiyonu silindi"
 
-#: src/ashywall/ui/window.py:635
+#: src/ashywall/ui/window.py:712
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "İndirme tamamlandı: {title}"
 
-#: src/ashywall/ui/window.py:639
+#: src/ashywall/ui/window.py:716
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "İndirme başarısız: {reason}"
 
-#: src/ashywall/ui/window.py:658
+#: src/ashywall/ui/window.py:735
 msgid "Downloading the original before applying…"
 msgstr "Uygulamadan önce özgün dosya indiriliyor…"
 
-#: src/ashywall/ui/window.py:667
+#: src/ashywall/ui/window.py:744
 msgid "Applying wallpapers is not available"
 msgstr "Duvar kağıdı uygulama kullanılamıyor"
 
-#: src/ashywall/ui/window.py:675
+#: src/ashywall/ui/window.py:752
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "Duvar kağıdı uygulanamadı: {error}"
 
-#: src/ashywall/ui/window.py:681
+#: src/ashywall/ui/window.py:758
 msgid "Wallpaper applied"
 msgstr "Duvar kağıdı uygulandı"
 
-#: src/ashywall/ui/window.py:682
+#: src/ashywall/ui/window.py:759
 msgid "Wallpaper applied to the light style"
 msgstr "Duvar kağıdı açık biçeme uygulandı"
 
-#: src/ashywall/ui/window.py:683
+#: src/ashywall/ui/window.py:760
 msgid "Wallpaper applied to the dark style"
 msgstr "Duvar kağıdı koyu biçeme uygulandı"
 
-#: src/ashywall/ui/window.py:688
+#: src/ashywall/ui/window.py:765
 msgid "Undo"
 msgstr "Geri al"
 
-#: src/ashywall/ui/window.py:704
+#: src/ashywall/ui/window.py:781
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "Önceki duvar kağıdı geri yüklenemedi: {error}"
 
-#: src/ashywall/ui/window.py:712
+#: src/ashywall/ui/window.py:789
 msgid "Previous wallpaper restored"
 msgstr "Önceki duvar kağıdı geri yüklendi"
 
-#: src/ashywall/ui/window.py:717
+#: src/ashywall/ui/window.py:805
+#, python-brace-format
+msgid "Duplicates could not be removed: {error}"
+msgstr "Yinelenenler kaldırılamadı: {error}"
+
+#: src/ashywall/ui/window.py:816
+#, python-brace-format
+msgid "{count} file moved to the trash ({size})"
+msgid_plural "{count} files moved to the trash ({size})"
+msgstr[0] "{count} dosya çöpe taşındı ({size})"
+msgstr[1] "{count} dosya çöpe taşındı ({size})"
+
+#: src/ashywall/ui/window.py:824
+#, python-brace-format
+msgid "{count} file could not be moved to the trash"
+msgid_plural "{count} files could not be moved to the trash"
+msgstr[0] "{count} dosya çöpe taşınamadı"
+msgstr[1] "{count} dosya çöpe taşınamadı"
+
+#: src/ashywall/ui/window.py:835
 msgid "Add Folder to Library"
 msgstr "Kitaplığa klasör ekle"
 
-#: src/ashywall/ui/window.py:728
+#: src/ashywall/ui/window.py:846
 msgid "Only local folders can be added"
 msgstr "Yalnızca yerel klasörler eklenebilir"
 
-#: src/ashywall/ui/window.py:735
+#: src/ashywall/ui/window.py:853
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "“{name}” ekleniyor…"
 
-#: src/ashywall/ui/window.py:740
+#: src/ashywall/ui/window.py:858
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "“{name}” kitaplıktan kaldırıldı"
 
-#: src/ashywall/ui/window.py:779
+#: src/ashywall/ui/window.py:897
 msgid "Looking for wallpapers…"
 msgstr "Duvar kağıtları aranıyor…"
 
-#: src/ashywall/ui/window.py:780
+#: src/ashywall/ui/window.py:898
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "Görseller denetleniyor: {processed} / {total}…"
 
-#: src/ashywall/ui/window.py:796
+#: src/ashywall/ui/window.py:914
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} dosya okunamadı"
 msgstr[1] "{count} dosya okunamadı"
 
-#: src/ashywall/ui/window.py:803
+#: src/ashywall/ui/window.py:921
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "Klasör bulunamadı: {path}"
 
-#: src/ashywall/ui/window.py:832
+#: src/ashywall/ui/window.py:950
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "Kitaplık güncellenemedi: {error}"
 
-#: src/ashywall/ui/window.py:871
+#: src/ashywall/ui/window.py:990
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr "Otomatik değiştirme durduruldu: ayarlarla eşleşen duvar kağıdı yok"
 
-#: src/ashywall/ui/window.py:877
+#: src/ashywall/ui/window.py:996
 #, python-brace-format
 msgid "Automatic change could not be updated: {error}"
 msgstr "Otomatik değiştirme güncellenemedi: {error}"
 
-#: src/ashywall/ui/window.py:910
+#: src/ashywall/ui/window.py:1029
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "Otomatik değiştirme başlatılamadı: {error}"
 
-#: src/ashywall/ui/window.py:922
+#: src/ashywall/ui/window.py:1041
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "Geçerli duvar kağıdı korunamadı: {error}"
 
-#: src/ashywall/ui/window.py:927
+#: src/ashywall/ui/window.py:1046
 msgid "Automatic change turned off"
 msgstr "Otomatik değiştirme kapatıldı"
 
-#: src/ashywall/ui/window.py:928
+#: src/ashywall/ui/window.py:1047
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr "Otomatik değiştirme kapatıldı; duvar kağıdı olarak “{name}” kalıyor"
 
-#: src/ashywall/ui/window.py:936
+#: src/ashywall/ui/window.py:1055
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "Duvar kağıdı değiştirilemedi: {error}"
 
-#: src/ashywall/ui/window.py:939
+#: src/ashywall/ui/window.py:1058
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "Şu an gösterilen: {name}"

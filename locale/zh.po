@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 16:58-0300\n"
+"POT-Creation-Date: 2026-12-21 18:54-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -78,7 +78,7 @@ msgstr "合集"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:547
+#: src/ashywall/ui/window.py:623
 msgid "Cancel"
 msgstr "取消"
 
@@ -102,188 +102,229 @@ msgstr "下载"
 msgid "My folder “{name}”"
 msgstr "我的文件夹“{name}”"
 
-#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/remote_detail_page.py:89
+#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:249
+#: src/ashywall/ui/remote_detail_page.py:89
 msgid "Apply"
 msgstr "应用"
 
-#: src/ashywall/ui/detail_page.py:138 src/ashywall/ui/remote_detail_page.py:402
+#: src/ashywall/ui/detail_page.py:129 src/ashywall/ui/remote_detail_page.py:390
 msgid "Details"
 msgstr "详细信息"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:412
+#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
 msgid "Dimensions"
 msgstr "尺寸"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:412
+#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} px"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:415
+#: src/ashywall/ui/detail_page.py:135 src/ashywall/ui/remote_detail_page.py:403
 msgid "Aspect Ratio"
 msgstr "宽高比"
 
-#: src/ashywall/ui/detail_page.py:145 src/ashywall/ui/remote_detail_page.py:418
+#: src/ashywall/ui/detail_page.py:136 src/ashywall/ui/remote_detail_page.py:406
 msgid "File Size"
 msgstr "文件大小"
 
-#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/remote_detail_page.py:422
+#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/remote_detail_page.py:410
 msgid "Format"
 msgstr "格式"
 
-#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/preferences_dialog.py:169
-#: src/ashywall/ui/remote_detail_page.py:419
-#: src/ashywall/ui/remote_detail_page.py:471
+#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/remote_detail_page.py:407
+#: src/ashywall/ui/remote_detail_page.py:459
 #: src/ashywall/ui/rotation_dialog.py:184
 msgid "Unknown"
 msgstr "未知"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:423
+#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:411
 msgid "Source"
 msgstr "来源"
 
-#: src/ashywall/ui/detail_page.py:153
+#: src/ashywall/ui/detail_page.py:144
 msgid "Location"
 msgstr "位置"
 
-#: src/ashywall/ui/detail_page.py:157 src/ashywall/ui/remote_detail_page.py:295
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:283
 msgid "Show in Folder"
 msgstr "在文件夹中显示"
 
-#: src/ashywall/ui/detail_page.py:166
+#: src/ashywall/ui/detail_page.py:157
 msgid "Dark Style Variant"
 msgstr "深色样式变体"
 
-#: src/ashywall/ui/detail_page.py:173 src/ashywall/ui/detail_page.py:310
-#: src/ashywall/ui/detail_page.py:319
+#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:301
+#: src/ashywall/ui/detail_page.py:310
 msgid "Author"
 msgstr "作者"
 
-#: src/ashywall/ui/detail_page.py:173 src/ashywall/ui/detail_page.py:175
-#: src/ashywall/ui/detail_page.py:315 src/ashywall/ui/detail_page.py:319
-#: src/ashywall/ui/detail_page.py:324
+#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:166
+#: src/ashywall/ui/detail_page.py:306 src/ashywall/ui/detail_page.py:310
+#: src/ashywall/ui/detail_page.py:315
 msgid "Not provided by this source"
 msgstr "此来源未提供"
 
-#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:339
-#: src/ashywall/ui/detail_page.py:341 src/ashywall/ui/detail_page.py:345
+#: src/ashywall/ui/detail_page.py:166 src/ashywall/ui/detail_page.py:330
+#: src/ashywall/ui/detail_page.py:332 src/ashywall/ui/detail_page.py:336
 msgid "License"
 msgstr "许可证"
 
-#: src/ashywall/ui/detail_page.py:178
+#: src/ashywall/ui/detail_page.py:169
 msgid "License Text"
 msgstr "许可证文本"
 
-#: src/ashywall/ui/detail_page.py:189 src/ashywall/ui/detail_page.py:191
+#: src/ashywall/ui/detail_page.py:180 src/ashywall/ui/detail_page.py:182
 msgid "Identical Copies"
 msgstr "相同副本"
 
-#: src/ashywall/ui/detail_page.py:189
+#: src/ashywall/ui/detail_page.py:180
 msgid "None in the library"
 msgstr "图库中没有"
 
-#: src/ashywall/ui/detail_page.py:193
+#: src/ashywall/ui/detail_page.py:184
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
 msgstr[0] "另有 {count} 个内容相同的文件"
 
-#: src/ashywall/ui/detail_page.py:220
+#: src/ashywall/ui/detail_page.py:211
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "系统 — 软件包 {name}"
 
-#: src/ashywall/ui/detail_page.py:227
+#: src/ashywall/ui/detail_page.py:218
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license}（由软件包 {name} 声明）"
 
-#: src/ashywall/ui/detail_page.py:244
+#: src/ashywall/ui/detail_page.py:235
 msgid "Open License Text"
 msgstr "打开许可证文本"
 
-#: src/ashywall/ui/detail_page.py:314
+#: src/ashywall/ui/detail_page.py:305
 msgid "Uploaded By"
 msgstr "上传者"
 
-#: src/ashywall/ui/detail_page.py:321 src/ashywall/ui/detail_page.py:324
+#: src/ashywall/ui/detail_page.py:312 src/ashywall/ui/detail_page.py:315
 msgid "Original Source"
 msgstr "原始来源"
 
-#: src/ashywall/ui/detail_page.py:329
+#: src/ashywall/ui/detail_page.py:320
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "{provider} 上的页面"
 
-#: src/ashywall/ui/detail_page.py:335
+#: src/ashywall/ui/detail_page.py:326
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license}（在软件包的 PKGBUILD 中声明）"
 
-#: src/ashywall/ui/detail_page.py:347
+#: src/ashywall/ui/detail_page.py:338
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr "{provider} 未提供。图像的所有权归其各自所有者。"
 
-#: src/ashywall/ui/detail_widgets.py:30 src/ashywall/ui/reading_page.py:701
+#: src/ashywall/ui/detail_widgets.py:31 src/ashywall/ui/reading_page.py:701
 msgid "Open in Browser"
 msgstr "在浏览器中打开"
 
-#: src/ashywall/ui/detail_widgets.py:50
+#: src/ashywall/ui/detail_widgets.py:51
 msgid "Light and Dark Styles"
 msgstr "浅色和深色样式"
 
-#: src/ashywall/ui/detail_widgets.py:51
+#: src/ashywall/ui/detail_widgets.py:52
 msgid "Light Style Only"
 msgstr "仅浅色样式"
 
-#: src/ashywall/ui/detail_widgets.py:52
+#: src/ashywall/ui/detail_widgets.py:53
 msgid "Dark Style Only"
 msgstr "仅深色样式"
 
-#: src/ashywall/ui/detail_widgets.py:62
+#: src/ashywall/ui/detail_widgets.py:63
 msgid "Choose light or dark style"
 msgstr "选择浅色或深色样式"
 
-#: src/ashywall/ui/detail_widgets.py:63
+#: src/ashywall/ui/detail_widgets.py:64
 msgid "Use for the light and dark styles"
 msgstr "用于浅色和深色样式"
 
-#: src/ashywall/ui/detail_widgets.py:83
+#: src/ashywall/ui/detail_widgets.py:84
 msgid "Remove from Favorites"
 msgstr "从收藏中移除"
 
-#: src/ashywall/ui/detail_widgets.py:83
+#: src/ashywall/ui/detail_widgets.py:84
 msgid "Add to Favorites"
 msgstr "添加到收藏"
 
-#: src/ashywall/ui/detail_widgets.py:123
+#: src/ashywall/ui/detail_widgets.py:126
 #, python-brace-format
 msgid "Preview of {title}"
 msgstr "{title} 的预览"
 
-#: src/ashywall/ui/detail_widgets.py:132
+#: src/ashywall/ui/detail_widgets.py:135
 msgid "Could not load the preview"
 msgstr "无法加载预览"
 
-#: src/ashywall/ui/detail_widgets.py:137
+#: src/ashywall/ui/detail_widgets.py:140
 msgid "View Full Screen"
 msgstr "全屏查看"
 
-#: src/ashywall/ui/detail_widgets.py:181
+#: src/ashywall/ui/detail_widgets.py:188
 msgid "Simulate Screen Crop"
 msgstr "模拟屏幕裁剪"
 
-#: src/ashywall/ui/detail_widgets.py:189
+#: src/ashywall/ui/detail_widgets.py:211
 msgid "Approximation only: panels, docks and extensions are not shown"
 msgstr "仅为近似效果：不显示面板、程序坞和扩展"
 
-#: src/ashywall/ui/detail_widgets.py:263
+#: src/ashywall/ui/detail_widgets.py:286
 #, python-brace-format
 msgid ""
 "Simulated for a {width} × {height} display. Panels, docks and extensions are "
 "not shown."
 msgstr "按 {width} × {height} 显示器模拟。不显示面板、程序坞和扩展。"
+
+#: src/ashywall/ui/duplicates_dialog.py:35
+msgid "Remove Duplicates"
+msgstr "移除重复项"
+
+#: src/ashywall/ui/duplicates_dialog.py:49
+msgid "No Duplicates"
+msgstr "没有重复项"
+
+#: src/ashywall/ui/duplicates_dialog.py:51
+msgid "There are no copies to remove from your folders and downloads."
+msgstr "文件夹和下载中没有可移除的副本。"
+
+#: src/ashywall/ui/duplicates_dialog.py:69
+msgid ""
+"These files have exactly the same content as another one, which stays. "
+"Favorites, collections and credits follow it."
+msgstr ""
+"这些文件与另一个将被保留的文件内容完全相同。收藏、合集和署名信息将转移到该文"
+"件。"
+
+#: src/ashywall/ui/duplicates_dialog.py:79
+#, python-brace-format
+msgid "Stays: {path}"
+msgstr "保留：{path}"
+
+#: src/ashywall/ui/duplicates_dialog.py:98
+#, python-brace-format
+msgid "Move {count} File to Trash ({size})"
+msgid_plural "Move {count} Files to Trash ({size})"
+msgstr[0] "将 {count} 个文件移到回收站（{size}）"
+
+#: src/ashywall/ui/entry_navigator.py:87
+msgid "Previous Wallpaper"
+msgstr "上一张壁纸"
+
+#: src/ashywall/ui/entry_navigator.py:87 src/ashywall/ui/rotation_dialog.py:101
+#: src/ashywall/ui/window.py:207
+msgid "Next Wallpaper"
+msgstr "下一张壁纸"
 
 #: src/ashywall/ui/errors.py:12
 msgid "The server could not be reached. Check your connection and try again."
@@ -354,7 +395,7 @@ msgstr "从大到小"
 
 #: src/ashywall/ui/gallery_page.py:87 src/ashywall/ui/gallery_page.py:99
 #: src/ashywall/ui/gallery_page.py:191 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:158 src/ashywall/ui/window.py:330
+#: src/ashywall/ui/window.py:168 src/ashywall/ui/window.py:341
 msgid "Wallpapers"
 msgstr "壁纸"
 
@@ -454,59 +495,63 @@ msgstr "清除筛选"
 msgid "Search {provider}"
 msgstr "搜索 {provider}"
 
-#: src/ashywall/ui/image_viewer.py:76
+#: src/ashywall/ui/image_viewer.py:136
+msgid "Could not open the image"
+msgstr "无法打开图像"
+
+#: src/ashywall/ui/image_viewer.py:202
+msgid "As Wallpaper"
+msgstr "壁纸模式"
+
+#: src/ashywall/ui/image_viewer.py:203
+msgid "Fill the screen, as the desktop shows it (W)"
+msgstr "像桌面一样填满屏幕（W）"
+
+#: src/ashywall/ui/image_viewer.py:207
+msgid "Whole Image"
+msgstr "完整图像"
+
+#: src/ashywall/ui/image_viewer.py:208
+msgid "Fit the whole image on the screen (F)"
+msgstr "将完整图像适应屏幕（F）"
+
+#: src/ashywall/ui/image_viewer.py:212
+msgid "Actual Size"
+msgstr "实际大小"
+
+#: src/ashywall/ui/image_viewer.py:213
+msgid "One image pixel per screen pixel (1)"
+msgstr "图像像素与屏幕像素一一对应（1）"
+
+#: src/ashywall/ui/image_viewer.py:233
+msgid "Close (Esc)"
+msgstr "关闭（Esc）"
+
+#: src/ashywall/ui/image_viewer.py:308
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "{title} 的全屏视图"
 
-#: src/ashywall/ui/image_viewer.py:87
-msgid "Could not open the image"
-msgstr "无法打开图像"
-
-#: src/ashywall/ui/image_viewer.py:140
-msgid "As Wallpaper"
-msgstr "壁纸模式"
-
-#: src/ashywall/ui/image_viewer.py:141
-msgid "Fill the screen, as the desktop shows it (W)"
-msgstr "像桌面一样填满屏幕（W）"
-
-#: src/ashywall/ui/image_viewer.py:145
-msgid "Whole Image"
-msgstr "完整图像"
-
-#: src/ashywall/ui/image_viewer.py:146
-msgid "Fit the whole image on the screen (F)"
-msgstr "将完整图像适应屏幕（F）"
-
-#: src/ashywall/ui/image_viewer.py:150
-msgid "Actual Size"
-msgstr "实际大小"
-
-#: src/ashywall/ui/image_viewer.py:151
-msgid "One image pixel per screen pixel (1)"
-msgstr "图像像素与屏幕像素一一对应（1）"
-
-#: src/ashywall/ui/image_viewer.py:172
-msgid "Close (Esc)"
-msgstr "关闭（Esc）"
-
-#: src/ashywall/ui/image_viewer.py:336
+#: src/ashywall/ui/image_viewer.py:311 src/ashywall/ui/image_viewer.py:529
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: src/ashywall/ui/image_viewer.py:343
+#: src/ashywall/ui/image_viewer.py:535
+msgid "reduced preview"
+msgstr "缩小预览"
+
+#: src/ashywall/ui/image_viewer.py:538
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr "为节省内存，已缩小至 {width} × {height} 显示"
 
-#: src/ashywall/ui/image_viewer.py:348
+#: src/ashywall/ui/image_viewer.py:543
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "实际大小的 {zoom}%"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:199
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:210
 msgid "Preferences"
 msgstr "首选项"
 
@@ -542,7 +587,7 @@ msgid ""
 msgstr "这些文件夹中的图像会显示在图库中。移除文件夹不会删除其中的文件。"
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:324
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:335
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "阅读"
@@ -867,107 +912,107 @@ msgstr "此文章的地址无效。"
 msgid "The article could not be opened in the browser."
 msgstr "无法在浏览器中打开文章。"
 
-#: src/ashywall/ui/remote_detail_page.py:156
+#: src/ashywall/ui/remote_detail_page.py:157
 #, python-brace-format
 msgid ""
 "Reduced preview: {provider} asks apps to load originals ({size}) only when "
 "you want them."
 msgstr "缩小预览：{provider} 要求应用仅在您需要时才加载原图（{size}）。"
 
-#: src/ashywall/ui/remote_detail_page.py:163
+#: src/ashywall/ui/remote_detail_page.py:164
 #, python-brace-format
 msgid ""
 "Reduced preview: your connection is metered, so the original ({size}) is not "
 "loaded automatically."
 msgstr "缩小预览：当前为计费连接，因此不会自动加载原图（{size}）。"
 
-#: src/ashywall/ui/remote_detail_page.py:168
+#: src/ashywall/ui/remote_detail_page.py:169
 #, python-brace-format
 msgid ""
 "Reduced preview: the original is large ({size}), so it is loaded only when "
 "you ask."
 msgstr "缩小预览：原图较大（{size}），因此仅在您请求时加载。"
 
-#: src/ashywall/ui/remote_detail_page.py:171
+#: src/ashywall/ui/remote_detail_page.py:172
 msgid "Load Full Resolution"
 msgstr "加载全分辨率"
 
-#: src/ashywall/ui/remote_detail_page.py:179
-#: src/ashywall/ui/remote_detail_page.py:336
+#: src/ashywall/ui/remote_detail_page.py:180
+#: src/ashywall/ui/remote_detail_page.py:324
 msgid "unknown size"
 msgstr "大小未知"
 
-#: src/ashywall/ui/remote_detail_page.py:220
+#: src/ashywall/ui/remote_detail_page.py:208
 #, python-brace-format
 msgid "Loading the full-resolution image ({size})…"
 msgstr "正在加载全分辨率图像（{size}）…"
 
-#: src/ashywall/ui/remote_detail_page.py:240
+#: src/ashywall/ui/remote_detail_page.py:228
 #, python-brace-format
 msgid "Loading the full-resolution image: {received} of {total}…"
 msgstr "正在加载全分辨率图像：{received} / {total}…"
 
-#: src/ashywall/ui/remote_detail_page.py:261
+#: src/ashywall/ui/remote_detail_page.py:249
 #, python-brace-format
 msgid ""
 "Showing a reduced preview: the full-resolution image could not be loaded. "
 "{reason}"
 msgstr "正在显示缩小预览：无法加载全分辨率图像。{reason}"
 
-#: src/ashywall/ui/remote_detail_page.py:264
+#: src/ashywall/ui/remote_detail_page.py:252
 #: src/ashywall/ui/window_states.py:200
 msgid "Try Again"
 msgstr "重试"
 
-#: src/ashywall/ui/remote_detail_page.py:278
-#: src/ashywall/ui/remote_detail_page.py:331
+#: src/ashywall/ui/remote_detail_page.py:266
+#: src/ashywall/ui/remote_detail_page.py:319
 msgid "Not Downloaded"
 msgstr "未下载"
 
-#: src/ashywall/ui/remote_detail_page.py:279
+#: src/ashywall/ui/remote_detail_page.py:267
 msgid "Download"
 msgstr "下载"
 
-#: src/ashywall/ui/remote_detail_page.py:286
+#: src/ashywall/ui/remote_detail_page.py:274
 msgid "Cancel Download"
 msgstr "取消下载"
 
-#: src/ashywall/ui/remote_detail_page.py:321
+#: src/ashywall/ui/remote_detail_page.py:309
 #: src/ashywall/ui/wallpaper_card.py:40
 msgid "Downloaded"
 msgstr "已下载"
 
-#: src/ashywall/ui/remote_detail_page.py:326
+#: src/ashywall/ui/remote_detail_page.py:314
 msgid "Downloading…"
 msgstr "正在下载…"
 
-#: src/ashywall/ui/remote_detail_page.py:331
+#: src/ashywall/ui/remote_detail_page.py:319
 msgid "Download Failed"
 msgstr "下载失败"
 
-#: src/ashywall/ui/remote_detail_page.py:342
+#: src/ashywall/ui/remote_detail_page.py:330
 #, python-brace-format
 msgid "Original file: {size}. It is saved to your Downloads section."
 msgstr "原始文件：{size}。将保存到“下载”部分。"
 
-#: src/ashywall/ui/remote_detail_page.py:350
+#: src/ashywall/ui/remote_detail_page.py:338
 #, python-brace-format
 msgid "{received} of {total}"
 msgstr "{received} / {total}"
 
-#: src/ashywall/ui/remote_detail_page.py:372
+#: src/ashywall/ui/remote_detail_page.py:360
 msgid "Download cancelled"
 msgstr "下载已取消"
 
-#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:394
 msgid "Package"
 msgstr "软件包"
 
-#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:394
 msgid "Description"
 msgstr "描述"
 
-#: src/ashywall/ui/remote_detail_page.py:409
+#: src/ashywall/ui/remote_detail_page.py:397
 msgid "Featured On"
 msgstr "精选日期"
 
@@ -1014,10 +1059,6 @@ msgstr "自动更换壁纸"
 #: src/ashywall/ui/rotation_dialog.py:98
 msgid "Now Showing"
 msgstr "当前显示"
-
-#: src/ashywall/ui/rotation_dialog.py:101 src/ashywall/ui/window.py:196
-msgid "Next Wallpaper"
-msgstr "下一张壁纸"
 
 #: src/ashywall/ui/rotation_dialog.py:110
 msgid "Use Wallpapers From"
@@ -1074,196 +1115,217 @@ msgstr "已收藏"
 msgid "Could not load image"
 msgstr "无法加载图像"
 
-#: src/ashywall/ui/window.py:191
+#: src/ashywall/ui/window.py:201
 msgid "Refresh Library"
 msgstr "刷新图库"
 
-#: src/ashywall/ui/window.py:192
+#: src/ashywall/ui/window.py:202
+msgid "Remove Duplicates…"
+msgstr "移除重复项…"
+
+#: src/ashywall/ui/window.py:203
 msgid "Restore Previous Wallpaper"
 msgstr "恢复上一张壁纸"
 
-#: src/ashywall/ui/window.py:195
+#: src/ashywall/ui/window.py:206
 msgid "Automatic Change…"
 msgstr "自动更换…"
 
-#: src/ashywall/ui/window.py:200
+#: src/ashywall/ui/window.py:211
 msgid "About AshyWall"
 msgstr "关于 AshyWall"
 
-#: src/ashywall/ui/window.py:208
+#: src/ashywall/ui/window.py:219
 msgid "Main Menu"
 msgstr "主菜单"
 
-#: src/ashywall/ui/window.py:359
+#: src/ashywall/ui/window.py:370
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "正在加载 {provider}…"
 
-#: src/ashywall/ui/window.py:406
+#: src/ashywall/ui/window.py:418
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "无法读取图库：{error}"
 
-#: src/ashywall/ui/window.py:518
+#: src/ashywall/ui/window.py:594
 msgid "New Collection"
 msgstr "新建合集"
 
-#: src/ashywall/ui/window.py:518
+#: src/ashywall/ui/window.py:594
 msgid "Create"
 msgstr "创建"
 
-#: src/ashywall/ui/window.py:534
+#: src/ashywall/ui/window.py:610
 msgid "Rename Collection"
 msgstr "重命名合集"
 
-#: src/ashywall/ui/window.py:534
+#: src/ashywall/ui/window.py:610
 msgid "Rename"
 msgstr "重命名"
 
-#: src/ashywall/ui/window.py:542
+#: src/ashywall/ui/window.py:618
 msgid "Delete Collection?"
 msgstr "删除合集？"
 
-#: src/ashywall/ui/window.py:544
+#: src/ashywall/ui/window.py:620
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
 msgstr "“{name}”将被删除。其中的壁纸仍保留在图库和磁盘中。"
 
-#: src/ashywall/ui/window.py:548
+#: src/ashywall/ui/window.py:624
 msgid "Delete"
 msgstr "删除"
 
-#: src/ashywall/ui/window.py:556
+#: src/ashywall/ui/window.py:632
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "合集“{name}”已删除"
 
-#: src/ashywall/ui/window.py:635
+#: src/ashywall/ui/window.py:712
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "下载完成：{title}"
 
-#: src/ashywall/ui/window.py:639
+#: src/ashywall/ui/window.py:716
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "下载失败：{reason}"
 
-#: src/ashywall/ui/window.py:658
+#: src/ashywall/ui/window.py:735
 msgid "Downloading the original before applying…"
 msgstr "正在下载原图，随后应用…"
 
-#: src/ashywall/ui/window.py:667
+#: src/ashywall/ui/window.py:744
 msgid "Applying wallpapers is not available"
 msgstr "无法应用壁纸"
 
-#: src/ashywall/ui/window.py:675
+#: src/ashywall/ui/window.py:752
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "无法应用壁纸：{error}"
 
-#: src/ashywall/ui/window.py:681
+#: src/ashywall/ui/window.py:758
 msgid "Wallpaper applied"
 msgstr "已应用壁纸"
 
-#: src/ashywall/ui/window.py:682
+#: src/ashywall/ui/window.py:759
 msgid "Wallpaper applied to the light style"
 msgstr "已将壁纸应用于浅色样式"
 
-#: src/ashywall/ui/window.py:683
+#: src/ashywall/ui/window.py:760
 msgid "Wallpaper applied to the dark style"
 msgstr "已将壁纸应用于深色样式"
 
-#: src/ashywall/ui/window.py:688
+#: src/ashywall/ui/window.py:765
 msgid "Undo"
 msgstr "撤销"
 
-#: src/ashywall/ui/window.py:704
+#: src/ashywall/ui/window.py:781
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "无法恢复上一张壁纸：{error}"
 
-#: src/ashywall/ui/window.py:712
+#: src/ashywall/ui/window.py:789
 msgid "Previous wallpaper restored"
 msgstr "已恢复上一张壁纸"
 
-#: src/ashywall/ui/window.py:717
+#: src/ashywall/ui/window.py:805
+#, python-brace-format
+msgid "Duplicates could not be removed: {error}"
+msgstr "无法移除重复项：{error}"
+
+#: src/ashywall/ui/window.py:816
+#, python-brace-format
+msgid "{count} file moved to the trash ({size})"
+msgid_plural "{count} files moved to the trash ({size})"
+msgstr[0] "已将 {count} 个文件移到回收站（{size}）"
+
+#: src/ashywall/ui/window.py:824
+#, python-brace-format
+msgid "{count} file could not be moved to the trash"
+msgid_plural "{count} files could not be moved to the trash"
+msgstr[0] "无法将 {count} 个文件移到回收站"
+
+#: src/ashywall/ui/window.py:835
 msgid "Add Folder to Library"
 msgstr "将文件夹添加到图库"
 
-#: src/ashywall/ui/window.py:728
+#: src/ashywall/ui/window.py:846
 msgid "Only local folders can be added"
 msgstr "只能添加本地文件夹"
 
-#: src/ashywall/ui/window.py:735
+#: src/ashywall/ui/window.py:853
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "正在添加“{name}”…"
 
-#: src/ashywall/ui/window.py:740
+#: src/ashywall/ui/window.py:858
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "已从图库中移除“{name}”"
 
-#: src/ashywall/ui/window.py:779
+#: src/ashywall/ui/window.py:897
 msgid "Looking for wallpapers…"
 msgstr "正在查找壁纸…"
 
-#: src/ashywall/ui/window.py:780
+#: src/ashywall/ui/window.py:898
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "正在检查图像：第 {processed} 张，共 {total} 张…"
 
-#: src/ashywall/ui/window.py:796
+#: src/ashywall/ui/window.py:914
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} 个文件无法读取"
 
-#: src/ashywall/ui/window.py:803
+#: src/ashywall/ui/window.py:921
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "未找到文件夹：{path}"
 
-#: src/ashywall/ui/window.py:832
+#: src/ashywall/ui/window.py:950
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "无法更新图库：{error}"
 
-#: src/ashywall/ui/window.py:871
+#: src/ashywall/ui/window.py:990
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr "自动更换已停止：没有符合设置的壁纸"
 
-#: src/ashywall/ui/window.py:877
+#: src/ashywall/ui/window.py:996
 #, python-brace-format
 msgid "Automatic change could not be updated: {error}"
 msgstr "无法更新自动更换：{error}"
 
-#: src/ashywall/ui/window.py:910
+#: src/ashywall/ui/window.py:1029
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "无法启动自动更换：{error}"
 
-#: src/ashywall/ui/window.py:922
+#: src/ashywall/ui/window.py:1041
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "无法保留当前壁纸：{error}"
 
-#: src/ashywall/ui/window.py:927
+#: src/ashywall/ui/window.py:1046
 msgid "Automatic change turned off"
 msgstr "自动更换已关闭"
 
-#: src/ashywall/ui/window.py:928
+#: src/ashywall/ui/window.py:1047
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr "自动更换已关闭；“{name}”将保留为壁纸"
 
-#: src/ashywall/ui/window.py:936
+#: src/ashywall/ui/window.py:1055
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "无法更换壁纸：{error}"
 
-#: src/ashywall/ui/window.py:939
+#: src/ashywall/ui/window.py:1058
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "当前显示：{name}"

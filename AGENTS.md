@@ -22,7 +22,8 @@ src/ashywall/
                       connections (persistent HTTPS connections, name cache),
                       remote_images (remote thumbnails, full-resolution
                       preview cache, verified downloads), rotation (GNOME
-                      slideshow XML for the automatic change).
+                      slideshow XML for the automatic change), duplicates
+                      (identical copies to the trash).
   providers/          base (RemoteWallpaper, RemoteQuery, URL validation),
                       local (system catalogs/folders), biglinux (BigLinux
                       wallpaper packages on GitHub), wallhaven (API v1),
@@ -31,7 +32,9 @@ src/ashywall/
   desktop/gnome.py    Apply/restore through org.gnome.desktop.background.
   ui/                 Window, gallery (lazy list model, library reader),
                       local and remote detail pages, shared detail widgets,
-                      full-screen image viewer, automatic change dialog,
+                      full-screen image viewer and its session, entry
+                      navigator (previous/next), automatic change,
+                      duplicates dialog,
                       preferences, thumbnail loader, index, explore and
                       download controllers, style.css.
 tests/                pytest suite (services, discovery, GNOME settings).

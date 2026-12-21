@@ -3,10 +3,11 @@
 from collections.abc import Callable
 from concurrent.futures import Future
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
 from ..i18n import _
 from .background_tasks import BackgroundRunner
+from .entry_navigator import arrow_step, step_button
 
 PREVIEW_HEIGHT = 420
 # picture-options values whose result is "fill the screen and crop".
@@ -101,6 +102,8 @@ class PreviewPanel(Gtk.Box):
     """Preview area plus the optional screen-crop simulation switch."""
 
     __gtype_name__ = "AshyWallPreviewPanel"
+    # Kept from one wallpaper to the next while the application runs.
+    _simulating = False
 
     def __init__(
         self,
@@ -152,6 +155,10 @@ class PreviewPanel(Gtk.Box):
         overlay.add_overlay(self._error)
         overlay.add_overlay(self._progress)
         overlay.add_overlay(self._fullscreen_button)
+        self._step_buttons = {delta: step_button(delta) for delta in (-1, 1)}
+        for button in self._step_buttons.values():
+            button.set_visible(False)
+            overlay.add_overlay(button)
         self._on_fullscreen: Callable[[], None] | None = None
         clicks = Gtk.GestureClick()
         clicks.connect("released", lambda *_a: self._open_fullscreen())
@@ -183,6 +190,21 @@ class PreviewPanel(Gtk.Box):
         self._simulate_row.connect("notify::active", self._on_simulate_toggled)
         group.add(self._simulate_row)
         self.append(group)
+        # The monitor is known only once the panel is on screen.
+        self.connect(
+            "map",
+            lambda _p: self._simulate_row.set_active(PreviewPanel._simulating),
+        )
+
+    def connect_steps(self, on_step: Callable[[int], None]) -> None:
+        for delta, button in self._step_buttons.items():
+            button.connect("clicked", lambda _b, d=delta: on_step(d))
+
+    def set_neighbors(self, previous: bool, following: bool) -> None:
+        for delta, available in ((-1, previous), (1, following)):
+            button = self._step_buttons[delta]
+            button.set_visible(previous or following)
+            button.set_sensitive(available)
 
     @staticmethod
     def _idle_subtitle() -> str:
@@ -247,6 +269,7 @@ class PreviewPanel(Gtk.Box):
         self._error.set_visible(True)
 
     def _on_simulate_toggled(self, row: Adw.SwitchRow, _pspec: object) -> None:
+        PreviewPanel._simulating = row.get_active()
         monitor = monitor_pixels(self) if row.get_active() else None
         if monitor is None:
             self._aspect.set_ratio(self._ratio)
@@ -263,6 +286,39 @@ class PreviewPanel(Gtk.Box):
                 "Simulated for a {width} × {height} display. Panels, docks and extensions are not shown."
             ).format(width=width, height=height)
         )
+
+
+class BrowsablePage(Adw.NavigationPage):
+    """A detail page that can give way to the next or previous wallpaper."""
+
+    __gtype_name__ = "AshyWallBrowsablePage"
+    __gsignals__ = {
+        "step-requested": (GObject.SignalFlags.RUN_FIRST, None, (int,)),
+        "view-requested": (GObject.SignalFlags.RUN_FIRST, None, ()),
+    }
+
+    _preview: PreviewPanel
+
+    def _install_browsing(self) -> None:
+        self._preview.connect_steps(lambda delta: self.emit("step-requested", delta))
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", self._on_browse_key)
+        self.add_controller(keys)
+
+    def _on_browse_key(
+        self,
+        _controller: Gtk.EventControllerKey,
+        keyval: int,
+        _keycode: int,
+        state: Gdk.ModifierType,
+    ) -> bool:
+        step = arrow_step(self, keyval, state)
+        if step:
+            self.emit("step-requested", step)
+        return bool(step)
+
+    def set_neighbors(self, previous: bool, following: bool) -> None:
+        self._preview.set_neighbors(previous, following)
 
 
 def detail_layout(*children: Gtk.Widget) -> Gtk.Widget:

@@ -17,6 +17,7 @@ from ..services.remote_images import OriginalCache, RemoteThumbnailCache
 from .background_tasks import BackgroundRunner, run_on_main
 from .detail_page import Attribution, attribution_rows, render_texture
 from .detail_widgets import (
+    BrowsablePage,
     FavoriteButton,
     PreviewPanel,
     apply_button,
@@ -25,7 +26,6 @@ from .detail_widgets import (
 )
 from .download_manager import PROGRESS_INTERVAL, DownloadManager
 from .errors import error_text
-from .image_viewer import open_viewer
 from .wallpaper_card import dimensions_text
 
 # Shown until the original arrives (or instead of it): sharp enough for the panel.
@@ -51,7 +51,7 @@ def describe_error(error: Exception) -> str:
     return text or error.__class__.__name__
 
 
-class RemoteDetailPage(Adw.NavigationPage):
+class RemoteDetailPage(BrowsablePage):
     __gtype_name__ = "AshyWallRemoteDetailPage"
     __gsignals__ = {
         "apply-requested": (GObject.SignalFlags.RUN_FIRST, None, (object, str)),
@@ -110,6 +110,7 @@ class RemoteDetailPage(Adw.NavigationPage):
 
         self.connect("hidden", self._on_hidden)
         self.connect("showing", self._on_showing)
+        self._install_browsing()
         self._show_state()
         self._load_preview()
         self._load_details(details_loader)
@@ -184,20 +185,7 @@ class RemoteDetailPage(Adw.NavigationPage):
         self._preview.set_caption(None)
         self._preview.set_progress(None)
         self._preview.load(lambda: render_texture(path))
-        self._preview.set_fullscreen_handler(self._open_fullscreen)
-
-    def _open_fullscreen(self) -> None:
-        if self._full_path is None:
-            return
-        open_viewer(
-            self,
-            self.item.title,
-            self._full_path,
-            self.item.width,
-            self.item.height,
-            self._preview.crops,
-            self._runner,
-        )
+        self._preview.set_fullscreen_handler(lambda: self.emit("view-requested"))
 
     def _fetch_original(self) -> None:
         """Fetch the original into the preview cache, never into the library."""

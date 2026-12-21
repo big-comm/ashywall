@@ -97,16 +97,23 @@ class GalleryModel(GObject.Object, Gio.ListModel):
                 page[position % PAGE_SIZE] = WallpaperItem(entry)
             self.items_changed(position, 1, 1)
             return
-        identity = entry_identity(entry)
-        for index, item in enumerate(self._online):
-            if item.entry is not None and entry_identity(item.entry) == identity:
-                self._online[index] = WallpaperItem(entry)
-                self.items_changed(len(self._ids) + index, 1, 1)
-                return
+        position = self.position_of(entry)
+        if position is not None:
+            self._online[position - len(self._ids)] = WallpaperItem(entry)
+            self.items_changed(position, 1, 1)
 
     def entry_at(self, position: int) -> GalleryEntry | None:
         item = self.do_get_item(position)
         return item.entry if item is not None else None
+
+    def position_of(self, entry: GalleryEntry) -> int | None:
+        if isinstance(entry, Wallpaper):
+            return self._local_position(entry.id)
+        identity = entry_identity(entry)
+        for index, item in enumerate(self._online):
+            if item.entry is not None and entry_identity(item.entry) == identity:
+                return len(self._ids) + index
+        return None
 
     # Internals -------------------------------------------------------------
 

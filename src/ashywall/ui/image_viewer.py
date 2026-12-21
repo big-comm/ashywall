@@ -5,19 +5,60 @@ The file is decoded at full resolution in a worker thread (reduced only past
 "as wallpaper" is what the desktop would show with the image zoomed to fill
 the screen. "Actual size" maps one image pixel to one screen pixel, also on
 scaled displays.
+
+The arrow keys go through the gallery's wallpapers without leaving full
+screen, and Enter applies the one being shown. The next image in the same
+direction is decoded ahead, so moving on is immediate.
 """
 
+import threading
+from collections.abc import Callable
 from concurrent.futures import Future
+from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
+from typing import Protocol
 
-from gi.repository import Adw, Gdk, GLib, Gtk, Pango
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
 from ..i18n import _
 from ..services.thumbnails import decode_for_display
 from .background_tasks import BackgroundRunner
+from .detail_widgets import apply_button
+from .entry_navigator import arrow_step, step_button
 
 CONTROLS_TIMEOUT_MS = 2500
+# Online originals start loading only if the user stays on the image this long.
+FETCH_DELAY_MS = 400
+
+
+@dataclass(frozen=True, slots=True)
+class ViewerImage:
+    """What the viewer needs to know about one wallpaper."""
+
+    title: str
+    width: int
+    height: int
+    # Whether the desktop would crop it to fill the screen.
+    crops: bool
+    # The full-resolution file, when it is on this computer.
+    path: Path | None
+    # Otherwise, blocking calls for a smaller version and for the original
+    # (absent when it loads only on request).
+    reduced: Callable[[], Path] | None = None
+    fetch: Callable[[threading.Event], Path] | None = None
+
+
+class ViewerSource(Protocol):
+    """Where the images come from and what happens to them."""
+
+    apply_unavailable_reason: str | None
+
+    def current(self) -> ViewerImage: ...
+    def peek(self, delta: int) -> ViewerImage | None: ...
+    def move(self, delta: int) -> ViewerImage | None: ...
+    def apply(self, mode: str) -> None: ...
+    def closed(self) -> None: ...
 
 
 class ViewMode(StrEnum):
@@ -43,39 +84,47 @@ class ImageViewer(Adw.Window):
     def __init__(
         self,
         parent: Gtk.Window | None,
-        title: str,
-        path: Path,
-        width: int,
-        height: int,
-        crops: bool,
+        source: ViewerSource,
         runner: BackgroundRunner,
+        fetch_runner: BackgroundRunner,
     ) -> None:
+        image = source.current()
         super().__init__(
-            title=title,
+            title=image.title,
             transient_for=parent,
             modal=True,
             destroy_with_parent=True,
         )
         self.add_css_class("image-viewer")
-        self._width = width
-        self._height = height
-        self._crops = crops
+        self._source = source
+        self._runner = runner
+        self._fetch_runner = fetch_runner
+        self._image = image
+        self._direction = 1
+        self._cancel_fetch: threading.Event | None = None
+        self._fetch_source: int | None = None
+        # The neighbor decoded ahead of time.
+        self._ready: tuple[Path, Gdk.Texture] | None = None
+        self._ahead: Future[None] | None = None
+        # These describe the texture on screen, which changes after loading.
+        self._width = image.width
+        self._height = image.height
+        self._crops = image.crops
+        self._reduced = False
+        self._shown: ViewerImage | None = None
         self._texture: Gdk.Texture | None = None
         self._mode = ViewMode.WALLPAPER
         self._size = (0, 0)
         self._hide_source: int | None = None
         self._pending: Future[None] | None = None
         self._drag_origin = (0.0, 0.0)
+        self._pointer: tuple[float, float] | None = None
         self._anchor: tuple[float, float, float, float] | None = None
         # Scroll position to set once the actual-size layout is allocated.
         self._position_pending = False
 
         self._picture = Gtk.Picture(can_shrink=True)
-        self._picture.update_property(
-            [Gtk.AccessibleProperty.LABEL],
-            [_("Full-screen view of {title}").format(title=title)],
-        )
-        self._scrolled = Gtk.ScrolledWindow(child=self._picture)
+        self._scrolled = Gtk.ScrolledWindow(child=self._picture, focusable=True)
 
         self._spinner = Adw.Spinner(
             width_request=48,
@@ -104,7 +153,7 @@ class ImageViewer(Adw.Window):
         overlay.add_overlay(self._spinner)
         overlay.add_overlay(self._error)
         self._controls = Gtk.Revealer(
-            child=self._build_controls(title),
+            child=self._build_controls(),
             transition_type=Gtk.RevealerTransitionType.CROSSFADE,
             valign=Gtk.Align.START,
             reveal_child=True,
@@ -117,19 +166,32 @@ class ImageViewer(Adw.Window):
         )
         overlay.add_overlay(self._controls)
         overlay.add_overlay(self._info_revealer)
-        self.set_content(overlay)
+        self._step_buttons = {delta: step_button(delta) for delta in (-1, 1)}
+        self._step_revealers = []
+        for delta, button in self._step_buttons.items():
+            button.connect("clicked", lambda _b, d=delta: self._step(d))
+            revealer = Gtk.Revealer(
+                child=button,
+                transition_type=Gtk.RevealerTransitionType.CROSSFADE,
+                halign=button.get_halign(),
+                valign=Gtk.Align.CENTER,
+                reveal_child=True,
+            )
+            self._step_revealers.append(revealer)
+            overlay.add_overlay(revealer)
+        self._toasts = Adw.ToastOverlay(child=overlay)
+        self.set_content(self._toasts)
+        self.set_focus(self._scrolled)
 
+        self._install_actions()
         self._install_controllers()
         self.connect("close-request", self._on_close_request)
         self._apply_mode(ViewMode.WALLPAPER)
-        self._update_info()
-        self._pending = runner.submit(
-            lambda: load_full_texture(path), self._on_loaded, self._on_failed
-        )
+        self._show_image(image)
 
     # Construction ----------------------------------------------------------
 
-    def _build_controls(self, title: str) -> Gtk.Widget:
+    def _build_controls(self) -> Gtk.Widget:
         self._mode_buttons: dict[ViewMode, Gtk.ToggleButton] = {}
         modes = Gtk.Box()
         modes.add_css_class("linked")
@@ -160,14 +222,13 @@ class ImageViewer(Adw.Window):
             self._mode_buttons[mode] = button
         self._mode_buttons[ViewMode.WALLPAPER].set_active(True)
 
-        heading = Gtk.Label(
-            label=title,
+        self._heading = Gtk.Label(
             ellipsize=Pango.EllipsizeMode.END,
             hexpand=True,
             xalign=0,
             max_width_chars=40,
         )
-        heading.add_css_class("heading")
+        self._heading.add_css_class("heading")
         close = Gtk.Button(
             icon_name="window-close-symbolic", tooltip_text=_("Close (Esc)")
         )
@@ -183,10 +244,27 @@ class ImageViewer(Adw.Window):
         bar.add_css_class("toolbar")
         bar.add_css_class("osd")
         bar.add_css_class("viewer-controls")
-        bar.append(heading)
+        bar.append(self._heading)
         bar.append(modes)
+        bar.append(apply_button(_("Apply"), self._source.apply_unavailable_reason))
         bar.append(close)
         return bar
+
+    def _install_actions(self) -> None:
+        group = Gio.SimpleActionGroup()
+        self._apply_action = Gio.SimpleAction(
+            name="apply",
+            parameter_type=GLib.VariantType("s"),
+            enabled=self._source.apply_unavailable_reason is None,
+        )
+        self._apply_action.connect(
+            "activate", lambda _a, mode: self._source.apply(mode.get_string())
+        )
+        group.add_action(self._apply_action)
+        self.insert_action_group("detail", group)
+
+    def add_toast(self, toast: Adw.Toast) -> None:
+        self._toasts.add_toast(toast)
 
     def _install_controllers(self) -> None:
         keys = Gtk.EventControllerKey()
@@ -194,7 +272,7 @@ class ImageViewer(Adw.Window):
         self.add_controller(keys)
 
         motion = Gtk.EventControllerMotion()
-        motion.connect("motion", lambda *_a: self._show_controls())
+        motion.connect("motion", self._on_motion)
         self.add_controller(motion)
 
         clicks = Gtk.GestureClick()
@@ -207,32 +285,147 @@ class ImageViewer(Adw.Window):
         drag.connect("drag-end", lambda *_a: self._update_cursor())
         self._scrolled.add_controller(drag)
 
+    # Browsing --------------------------------------------------------------
+
+    def _step(self, delta: int) -> None:
+        image = self._source.move(delta)
+        if image is not None:
+            self._direction = delta
+            self._show_image(image)
+
+    def update_neighbors(self) -> None:
+        for delta, button in self._step_buttons.items():
+            button.set_sensitive(self._source.peek(delta) is not None)
+
+    def _show_image(self, image: ViewerImage) -> None:
+        """Load ``image``; the previous one stays on screen until it is ready."""
+        self._stop_loading()
+        self._image = image
+        self.set_title(image.title)
+        self._heading.set_label(image.title)
+        self._picture.update_property(
+            [Gtk.AccessibleProperty.LABEL],
+            [_("Full-screen view of {title}").format(title=image.title)],
+        )
+        self._info.set_label(
+            _("{width} × {height} px").format(width=image.width, height=image.height)
+        )
+        self._error.set_visible(False)
+        self._spinner.set_visible(True)
+        self.update_neighbors()
+        if image.path is not None:
+            self._load(image, image.path)
+            return
+        if image.reduced is not None:
+            reduced = image.reduced
+            self._pending = self._runner.submit(
+                lambda: load_full_texture(reduced()),
+                lambda texture: self._on_loaded(image, texture, reduced=True),
+                lambda error: self._on_failed(image, error),
+            )
+        if image.fetch is not None:
+            self._fetch_source = GLib.timeout_add(FETCH_DELAY_MS, self._fetch, image)
+
+    def _load(self, image: ViewerImage, path: Path) -> None:
+        if self._ready is not None and self._ready[0] == path:
+            self._on_loaded(image, self._ready[1])
+            return
+        self._pending = self._runner.submit(
+            lambda: load_full_texture(path),
+            lambda texture: self._on_loaded(image, texture),
+            lambda error: self._on_failed(image, error),
+        )
+
+    def _fetch(self, image: ViewerImage) -> bool:
+        self._fetch_source = None
+        fetch = image.fetch
+        cancel = threading.Event()
+        self._cancel_fetch = cancel
+        self._fetch_runner.submit(
+            lambda: fetch(cancel),
+            lambda path: image is self._image and self._load(image, path),
+            # The reduced version stays, and the information line says so.
+            lambda _error: image is self._image and self._spinner.set_visible(False),
+        )
+        return GLib.SOURCE_REMOVE
+
+    def _decode_ahead(self) -> None:
+        following = self._source.peek(self._direction)
+        self._ready = None
+        if following is None or following.path is None:
+            return
+        path = following.path
+
+        def keep(texture: Gdk.Texture) -> None:
+            # Late results for a neighbor already left behind are dropped.
+            following = self._source.peek(self._direction)
+            if (
+                self._texture is not None
+                and following is not None
+                and following.path == path
+            ):
+                self._ready = (path, texture)
+
+        self._ahead = self._runner.submit(
+            lambda: load_full_texture(path), keep, lambda _error: None
+        )
+
+    def _stop_loading(self) -> None:
+        for future in (self._pending, self._ahead):
+            if future is not None:
+                future.cancel()
+        self._pending = self._ahead = None
+        if self._cancel_fetch is not None:
+            self._cancel_fetch.set()
+            self._cancel_fetch = None
+        if self._fetch_source is not None:
+            GLib.source_remove(self._fetch_source)
+            self._fetch_source = None
+
     # Loading ---------------------------------------------------------------
 
-    def _on_loaded(self, texture: Gdk.Texture) -> None:
+    def _on_loaded(
+        self, image: ViewerImage, texture: Gdk.Texture, reduced: bool = False
+    ) -> None:
+        if image is not self._image or (reduced and self._shown is image):
+            return
+        self._shown = image
         self._pending = None
-        self._spinner.set_visible(False)
+        self._error.set_visible(False)
+        self._spinner.set_visible(reduced and image.fetch is not None)
         self._texture = texture
+        self._reduced = reduced
+        self._width, self._height = image.width, image.height
+        self._crops = image.crops
         self._picture.set_paintable(texture)
+        self._anchor = None
         self._position_pending = self._mode is ViewMode.ACTUAL
         self._apply_mode(self._mode)
+        self.queue_resize()  # Same-size images still need the position reset.
         self._update_info()
-        self._schedule_hide()
+        if self._controls.get_reveal_child():
+            self._schedule_hide()
+        if not reduced:
+            self._decode_ahead()
 
-    def _on_failed(self, _error: Exception) -> None:
+    def _on_failed(self, image: ViewerImage, _error: Exception) -> None:
+        if image is not self._image:
+            return
         self._pending = None
+        self._picture.set_paintable(None)
+        self._texture = None
         self._spinner.set_visible(False)
         self._error.set_visible(True)
 
     def _on_close_request(self, _window: Adw.Window) -> bool:
-        if self._pending is not None:
-            self._pending.cancel()
+        self._stop_loading()
         if self._hide_source is not None:
             GLib.source_remove(self._hide_source)
             self._hide_source = None
         # Drop the full-size texture right away instead of waiting for collection.
         self._picture.set_paintable(None)
-        self._texture = None
+        self._texture = self._ready = None
+        self._source.closed()
         return False
 
     # Modes -----------------------------------------------------------------
@@ -338,7 +531,9 @@ class ImageViewer(Adw.Window):
         )
         texture_width, texture_height = self._texture_size()
         parts = [dimensions]
-        if self._texture is not None and texture_width < self._width:
+        if self._reduced:
+            parts.append(_("reduced preview"))
+        elif self._texture is not None and texture_width < self._width:
             parts.append(
                 _("shown reduced to {width} × {height} to save memory").format(
                     width=texture_width, height=texture_height
@@ -370,11 +565,17 @@ class ImageViewer(Adw.Window):
         _controller: Gtk.EventControllerKey,
         keyval: int,
         _keycode: int,
-        _state: Gdk.ModifierType,
+        state: Gdk.ModifierType,
     ) -> bool:
+        if step := arrow_step(self, keyval, state):
+            self._step(step)
+            return True
         name = Gdk.keyval_name(keyval) or ""
         if name in ("Escape", "F11", "q"):
             self.close()
+            return True
+        if name in ("Return", "KP_Enter"):
+            self._apply_action.activate(GLib.Variant("s", "both"))
             return True
         mode = {"w": ViewMode.WALLPAPER, "f": ViewMode.WHOLE, "1": ViewMode.ACTUAL}.get(
             name.lower()
@@ -421,11 +622,17 @@ class ImageViewer(Adw.Window):
 
     # Controls visibility ---------------------------------------------------
 
+    def _on_motion(
+        self, _controller: Gtk.EventControllerMotion, x: float, y: float
+    ) -> None:
+        # GTK also reports motion when the content changes under a still pointer.
+        if self._pointer != (x, y):
+            self._pointer = (x, y)
+            self._show_controls()
+
     def _show_controls(self) -> None:
         if not self._controls.get_reveal_child():
-            self._controls.set_reveal_child(True)
-            self._info_revealer.set_reveal_child(True)
-            self._update_cursor()
+            self._reveal_controls(True)
         self._schedule_hide()
 
     def _schedule_hide(self) -> None:
@@ -436,31 +643,10 @@ class ImageViewer(Adw.Window):
     def _hide_controls(self) -> bool:
         self._hide_source = None
         if self._texture is not None:
-            self._controls.set_reveal_child(False)
-            self._info_revealer.set_reveal_child(False)
-            self._update_cursor()
+            self._reveal_controls(False)
         return GLib.SOURCE_REMOVE
 
-
-def open_viewer(
-    widget: Gtk.Widget,
-    title: str,
-    path: Path,
-    width: int,
-    height: int,
-    crops: bool,
-    runner: BackgroundRunner,
-) -> ImageViewer:
-    root = widget.get_root()
-    viewer = ImageViewer(
-        root if isinstance(root, Gtk.Window) else None,
-        title,
-        path,
-        width,
-        height,
-        crops,
-        runner,
-    )
-    viewer.fullscreen()
-    viewer.present()
-    return viewer
+    def _reveal_controls(self, reveal: bool) -> None:
+        for revealer in (self._controls, self._info_revealer, *self._step_revealers):
+            revealer.set_reveal_child(reveal)
+        self._update_cursor()

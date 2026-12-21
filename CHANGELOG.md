@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Move between wallpapers with the arrow keys or the side buttons, in the
+  details and in full screen. In full screen, Enter applies the picture shown.
+- Remove Duplicates, in the main menu, moves identical copies in personal
+  folders and downloads to the trash and keeps favorites, collections and
+  credits.
+
 - The interface is available in the 29 BigCommunity languages. Catalogs
   follow each language's GNOME terminology and plural rules; the desktop
   entry and AppStream summary are localized as well. Checked in German,

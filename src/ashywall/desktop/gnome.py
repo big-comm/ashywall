@@ -18,6 +18,7 @@ from pathlib import Path
 from gi.repository import Gio, GLib
 
 BACKGROUND_SCHEMA = "org.gnome.desktop.background"
+SCREENSAVER_SCHEMA = "org.gnome.desktop.screensaver"
 STATE_KEYS: tuple[str, ...] = (
     "picture-uri",
     "picture-uri-dark",
@@ -67,23 +68,42 @@ def is_sandboxed() -> bool:
     return os.path.exists("/.flatpak-info")
 
 
-def background_schema_installed() -> bool:
+def _schema_installed(schema: str) -> bool:
     source = Gio.SettingsSchemaSource.get_default()
-    return source is not None and source.lookup(BACKGROUND_SCHEMA, True) is not None
+    return source is not None and source.lookup(schema, True) is not None
+
+
+def background_schema_installed() -> bool:
+    return _schema_installed(BACKGROUND_SCHEMA)
 
 
 class GnomeBackground:
-    def __init__(self, settings: Gio.Settings | None = None) -> None:
+    def __init__(
+        self,
+        settings: Gio.Settings | None = None,
+        lock_screen: Gio.Settings | None = None,
+    ) -> None:
         if settings is None:
             if not background_schema_installed():
                 raise DesktopError(
                     "The GNOME background settings schema is not installed"
                 )
             settings = Gio.Settings.new(BACKGROUND_SCHEMA)
+            if _schema_installed(SCREENSAVER_SCHEMA):
+                lock_screen = Gio.Settings.new(SCREENSAVER_SCHEMA)
         self._settings = settings
+        self._lock_screen = lock_screen
 
     def read_state(self) -> BackgroundState:
         return BackgroundState({key: self._read(key) for key in STATE_KEYS})
+
+    def files_in_use(self) -> frozenset[Path]:
+        """The picture files of the light and dark styles and the lock screen."""
+        uris = [self._read(key) for key in ("picture-uri", "picture-uri-dark")]
+        if self._lock_screen is not None:
+            uris.append(self._lock_screen.get_string("picture-uri"))
+        files = (Gio.File.new_for_uri(uri).get_path() for uri in uris)
+        return frozenset(Path(file) for file in files if file)
 
     def _read(self, key: str) -> str:
         # Every key used here is a string or an enum, and enums are stored as their nick.

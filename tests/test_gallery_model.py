@@ -9,6 +9,7 @@ gi.require_version("Gtk", "4.0")
 
 from ashywall.models.wallpaper import SourceKind, Wallpaper  # noqa: E402
 from ashywall.providers.base import RemoteWallpaper  # noqa: E402
+from ashywall.ui.entry_navigator import LOAD_AHEAD, EntryNavigator  # noqa: E402
 from ashywall.ui.gallery_model import MAX_PAGES, PAGE_SIZE, GalleryModel  # noqa: E402
 
 
@@ -94,3 +95,34 @@ def test_replace_and_append_update_single_positions() -> None:
     assert changes[-1] == (4, 0, 1) and model.get_n_items() == 5
     model.replace(remote("a"))
     assert changes[-1] == (3, 1, 1)
+
+
+def test_navigator_follows_the_gallery_order_and_stops_at_the_ends() -> None:
+    model = GalleryModel()
+    model.reset([1, 2, 3], Rows(missing={2}), [remote("a")])
+    navigator = EntryNavigator(model, model.entry_at(0))
+    assert navigator.peek(-1) is None and navigator.move(-1) is None
+    assert navigator.move(1).id == 3  # Row 2 was deleted meanwhile.
+    assert navigator.move(1).remote_id == "a"
+    assert navigator.move(1) is None and navigator.current.remote_id == "a"
+    assert navigator.move(-1).id == 3
+
+
+def test_navigator_keeps_its_place_when_the_entry_leaves_the_list() -> None:
+    model = GalleryModel()
+    model.reset([1, 2, 3], Rows())
+    navigator = EntryNavigator(model, model.entry_at(1))
+    model.reset([1, 3], Rows())  # 2 is no longer a favorite.
+    assert (navigator.peek(-1).id, navigator.peek(1).id) == (1, 3)
+
+
+def test_navigator_asks_for_more_online_results_near_the_end() -> None:
+    model = GalleryModel()
+    model.reset([], None, [remote(str(i)) for i in range(LOAD_AHEAD + 3)])
+    asked = []
+    navigator = EntryNavigator(model, model.entry_at(0), lambda: asked.append(1))
+    navigator.move(1)
+    assert not asked
+    navigator.move(1)
+    navigator.move(1)
+    assert asked

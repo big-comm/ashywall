@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 16:58-0300\n"
+"POT-Creation-Date: 2026-12-21 18:54-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -79,7 +79,7 @@ msgstr "Колекции"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:547
+#: src/ashywall/ui/window.py:623
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -103,186 +103,187 @@ msgstr "Изтегляния"
 msgid "My folder “{name}”"
 msgstr "Моята папка „{name}“"
 
-#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/remote_detail_page.py:89
+#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:249
+#: src/ashywall/ui/remote_detail_page.py:89
 msgid "Apply"
 msgstr "Прилагане"
 
-#: src/ashywall/ui/detail_page.py:138 src/ashywall/ui/remote_detail_page.py:402
+#: src/ashywall/ui/detail_page.py:129 src/ashywall/ui/remote_detail_page.py:390
 msgid "Details"
 msgstr "Подробности"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:412
+#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
 msgid "Dimensions"
 msgstr "Размери"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:412
+#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} px"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:415
+#: src/ashywall/ui/detail_page.py:135 src/ashywall/ui/remote_detail_page.py:403
 msgid "Aspect Ratio"
 msgstr "Съотношение на страните"
 
-#: src/ashywall/ui/detail_page.py:145 src/ashywall/ui/remote_detail_page.py:418
+#: src/ashywall/ui/detail_page.py:136 src/ashywall/ui/remote_detail_page.py:406
 msgid "File Size"
 msgstr "Размер на файла"
 
-#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/remote_detail_page.py:422
+#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/remote_detail_page.py:410
 msgid "Format"
 msgstr "Формат"
 
-#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/preferences_dialog.py:169
-#: src/ashywall/ui/remote_detail_page.py:419
-#: src/ashywall/ui/remote_detail_page.py:471
+#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/remote_detail_page.py:407
+#: src/ashywall/ui/remote_detail_page.py:459
 #: src/ashywall/ui/rotation_dialog.py:184
 msgid "Unknown"
 msgstr "Неизвестно"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:423
+#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:411
 msgid "Source"
 msgstr "Източник"
 
-#: src/ashywall/ui/detail_page.py:153
+#: src/ashywall/ui/detail_page.py:144
 msgid "Location"
 msgstr "Местоположение"
 
-#: src/ashywall/ui/detail_page.py:157 src/ashywall/ui/remote_detail_page.py:295
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:283
 msgid "Show in Folder"
 msgstr "Показване в папката"
 
-#: src/ashywall/ui/detail_page.py:166
+#: src/ashywall/ui/detail_page.py:157
 msgid "Dark Style Variant"
 msgstr "Вариант за тъмния стил"
 
-#: src/ashywall/ui/detail_page.py:173 src/ashywall/ui/detail_page.py:310
-#: src/ashywall/ui/detail_page.py:319
+#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:301
+#: src/ashywall/ui/detail_page.py:310
 msgid "Author"
 msgstr "Автор"
 
-#: src/ashywall/ui/detail_page.py:173 src/ashywall/ui/detail_page.py:175
-#: src/ashywall/ui/detail_page.py:315 src/ashywall/ui/detail_page.py:319
-#: src/ashywall/ui/detail_page.py:324
+#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:166
+#: src/ashywall/ui/detail_page.py:306 src/ashywall/ui/detail_page.py:310
+#: src/ashywall/ui/detail_page.py:315
 msgid "Not provided by this source"
 msgstr "Не е посочено от този източник"
 
-#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:339
-#: src/ashywall/ui/detail_page.py:341 src/ashywall/ui/detail_page.py:345
+#: src/ashywall/ui/detail_page.py:166 src/ashywall/ui/detail_page.py:330
+#: src/ashywall/ui/detail_page.py:332 src/ashywall/ui/detail_page.py:336
 msgid "License"
 msgstr "Лиценз"
 
-#: src/ashywall/ui/detail_page.py:178
+#: src/ashywall/ui/detail_page.py:169
 msgid "License Text"
 msgstr "Текст на лиценза"
 
-#: src/ashywall/ui/detail_page.py:189 src/ashywall/ui/detail_page.py:191
+#: src/ashywall/ui/detail_page.py:180 src/ashywall/ui/detail_page.py:182
 msgid "Identical Copies"
 msgstr "Идентични копия"
 
-#: src/ashywall/ui/detail_page.py:189
+#: src/ashywall/ui/detail_page.py:180
 msgid "None in the library"
 msgstr "Няма в библиотеката"
 
-#: src/ashywall/ui/detail_page.py:193
+#: src/ashywall/ui/detail_page.py:184
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
 msgstr[0] "Още {count} файл със същото съдържание"
 msgstr[1] "Още {count} файла със същото съдържание"
 
-#: src/ashywall/ui/detail_page.py:220
+#: src/ashywall/ui/detail_page.py:211
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "Система — пакет {name}"
 
-#: src/ashywall/ui/detail_page.py:227
+#: src/ashywall/ui/detail_page.py:218
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license} (обявен от пакета {name})"
 
-#: src/ashywall/ui/detail_page.py:244
+#: src/ashywall/ui/detail_page.py:235
 msgid "Open License Text"
 msgstr "Отваряне на текста на лиценза"
 
-#: src/ashywall/ui/detail_page.py:314
+#: src/ashywall/ui/detail_page.py:305
 msgid "Uploaded By"
 msgstr "Качено от"
 
-#: src/ashywall/ui/detail_page.py:321 src/ashywall/ui/detail_page.py:324
+#: src/ashywall/ui/detail_page.py:312 src/ashywall/ui/detail_page.py:315
 msgid "Original Source"
 msgstr "Оригинален източник"
 
-#: src/ashywall/ui/detail_page.py:329
+#: src/ashywall/ui/detail_page.py:320
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "Страница в {provider}"
 
-#: src/ashywall/ui/detail_page.py:335
+#: src/ashywall/ui/detail_page.py:326
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license} (обявен в PKGBUILD на пакета)"
 
-#: src/ashywall/ui/detail_page.py:347
+#: src/ashywall/ui/detail_page.py:338
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr ""
 "Не е посочен от {provider}. Изображенията остават собственост на "
 "притежателите си."
 
-#: src/ashywall/ui/detail_widgets.py:30 src/ashywall/ui/reading_page.py:701
+#: src/ashywall/ui/detail_widgets.py:31 src/ashywall/ui/reading_page.py:701
 msgid "Open in Browser"
 msgstr "Отваряне в браузъра"
 
-#: src/ashywall/ui/detail_widgets.py:50
+#: src/ashywall/ui/detail_widgets.py:51
 msgid "Light and Dark Styles"
 msgstr "Светъл и тъмен стил"
 
-#: src/ashywall/ui/detail_widgets.py:51
+#: src/ashywall/ui/detail_widgets.py:52
 msgid "Light Style Only"
 msgstr "Само светъл стил"
 
-#: src/ashywall/ui/detail_widgets.py:52
+#: src/ashywall/ui/detail_widgets.py:53
 msgid "Dark Style Only"
 msgstr "Само тъмен стил"
 
-#: src/ashywall/ui/detail_widgets.py:62
+#: src/ashywall/ui/detail_widgets.py:63
 msgid "Choose light or dark style"
 msgstr "Избор на светъл или тъмен стил"
 
-#: src/ashywall/ui/detail_widgets.py:63
+#: src/ashywall/ui/detail_widgets.py:64
 msgid "Use for the light and dark styles"
 msgstr "Използване за светлия и тъмния стил"
 
-#: src/ashywall/ui/detail_widgets.py:83
+#: src/ashywall/ui/detail_widgets.py:84
 msgid "Remove from Favorites"
 msgstr "Премахване от любимите"
 
-#: src/ashywall/ui/detail_widgets.py:83
+#: src/ashywall/ui/detail_widgets.py:84
 msgid "Add to Favorites"
 msgstr "Добавяне към любимите"
 
-#: src/ashywall/ui/detail_widgets.py:123
+#: src/ashywall/ui/detail_widgets.py:126
 #, python-brace-format
 msgid "Preview of {title}"
 msgstr "Преглед на {title}"
 
-#: src/ashywall/ui/detail_widgets.py:132
+#: src/ashywall/ui/detail_widgets.py:135
 msgid "Could not load the preview"
 msgstr "Прегледът не може да бъде зареден"
 
-#: src/ashywall/ui/detail_widgets.py:137
+#: src/ashywall/ui/detail_widgets.py:140
 msgid "View Full Screen"
 msgstr "Преглед на цял екран"
 
-#: src/ashywall/ui/detail_widgets.py:181
+#: src/ashywall/ui/detail_widgets.py:188
 msgid "Simulate Screen Crop"
 msgstr "Симулиране на изрязването от екрана"
 
-#: src/ashywall/ui/detail_widgets.py:189
+#: src/ashywall/ui/detail_widgets.py:211
 msgid "Approximation only: panels, docks and extensions are not shown"
 msgstr "Само приблизително: панелите, доковете и разширенията не се показват"
 
-#: src/ashywall/ui/detail_widgets.py:263
+#: src/ashywall/ui/detail_widgets.py:286
 #, python-brace-format
 msgid ""
 "Simulated for a {width} × {height} display. Panels, docks and extensions are "
@@ -290,6 +291,47 @@ msgid ""
 msgstr ""
 "Симулация за екран {width} × {height}. Панелите, доковете и разширенията не "
 "се показват."
+
+#: src/ashywall/ui/duplicates_dialog.py:35
+msgid "Remove Duplicates"
+msgstr "Премахване на дубликати"
+
+#: src/ashywall/ui/duplicates_dialog.py:49
+msgid "No Duplicates"
+msgstr "Няма дубликати"
+
+#: src/ashywall/ui/duplicates_dialog.py:51
+msgid "There are no copies to remove from your folders and downloads."
+msgstr "Няма копия за премахване във вашите папки и изтегляния."
+
+#: src/ashywall/ui/duplicates_dialog.py:69
+msgid ""
+"These files have exactly the same content as another one, which stays. "
+"Favorites, collections and credits follow it."
+msgstr ""
+"Тези файлове имат точно същото съдържание като друг файл, който остава. "
+"Любимите, колекциите и данните за авторите се прехвърлят към него."
+
+#: src/ashywall/ui/duplicates_dialog.py:79
+#, python-brace-format
+msgid "Stays: {path}"
+msgstr "Остава: {path}"
+
+#: src/ashywall/ui/duplicates_dialog.py:98
+#, python-brace-format
+msgid "Move {count} File to Trash ({size})"
+msgid_plural "Move {count} Files to Trash ({size})"
+msgstr[0] "Преместване на {count} файл в кошчето ({size})"
+msgstr[1] "Преместване на {count} файла в кошчето ({size})"
+
+#: src/ashywall/ui/entry_navigator.py:87
+msgid "Previous Wallpaper"
+msgstr "Предишен тапет"
+
+#: src/ashywall/ui/entry_navigator.py:87 src/ashywall/ui/rotation_dialog.py:101
+#: src/ashywall/ui/window.py:207
+msgid "Next Wallpaper"
+msgstr "Следващ тапет"
 
 #: src/ashywall/ui/errors.py:12
 msgid "The server could not be reached. Check your connection and try again."
@@ -363,7 +405,7 @@ msgstr "Първо най-големите"
 
 #: src/ashywall/ui/gallery_page.py:87 src/ashywall/ui/gallery_page.py:99
 #: src/ashywall/ui/gallery_page.py:191 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:158 src/ashywall/ui/window.py:330
+#: src/ashywall/ui/window.py:168 src/ashywall/ui/window.py:341
 msgid "Wallpapers"
 msgstr "Тапети"
 
@@ -464,59 +506,63 @@ msgstr "Изчистване на филтрите"
 msgid "Search {provider}"
 msgstr "Търсене в {provider}"
 
-#: src/ashywall/ui/image_viewer.py:76
+#: src/ashywall/ui/image_viewer.py:136
+msgid "Could not open the image"
+msgstr "Изображението не може да бъде отворено"
+
+#: src/ashywall/ui/image_viewer.py:202
+msgid "As Wallpaper"
+msgstr "Като тапет"
+
+#: src/ashywall/ui/image_viewer.py:203
+msgid "Fill the screen, as the desktop shows it (W)"
+msgstr "Запълване на екрана, както го показва работният плот (W)"
+
+#: src/ashywall/ui/image_viewer.py:207
+msgid "Whole Image"
+msgstr "Цялото изображение"
+
+#: src/ashywall/ui/image_viewer.py:208
+msgid "Fit the whole image on the screen (F)"
+msgstr "Побиране на цялото изображение в екрана (F)"
+
+#: src/ashywall/ui/image_viewer.py:212
+msgid "Actual Size"
+msgstr "Действителен размер"
+
+#: src/ashywall/ui/image_viewer.py:213
+msgid "One image pixel per screen pixel (1)"
+msgstr "Един пиксел от изображението на пиксел от екрана (1)"
+
+#: src/ashywall/ui/image_viewer.py:233
+msgid "Close (Esc)"
+msgstr "Затваряне (Esc)"
+
+#: src/ashywall/ui/image_viewer.py:308
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "Преглед на цял екран на {title}"
 
-#: src/ashywall/ui/image_viewer.py:87
-msgid "Could not open the image"
-msgstr "Изображението не може да бъде отворено"
-
-#: src/ashywall/ui/image_viewer.py:140
-msgid "As Wallpaper"
-msgstr "Като тапет"
-
-#: src/ashywall/ui/image_viewer.py:141
-msgid "Fill the screen, as the desktop shows it (W)"
-msgstr "Запълване на екрана, както го показва работният плот (W)"
-
-#: src/ashywall/ui/image_viewer.py:145
-msgid "Whole Image"
-msgstr "Цялото изображение"
-
-#: src/ashywall/ui/image_viewer.py:146
-msgid "Fit the whole image on the screen (F)"
-msgstr "Побиране на цялото изображение в екрана (F)"
-
-#: src/ashywall/ui/image_viewer.py:150
-msgid "Actual Size"
-msgstr "Действителен размер"
-
-#: src/ashywall/ui/image_viewer.py:151
-msgid "One image pixel per screen pixel (1)"
-msgstr "Един пиксел от изображението на пиксел от екрана (1)"
-
-#: src/ashywall/ui/image_viewer.py:172
-msgid "Close (Esc)"
-msgstr "Затваряне (Esc)"
-
-#: src/ashywall/ui/image_viewer.py:336
+#: src/ashywall/ui/image_viewer.py:311 src/ashywall/ui/image_viewer.py:529
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: src/ashywall/ui/image_viewer.py:343
+#: src/ashywall/ui/image_viewer.py:535
+msgid "reduced preview"
+msgstr "намален преглед"
+
+#: src/ashywall/ui/image_viewer.py:538
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr "показано намалено до {width} × {height} за пестене на памет"
 
-#: src/ashywall/ui/image_viewer.py:348
+#: src/ashywall/ui/image_viewer.py:543
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "{zoom}% от действителния размер"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:199
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:210
 msgid "Preferences"
 msgstr "Настройки"
 
@@ -554,7 +600,7 @@ msgstr ""
 "папка никога не изтрива файловете ѝ."
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:324
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:335
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "Четене"
@@ -901,7 +947,7 @@ msgstr "Тази статия има невалиден адрес."
 msgid "The article could not be opened in the browser."
 msgstr "Статията не може да бъде отворена в браузъра."
 
-#: src/ashywall/ui/remote_detail_page.py:156
+#: src/ashywall/ui/remote_detail_page.py:157
 #, python-brace-format
 msgid ""
 "Reduced preview: {provider} asks apps to load originals ({size}) only when "
@@ -910,7 +956,7 @@ msgstr ""
 "Намален преглед: {provider} моли приложенията да зареждат оригиналите "
 "({size}) само когато ги поискате."
 
-#: src/ashywall/ui/remote_detail_page.py:163
+#: src/ashywall/ui/remote_detail_page.py:164
 #, python-brace-format
 msgid ""
 "Reduced preview: your connection is metered, so the original ({size}) is not "
@@ -919,7 +965,7 @@ msgstr ""
 "Намален преглед: връзката ви е с ограничен трафик, затова оригиналът "
 "({size}) не се зарежда автоматично."
 
-#: src/ashywall/ui/remote_detail_page.py:168
+#: src/ashywall/ui/remote_detail_page.py:169
 #, python-brace-format
 msgid ""
 "Reduced preview: the original is large ({size}), so it is loaded only when "
@@ -928,26 +974,26 @@ msgstr ""
 "Намален преглед: оригиналът е голям ({size}), затова се зарежда само при "
 "поискване."
 
-#: src/ashywall/ui/remote_detail_page.py:171
+#: src/ashywall/ui/remote_detail_page.py:172
 msgid "Load Full Resolution"
 msgstr "Зареждане в пълна резолюция"
 
-#: src/ashywall/ui/remote_detail_page.py:179
-#: src/ashywall/ui/remote_detail_page.py:336
+#: src/ashywall/ui/remote_detail_page.py:180
+#: src/ashywall/ui/remote_detail_page.py:324
 msgid "unknown size"
 msgstr "неизвестен размер"
 
-#: src/ashywall/ui/remote_detail_page.py:220
+#: src/ashywall/ui/remote_detail_page.py:208
 #, python-brace-format
 msgid "Loading the full-resolution image ({size})…"
 msgstr "Зареждане на изображението в пълна резолюция ({size})…"
 
-#: src/ashywall/ui/remote_detail_page.py:240
+#: src/ashywall/ui/remote_detail_page.py:228
 #, python-brace-format
 msgid "Loading the full-resolution image: {received} of {total}…"
 msgstr "Зареждане на изображението в пълна резолюция: {received} от {total}…"
 
-#: src/ashywall/ui/remote_detail_page.py:261
+#: src/ashywall/ui/remote_detail_page.py:249
 #, python-brace-format
 msgid ""
 "Showing a reduced preview: the full-resolution image could not be loaded. "
@@ -956,60 +1002,60 @@ msgstr ""
 "Показан е намален преглед: изображението в пълна резолюция не може да бъде "
 "заредено. {reason}"
 
-#: src/ashywall/ui/remote_detail_page.py:264
+#: src/ashywall/ui/remote_detail_page.py:252
 #: src/ashywall/ui/window_states.py:200
 msgid "Try Again"
 msgstr "Нов опит"
 
-#: src/ashywall/ui/remote_detail_page.py:278
-#: src/ashywall/ui/remote_detail_page.py:331
+#: src/ashywall/ui/remote_detail_page.py:266
+#: src/ashywall/ui/remote_detail_page.py:319
 msgid "Not Downloaded"
 msgstr "Не е изтеглено"
 
-#: src/ashywall/ui/remote_detail_page.py:279
+#: src/ashywall/ui/remote_detail_page.py:267
 msgid "Download"
 msgstr "Изтегляне"
 
-#: src/ashywall/ui/remote_detail_page.py:286
+#: src/ashywall/ui/remote_detail_page.py:274
 msgid "Cancel Download"
 msgstr "Отказ от изтеглянето"
 
-#: src/ashywall/ui/remote_detail_page.py:321
+#: src/ashywall/ui/remote_detail_page.py:309
 #: src/ashywall/ui/wallpaper_card.py:40
 msgid "Downloaded"
 msgstr "Изтеглено"
 
-#: src/ashywall/ui/remote_detail_page.py:326
+#: src/ashywall/ui/remote_detail_page.py:314
 msgid "Downloading…"
 msgstr "Изтегляне…"
 
-#: src/ashywall/ui/remote_detail_page.py:331
+#: src/ashywall/ui/remote_detail_page.py:319
 msgid "Download Failed"
 msgstr "Неуспешно изтегляне"
 
-#: src/ashywall/ui/remote_detail_page.py:342
+#: src/ashywall/ui/remote_detail_page.py:330
 #, python-brace-format
 msgid "Original file: {size}. It is saved to your Downloads section."
 msgstr "Оригинален файл: {size}. Запазва се в раздела „Изтегляния“."
 
-#: src/ashywall/ui/remote_detail_page.py:350
+#: src/ashywall/ui/remote_detail_page.py:338
 #, python-brace-format
 msgid "{received} of {total}"
 msgstr "{received} от {total}"
 
-#: src/ashywall/ui/remote_detail_page.py:372
+#: src/ashywall/ui/remote_detail_page.py:360
 msgid "Download cancelled"
 msgstr "Изтеглянето е отменено"
 
-#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:394
 msgid "Package"
 msgstr "Пакет"
 
-#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:394
 msgid "Description"
 msgstr "Описание"
 
-#: src/ashywall/ui/remote_detail_page.py:409
+#: src/ashywall/ui/remote_detail_page.py:397
 msgid "Featured On"
 msgstr "Дата на показване"
 
@@ -1058,10 +1104,6 @@ msgstr "Автоматична смяна на тапета"
 #: src/ashywall/ui/rotation_dialog.py:98
 msgid "Now Showing"
 msgstr "Показва се сега"
-
-#: src/ashywall/ui/rotation_dialog.py:101 src/ashywall/ui/window.py:196
-msgid "Next Wallpaper"
-msgstr "Следващ тапет"
 
 #: src/ashywall/ui/rotation_dialog.py:110
 msgid "Use Wallpapers From"
@@ -1119,198 +1161,221 @@ msgstr "Любим"
 msgid "Could not load image"
 msgstr "Изображението не може да бъде заредено"
 
-#: src/ashywall/ui/window.py:191
+#: src/ashywall/ui/window.py:201
 msgid "Refresh Library"
 msgstr "Обновяване на библиотеката"
 
-#: src/ashywall/ui/window.py:192
+#: src/ashywall/ui/window.py:202
+msgid "Remove Duplicates…"
+msgstr "Премахване на дубликати…"
+
+#: src/ashywall/ui/window.py:203
 msgid "Restore Previous Wallpaper"
 msgstr "Възстановяване на предишния тапет"
 
-#: src/ashywall/ui/window.py:195
+#: src/ashywall/ui/window.py:206
 msgid "Automatic Change…"
 msgstr "Автоматична смяна…"
 
-#: src/ashywall/ui/window.py:200
+#: src/ashywall/ui/window.py:211
 msgid "About AshyWall"
 msgstr "Относно AshyWall"
 
-#: src/ashywall/ui/window.py:208
+#: src/ashywall/ui/window.py:219
 msgid "Main Menu"
 msgstr "Основно меню"
 
-#: src/ashywall/ui/window.py:359
+#: src/ashywall/ui/window.py:370
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "Зареждане на {provider}…"
 
-#: src/ashywall/ui/window.py:406
+#: src/ashywall/ui/window.py:418
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "Библиотеката не може да бъде прочетена: {error}"
 
-#: src/ashywall/ui/window.py:518
+#: src/ashywall/ui/window.py:594
 msgid "New Collection"
 msgstr "Нова колекция"
 
-#: src/ashywall/ui/window.py:518
+#: src/ashywall/ui/window.py:594
 msgid "Create"
 msgstr "Създаване"
 
-#: src/ashywall/ui/window.py:534
+#: src/ashywall/ui/window.py:610
 msgid "Rename Collection"
 msgstr "Преименуване на колекцията"
 
-#: src/ashywall/ui/window.py:534
+#: src/ashywall/ui/window.py:610
 msgid "Rename"
 msgstr "Преименуване"
 
-#: src/ashywall/ui/window.py:542
+#: src/ashywall/ui/window.py:618
 msgid "Delete Collection?"
 msgstr "Да се изтрие ли колекцията?"
 
-#: src/ashywall/ui/window.py:544
+#: src/ashywall/ui/window.py:620
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
 msgstr ""
 "„{name}“ ще бъде изтрита. Тапетите ѝ остават в библиотеката и на диска."
 
-#: src/ashywall/ui/window.py:548
+#: src/ashywall/ui/window.py:624
 msgid "Delete"
 msgstr "Изтриване"
 
-#: src/ashywall/ui/window.py:556
+#: src/ashywall/ui/window.py:632
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "Колекцията „{name}“ е изтрита"
 
-#: src/ashywall/ui/window.py:635
+#: src/ashywall/ui/window.py:712
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "Изтеглянето завърши: {title}"
 
-#: src/ashywall/ui/window.py:639
+#: src/ashywall/ui/window.py:716
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "Неуспешно изтегляне: {reason}"
 
-#: src/ashywall/ui/window.py:658
+#: src/ashywall/ui/window.py:735
 msgid "Downloading the original before applying…"
 msgstr "Изтегляне на оригинала преди прилагане…"
 
-#: src/ashywall/ui/window.py:667
+#: src/ashywall/ui/window.py:744
 msgid "Applying wallpapers is not available"
 msgstr "Прилагането на тапети не е налично"
 
-#: src/ashywall/ui/window.py:675
+#: src/ashywall/ui/window.py:752
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "Тапетът не може да бъде приложен: {error}"
 
-#: src/ashywall/ui/window.py:681
+#: src/ashywall/ui/window.py:758
 msgid "Wallpaper applied"
 msgstr "Тапетът е приложен"
 
-#: src/ashywall/ui/window.py:682
+#: src/ashywall/ui/window.py:759
 msgid "Wallpaper applied to the light style"
 msgstr "Тапетът е приложен за светлия стил"
 
-#: src/ashywall/ui/window.py:683
+#: src/ashywall/ui/window.py:760
 msgid "Wallpaper applied to the dark style"
 msgstr "Тапетът е приложен за тъмния стил"
 
-#: src/ashywall/ui/window.py:688
+#: src/ashywall/ui/window.py:765
 msgid "Undo"
 msgstr "Отмяна"
 
-#: src/ashywall/ui/window.py:704
+#: src/ashywall/ui/window.py:781
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "Предишният тапет не може да бъде възстановен: {error}"
 
-#: src/ashywall/ui/window.py:712
+#: src/ashywall/ui/window.py:789
 msgid "Previous wallpaper restored"
 msgstr "Предишният тапет е възстановен"
 
-#: src/ashywall/ui/window.py:717
+#: src/ashywall/ui/window.py:805
+#, python-brace-format
+msgid "Duplicates could not be removed: {error}"
+msgstr "Дубликатите не можаха да бъдат премахнати: {error}"
+
+#: src/ashywall/ui/window.py:816
+#, python-brace-format
+msgid "{count} file moved to the trash ({size})"
+msgid_plural "{count} files moved to the trash ({size})"
+msgstr[0] "{count} файл е преместен в кошчето ({size})"
+msgstr[1] "{count} файла са преместени в кошчето ({size})"
+
+#: src/ashywall/ui/window.py:824
+#, python-brace-format
+msgid "{count} file could not be moved to the trash"
+msgid_plural "{count} files could not be moved to the trash"
+msgstr[0] "{count} файл не можа да бъде преместен в кошчето"
+msgstr[1] "{count} файла не можаха да бъдат преместени в кошчето"
+
+#: src/ashywall/ui/window.py:835
 msgid "Add Folder to Library"
 msgstr "Добавяне на папка към библиотеката"
 
-#: src/ashywall/ui/window.py:728
+#: src/ashywall/ui/window.py:846
 msgid "Only local folders can be added"
 msgstr "Могат да се добавят само локални папки"
 
-#: src/ashywall/ui/window.py:735
+#: src/ashywall/ui/window.py:853
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "Добавяне на „{name}“…"
 
-#: src/ashywall/ui/window.py:740
+#: src/ashywall/ui/window.py:858
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "Папката „{name}“ е премахната от библиотеката"
 
-#: src/ashywall/ui/window.py:779
+#: src/ashywall/ui/window.py:897
 msgid "Looking for wallpapers…"
 msgstr "Търсене на тапети…"
 
-#: src/ashywall/ui/window.py:780
+#: src/ashywall/ui/window.py:898
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "Проверка на изображенията: {processed} от {total}…"
 
-#: src/ashywall/ui/window.py:796
+#: src/ashywall/ui/window.py:914
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} файл не можа да бъде прочетен"
 msgstr[1] "{count} файла не можаха да бъдат прочетени"
 
-#: src/ashywall/ui/window.py:803
+#: src/ashywall/ui/window.py:921
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "Папката не е намерена: {path}"
 
-#: src/ashywall/ui/window.py:832
+#: src/ashywall/ui/window.py:950
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "Библиотеката не може да бъде обновена: {error}"
 
-#: src/ashywall/ui/window.py:871
+#: src/ashywall/ui/window.py:990
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr "Автоматичната смяна е спряна: няма тапети, отговарящи на настройките ѝ"
 
-#: src/ashywall/ui/window.py:877
+#: src/ashywall/ui/window.py:996
 #, python-brace-format
 msgid "Automatic change could not be updated: {error}"
 msgstr "Автоматичната смяна не може да бъде обновена: {error}"
 
-#: src/ashywall/ui/window.py:910
+#: src/ashywall/ui/window.py:1029
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "Автоматичната смяна не може да започне: {error}"
 
-#: src/ashywall/ui/window.py:922
+#: src/ashywall/ui/window.py:1041
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "Текущият тапет не може да бъде запазен: {error}"
 
-#: src/ashywall/ui/window.py:927
+#: src/ashywall/ui/window.py:1046
 msgid "Automatic change turned off"
 msgstr "Автоматичната смяна е изключена"
 
-#: src/ashywall/ui/window.py:928
+#: src/ashywall/ui/window.py:1047
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr "Автоматичната смяна е изключена; „{name}“ остава като тапет"
 
-#: src/ashywall/ui/window.py:936
+#: src/ashywall/ui/window.py:1055
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "Тапетът не може да бъде сменен: {error}"
 
-#: src/ashywall/ui/window.py:939
+#: src/ashywall/ui/window.py:1058
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "Показва се: {name}"

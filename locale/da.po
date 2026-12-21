@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 16:58-0300\n"
+"POT-Creation-Date: 2026-12-21 18:54-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -80,7 +80,7 @@ msgstr "Samlinger"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:547
+#: src/ashywall/ui/window.py:623
 msgid "Cancel"
 msgstr "Annullér"
 
@@ -104,184 +104,185 @@ msgstr "Downloads"
 msgid "My folder “{name}”"
 msgstr "Min mappe »{name}«"
 
-#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/remote_detail_page.py:89
+#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:249
+#: src/ashywall/ui/remote_detail_page.py:89
 msgid "Apply"
 msgstr "Anvend"
 
-#: src/ashywall/ui/detail_page.py:138 src/ashywall/ui/remote_detail_page.py:402
+#: src/ashywall/ui/detail_page.py:129 src/ashywall/ui/remote_detail_page.py:390
 msgid "Details"
 msgstr "Detaljer"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:412
+#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
 msgid "Dimensions"
 msgstr "Dimensioner"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:412
+#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} px"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:415
+#: src/ashywall/ui/detail_page.py:135 src/ashywall/ui/remote_detail_page.py:403
 msgid "Aspect Ratio"
 msgstr "Størrelsesforhold"
 
-#: src/ashywall/ui/detail_page.py:145 src/ashywall/ui/remote_detail_page.py:418
+#: src/ashywall/ui/detail_page.py:136 src/ashywall/ui/remote_detail_page.py:406
 msgid "File Size"
 msgstr "Filstørrelse"
 
-#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/remote_detail_page.py:422
+#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/remote_detail_page.py:410
 msgid "Format"
 msgstr "Format"
 
-#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/preferences_dialog.py:169
-#: src/ashywall/ui/remote_detail_page.py:419
-#: src/ashywall/ui/remote_detail_page.py:471
+#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/remote_detail_page.py:407
+#: src/ashywall/ui/remote_detail_page.py:459
 #: src/ashywall/ui/rotation_dialog.py:184
 msgid "Unknown"
 msgstr "Ukendt"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:423
+#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:411
 msgid "Source"
 msgstr "Kilde"
 
-#: src/ashywall/ui/detail_page.py:153
+#: src/ashywall/ui/detail_page.py:144
 msgid "Location"
 msgstr "Placering"
 
-#: src/ashywall/ui/detail_page.py:157 src/ashywall/ui/remote_detail_page.py:295
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:283
 msgid "Show in Folder"
 msgstr "Vis i mappe"
 
-#: src/ashywall/ui/detail_page.py:166
+#: src/ashywall/ui/detail_page.py:157
 msgid "Dark Style Variant"
 msgstr "Variant til mørk stil"
 
-#: src/ashywall/ui/detail_page.py:173 src/ashywall/ui/detail_page.py:310
-#: src/ashywall/ui/detail_page.py:319
+#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:301
+#: src/ashywall/ui/detail_page.py:310
 msgid "Author"
 msgstr "Ophavsperson"
 
-#: src/ashywall/ui/detail_page.py:173 src/ashywall/ui/detail_page.py:175
-#: src/ashywall/ui/detail_page.py:315 src/ashywall/ui/detail_page.py:319
-#: src/ashywall/ui/detail_page.py:324
+#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:166
+#: src/ashywall/ui/detail_page.py:306 src/ashywall/ui/detail_page.py:310
+#: src/ashywall/ui/detail_page.py:315
 msgid "Not provided by this source"
 msgstr "Ikke oplyst af denne kilde"
 
-#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:339
-#: src/ashywall/ui/detail_page.py:341 src/ashywall/ui/detail_page.py:345
+#: src/ashywall/ui/detail_page.py:166 src/ashywall/ui/detail_page.py:330
+#: src/ashywall/ui/detail_page.py:332 src/ashywall/ui/detail_page.py:336
 msgid "License"
 msgstr "Licens"
 
-#: src/ashywall/ui/detail_page.py:178
+#: src/ashywall/ui/detail_page.py:169
 msgid "License Text"
 msgstr "Licenstekst"
 
-#: src/ashywall/ui/detail_page.py:189 src/ashywall/ui/detail_page.py:191
+#: src/ashywall/ui/detail_page.py:180 src/ashywall/ui/detail_page.py:182
 msgid "Identical Copies"
 msgstr "Identiske kopier"
 
-#: src/ashywall/ui/detail_page.py:189
+#: src/ashywall/ui/detail_page.py:180
 msgid "None in the library"
 msgstr "Ingen i biblioteket"
 
-#: src/ashywall/ui/detail_page.py:193
+#: src/ashywall/ui/detail_page.py:184
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
 msgstr[0] "{count} anden fil med samme indhold"
 msgstr[1] "{count} andre filer med samme indhold"
 
-#: src/ashywall/ui/detail_page.py:220
+#: src/ashywall/ui/detail_page.py:211
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "System — pakken {name}"
 
-#: src/ashywall/ui/detail_page.py:227
+#: src/ashywall/ui/detail_page.py:218
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license} (angivet af pakken {name})"
 
-#: src/ashywall/ui/detail_page.py:244
+#: src/ashywall/ui/detail_page.py:235
 msgid "Open License Text"
 msgstr "Åbn licenstekst"
 
-#: src/ashywall/ui/detail_page.py:314
+#: src/ashywall/ui/detail_page.py:305
 msgid "Uploaded By"
 msgstr "Uploadet af"
 
-#: src/ashywall/ui/detail_page.py:321 src/ashywall/ui/detail_page.py:324
+#: src/ashywall/ui/detail_page.py:312 src/ashywall/ui/detail_page.py:315
 msgid "Original Source"
 msgstr "Oprindelig kilde"
 
-#: src/ashywall/ui/detail_page.py:329
+#: src/ashywall/ui/detail_page.py:320
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "Side på {provider}"
 
-#: src/ashywall/ui/detail_page.py:335
+#: src/ashywall/ui/detail_page.py:326
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license} (angivet i pakkens PKGBUILD)"
 
-#: src/ashywall/ui/detail_page.py:347
+#: src/ashywall/ui/detail_page.py:338
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr "Ikke oplyst af {provider}. Billederne tilhører fortsat deres ejere."
 
-#: src/ashywall/ui/detail_widgets.py:30 src/ashywall/ui/reading_page.py:701
+#: src/ashywall/ui/detail_widgets.py:31 src/ashywall/ui/reading_page.py:701
 msgid "Open in Browser"
 msgstr "Åbn i browser"
 
-#: src/ashywall/ui/detail_widgets.py:50
+#: src/ashywall/ui/detail_widgets.py:51
 msgid "Light and Dark Styles"
 msgstr "Lys og mørk stil"
 
-#: src/ashywall/ui/detail_widgets.py:51
+#: src/ashywall/ui/detail_widgets.py:52
 msgid "Light Style Only"
 msgstr "Kun lys stil"
 
-#: src/ashywall/ui/detail_widgets.py:52
+#: src/ashywall/ui/detail_widgets.py:53
 msgid "Dark Style Only"
 msgstr "Kun mørk stil"
 
-#: src/ashywall/ui/detail_widgets.py:62
+#: src/ashywall/ui/detail_widgets.py:63
 msgid "Choose light or dark style"
 msgstr "Vælg lys eller mørk stil"
 
-#: src/ashywall/ui/detail_widgets.py:63
+#: src/ashywall/ui/detail_widgets.py:64
 msgid "Use for the light and dark styles"
 msgstr "Brug til lys og mørk stil"
 
-#: src/ashywall/ui/detail_widgets.py:83
+#: src/ashywall/ui/detail_widgets.py:84
 msgid "Remove from Favorites"
 msgstr "Fjern fra favoritter"
 
-#: src/ashywall/ui/detail_widgets.py:83
+#: src/ashywall/ui/detail_widgets.py:84
 msgid "Add to Favorites"
 msgstr "Føj til favoritter"
 
-#: src/ashywall/ui/detail_widgets.py:123
+#: src/ashywall/ui/detail_widgets.py:126
 #, python-brace-format
 msgid "Preview of {title}"
 msgstr "Forhåndsvisning af {title}"
 
-#: src/ashywall/ui/detail_widgets.py:132
+#: src/ashywall/ui/detail_widgets.py:135
 msgid "Could not load the preview"
 msgstr "Forhåndsvisningen kunne ikke indlæses"
 
-#: src/ashywall/ui/detail_widgets.py:137
+#: src/ashywall/ui/detail_widgets.py:140
 msgid "View Full Screen"
 msgstr "Vis i fuld skærm"
 
-#: src/ashywall/ui/detail_widgets.py:181
+#: src/ashywall/ui/detail_widgets.py:188
 msgid "Simulate Screen Crop"
 msgstr "Simulér skærmbeskæring"
 
-#: src/ashywall/ui/detail_widgets.py:189
+#: src/ashywall/ui/detail_widgets.py:211
 msgid "Approximation only: panels, docks and extensions are not shown"
 msgstr "Kun en tilnærmelse: paneler, docks og udvidelser vises ikke"
 
-#: src/ashywall/ui/detail_widgets.py:263
+#: src/ashywall/ui/detail_widgets.py:286
 #, python-brace-format
 msgid ""
 "Simulated for a {width} × {height} display. Panels, docks and extensions are "
@@ -289,6 +290,47 @@ msgid ""
 msgstr ""
 "Simuleret for en skærm på {width} × {height}. Paneler, docks og udvidelser "
 "vises ikke."
+
+#: src/ashywall/ui/duplicates_dialog.py:35
+msgid "Remove Duplicates"
+msgstr "Fjern dubletter"
+
+#: src/ashywall/ui/duplicates_dialog.py:49
+msgid "No Duplicates"
+msgstr "Ingen dubletter"
+
+#: src/ashywall/ui/duplicates_dialog.py:51
+msgid "There are no copies to remove from your folders and downloads."
+msgstr "Der er ingen kopier at fjerne i dine mapper og downloads."
+
+#: src/ashywall/ui/duplicates_dialog.py:69
+msgid ""
+"These files have exactly the same content as another one, which stays. "
+"Favorites, collections and credits follow it."
+msgstr ""
+"Disse filer har nøjagtig samme indhold som en anden fil, som bliver. "
+"Favoritter, samlinger og kreditering følger med den."
+
+#: src/ashywall/ui/duplicates_dialog.py:79
+#, python-brace-format
+msgid "Stays: {path}"
+msgstr "Bliver: {path}"
+
+#: src/ashywall/ui/duplicates_dialog.py:98
+#, python-brace-format
+msgid "Move {count} File to Trash ({size})"
+msgid_plural "Move {count} Files to Trash ({size})"
+msgstr[0] "Flyt {count} fil til papirkurven ({size})"
+msgstr[1] "Flyt {count} filer til papirkurven ({size})"
+
+#: src/ashywall/ui/entry_navigator.py:87
+msgid "Previous Wallpaper"
+msgstr "Forrige baggrundsbillede"
+
+#: src/ashywall/ui/entry_navigator.py:87 src/ashywall/ui/rotation_dialog.py:101
+#: src/ashywall/ui/window.py:207
+msgid "Next Wallpaper"
+msgstr "Næste baggrundsbillede"
 
 #: src/ashywall/ui/errors.py:12
 msgid "The server could not be reached. Check your connection and try again."
@@ -361,7 +403,7 @@ msgstr "Største først"
 
 #: src/ashywall/ui/gallery_page.py:87 src/ashywall/ui/gallery_page.py:99
 #: src/ashywall/ui/gallery_page.py:191 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:158 src/ashywall/ui/window.py:330
+#: src/ashywall/ui/window.py:168 src/ashywall/ui/window.py:341
 msgid "Wallpapers"
 msgstr "Baggrundsbilleder"
 
@@ -462,59 +504,63 @@ msgstr "Ryd filtre"
 msgid "Search {provider}"
 msgstr "Søg på {provider}"
 
-#: src/ashywall/ui/image_viewer.py:76
+#: src/ashywall/ui/image_viewer.py:136
+msgid "Could not open the image"
+msgstr "Billedet kunne ikke åbnes"
+
+#: src/ashywall/ui/image_viewer.py:202
+msgid "As Wallpaper"
+msgstr "Som baggrund"
+
+#: src/ashywall/ui/image_viewer.py:203
+msgid "Fill the screen, as the desktop shows it (W)"
+msgstr "Udfyld skærmen, som skrivebordet viser det (W)"
+
+#: src/ashywall/ui/image_viewer.py:207
+msgid "Whole Image"
+msgstr "Hele billedet"
+
+#: src/ashywall/ui/image_viewer.py:208
+msgid "Fit the whole image on the screen (F)"
+msgstr "Tilpas hele billedet til skærmen (F)"
+
+#: src/ashywall/ui/image_viewer.py:212
+msgid "Actual Size"
+msgstr "Faktisk størrelse"
+
+#: src/ashywall/ui/image_viewer.py:213
+msgid "One image pixel per screen pixel (1)"
+msgstr "Én billedpixel pr. skærmpixel (1)"
+
+#: src/ashywall/ui/image_viewer.py:233
+msgid "Close (Esc)"
+msgstr "Luk (Esc)"
+
+#: src/ashywall/ui/image_viewer.py:308
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "Fuldskærmsvisning af {title}"
 
-#: src/ashywall/ui/image_viewer.py:87
-msgid "Could not open the image"
-msgstr "Billedet kunne ikke åbnes"
-
-#: src/ashywall/ui/image_viewer.py:140
-msgid "As Wallpaper"
-msgstr "Som baggrund"
-
-#: src/ashywall/ui/image_viewer.py:141
-msgid "Fill the screen, as the desktop shows it (W)"
-msgstr "Udfyld skærmen, som skrivebordet viser det (W)"
-
-#: src/ashywall/ui/image_viewer.py:145
-msgid "Whole Image"
-msgstr "Hele billedet"
-
-#: src/ashywall/ui/image_viewer.py:146
-msgid "Fit the whole image on the screen (F)"
-msgstr "Tilpas hele billedet til skærmen (F)"
-
-#: src/ashywall/ui/image_viewer.py:150
-msgid "Actual Size"
-msgstr "Faktisk størrelse"
-
-#: src/ashywall/ui/image_viewer.py:151
-msgid "One image pixel per screen pixel (1)"
-msgstr "Én billedpixel pr. skærmpixel (1)"
-
-#: src/ashywall/ui/image_viewer.py:172
-msgid "Close (Esc)"
-msgstr "Luk (Esc)"
-
-#: src/ashywall/ui/image_viewer.py:336
+#: src/ashywall/ui/image_viewer.py:311 src/ashywall/ui/image_viewer.py:529
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: src/ashywall/ui/image_viewer.py:343
+#: src/ashywall/ui/image_viewer.py:535
+msgid "reduced preview"
+msgstr "formindsket forhåndsvisning"
+
+#: src/ashywall/ui/image_viewer.py:538
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr "vist formindsket til {width} × {height} for at spare hukommelse"
 
-#: src/ashywall/ui/image_viewer.py:348
+#: src/ashywall/ui/image_viewer.py:543
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "{zoom} % af faktisk størrelse"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:199
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:210
 msgid "Preferences"
 msgstr "Indstillinger"
 
@@ -552,7 +598,7 @@ msgstr ""
 "dens filer aldrig."
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:324
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:335
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "Læsning"
@@ -899,7 +945,7 @@ msgstr "Denne artikel har en ugyldig adresse."
 msgid "The article could not be opened in the browser."
 msgstr "Artiklen kunne ikke åbnes i browseren."
 
-#: src/ashywall/ui/remote_detail_page.py:156
+#: src/ashywall/ui/remote_detail_page.py:157
 #, python-brace-format
 msgid ""
 "Reduced preview: {provider} asks apps to load originals ({size}) only when "
@@ -908,7 +954,7 @@ msgstr ""
 "Formindsket forhåndsvisning: {provider} beder programmer om kun at indlæse "
 "originaler ({size}), når du ønsker det."
 
-#: src/ashywall/ui/remote_detail_page.py:163
+#: src/ashywall/ui/remote_detail_page.py:164
 #, python-brace-format
 msgid ""
 "Reduced preview: your connection is metered, so the original ({size}) is not "
@@ -917,7 +963,7 @@ msgstr ""
 "Formindsket forhåndsvisning: din forbindelse er forbrugsafregnet, så "
 "originalen ({size}) indlæses ikke automatisk."
 
-#: src/ashywall/ui/remote_detail_page.py:168
+#: src/ashywall/ui/remote_detail_page.py:169
 #, python-brace-format
 msgid ""
 "Reduced preview: the original is large ({size}), so it is loaded only when "
@@ -926,26 +972,26 @@ msgstr ""
 "Formindsket forhåndsvisning: originalen er stor ({size}), så den indlæses "
 "kun, når du beder om det."
 
-#: src/ashywall/ui/remote_detail_page.py:171
+#: src/ashywall/ui/remote_detail_page.py:172
 msgid "Load Full Resolution"
 msgstr "Indlæs fuld opløsning"
 
-#: src/ashywall/ui/remote_detail_page.py:179
-#: src/ashywall/ui/remote_detail_page.py:336
+#: src/ashywall/ui/remote_detail_page.py:180
+#: src/ashywall/ui/remote_detail_page.py:324
 msgid "unknown size"
 msgstr "ukendt størrelse"
 
-#: src/ashywall/ui/remote_detail_page.py:220
+#: src/ashywall/ui/remote_detail_page.py:208
 #, python-brace-format
 msgid "Loading the full-resolution image ({size})…"
 msgstr "Indlæser billedet i fuld opløsning ({size}) …"
 
-#: src/ashywall/ui/remote_detail_page.py:240
+#: src/ashywall/ui/remote_detail_page.py:228
 #, python-brace-format
 msgid "Loading the full-resolution image: {received} of {total}…"
 msgstr "Indlæser billedet i fuld opløsning: {received} af {total} …"
 
-#: src/ashywall/ui/remote_detail_page.py:261
+#: src/ashywall/ui/remote_detail_page.py:249
 #, python-brace-format
 msgid ""
 "Showing a reduced preview: the full-resolution image could not be loaded. "
@@ -954,60 +1000,60 @@ msgstr ""
 "Viser en formindsket forhåndsvisning: billedet i fuld opløsning kunne ikke "
 "indlæses. {reason}"
 
-#: src/ashywall/ui/remote_detail_page.py:264
+#: src/ashywall/ui/remote_detail_page.py:252
 #: src/ashywall/ui/window_states.py:200
 msgid "Try Again"
 msgstr "Prøv igen"
 
-#: src/ashywall/ui/remote_detail_page.py:278
-#: src/ashywall/ui/remote_detail_page.py:331
+#: src/ashywall/ui/remote_detail_page.py:266
+#: src/ashywall/ui/remote_detail_page.py:319
 msgid "Not Downloaded"
 msgstr "Ikke hentet"
 
-#: src/ashywall/ui/remote_detail_page.py:279
+#: src/ashywall/ui/remote_detail_page.py:267
 msgid "Download"
 msgstr "Hent"
 
-#: src/ashywall/ui/remote_detail_page.py:286
+#: src/ashywall/ui/remote_detail_page.py:274
 msgid "Cancel Download"
 msgstr "Annullér hentning"
 
-#: src/ashywall/ui/remote_detail_page.py:321
+#: src/ashywall/ui/remote_detail_page.py:309
 #: src/ashywall/ui/wallpaper_card.py:40
 msgid "Downloaded"
 msgstr "Hentet"
 
-#: src/ashywall/ui/remote_detail_page.py:326
+#: src/ashywall/ui/remote_detail_page.py:314
 msgid "Downloading…"
 msgstr "Henter …"
 
-#: src/ashywall/ui/remote_detail_page.py:331
+#: src/ashywall/ui/remote_detail_page.py:319
 msgid "Download Failed"
 msgstr "Hentning mislykkedes"
 
-#: src/ashywall/ui/remote_detail_page.py:342
+#: src/ashywall/ui/remote_detail_page.py:330
 #, python-brace-format
 msgid "Original file: {size}. It is saved to your Downloads section."
 msgstr "Originalfil: {size}. Den gemmes i afsnittet Downloads."
 
-#: src/ashywall/ui/remote_detail_page.py:350
+#: src/ashywall/ui/remote_detail_page.py:338
 #, python-brace-format
 msgid "{received} of {total}"
 msgstr "{received} af {total}"
 
-#: src/ashywall/ui/remote_detail_page.py:372
+#: src/ashywall/ui/remote_detail_page.py:360
 msgid "Download cancelled"
 msgstr "Hentning annulleret"
 
-#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:394
 msgid "Package"
 msgstr "Pakke"
 
-#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:394
 msgid "Description"
 msgstr "Beskrivelse"
 
-#: src/ashywall/ui/remote_detail_page.py:409
+#: src/ashywall/ui/remote_detail_page.py:397
 msgid "Featured On"
 msgstr "Fremhævet den"
 
@@ -1056,10 +1102,6 @@ msgstr "Skift baggrundsbillede automatisk"
 #: src/ashywall/ui/rotation_dialog.py:98
 msgid "Now Showing"
 msgstr "Vises nu"
-
-#: src/ashywall/ui/rotation_dialog.py:101 src/ashywall/ui/window.py:196
-msgid "Next Wallpaper"
-msgstr "Næste baggrundsbillede"
 
 #: src/ashywall/ui/rotation_dialog.py:110
 msgid "Use Wallpapers From"
@@ -1117,199 +1159,222 @@ msgstr "Favorit"
 msgid "Could not load image"
 msgstr "Billedet kunne ikke indlæses"
 
-#: src/ashywall/ui/window.py:191
+#: src/ashywall/ui/window.py:201
 msgid "Refresh Library"
 msgstr "Opdatér bibliotek"
 
-#: src/ashywall/ui/window.py:192
+#: src/ashywall/ui/window.py:202
+msgid "Remove Duplicates…"
+msgstr "Fjern dubletter …"
+
+#: src/ashywall/ui/window.py:203
 msgid "Restore Previous Wallpaper"
 msgstr "Gendan forrige baggrundsbillede"
 
-#: src/ashywall/ui/window.py:195
+#: src/ashywall/ui/window.py:206
 msgid "Automatic Change…"
 msgstr "Automatisk skift …"
 
-#: src/ashywall/ui/window.py:200
+#: src/ashywall/ui/window.py:211
 msgid "About AshyWall"
 msgstr "Om AshyWall"
 
-#: src/ashywall/ui/window.py:208
+#: src/ashywall/ui/window.py:219
 msgid "Main Menu"
 msgstr "Hovedmenu"
 
-#: src/ashywall/ui/window.py:359
+#: src/ashywall/ui/window.py:370
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "Indlæser {provider} …"
 
-#: src/ashywall/ui/window.py:406
+#: src/ashywall/ui/window.py:418
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "Biblioteket kunne ikke læses: {error}"
 
-#: src/ashywall/ui/window.py:518
+#: src/ashywall/ui/window.py:594
 msgid "New Collection"
 msgstr "Ny samling"
 
-#: src/ashywall/ui/window.py:518
+#: src/ashywall/ui/window.py:594
 msgid "Create"
 msgstr "Opret"
 
-#: src/ashywall/ui/window.py:534
+#: src/ashywall/ui/window.py:610
 msgid "Rename Collection"
 msgstr "Omdøb samling"
 
-#: src/ashywall/ui/window.py:534
+#: src/ashywall/ui/window.py:610
 msgid "Rename"
 msgstr "Omdøb"
 
-#: src/ashywall/ui/window.py:542
+#: src/ashywall/ui/window.py:618
 msgid "Delete Collection?"
 msgstr "Slet samling?"
 
-#: src/ashywall/ui/window.py:544
+#: src/ashywall/ui/window.py:620
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
 msgstr ""
 "»{name}« slettes. Baggrundsbillederne bliver i dit bibliotek og på disken."
 
-#: src/ashywall/ui/window.py:548
+#: src/ashywall/ui/window.py:624
 msgid "Delete"
 msgstr "Slet"
 
-#: src/ashywall/ui/window.py:556
+#: src/ashywall/ui/window.py:632
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "Samlingen »{name}« er slettet"
 
-#: src/ashywall/ui/window.py:635
+#: src/ashywall/ui/window.py:712
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "Hentning fuldført: {title}"
 
-#: src/ashywall/ui/window.py:639
+#: src/ashywall/ui/window.py:716
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "Hentning mislykkedes: {reason}"
 
-#: src/ashywall/ui/window.py:658
+#: src/ashywall/ui/window.py:735
 msgid "Downloading the original before applying…"
 msgstr "Henter originalen, før den anvendes …"
 
-#: src/ashywall/ui/window.py:667
+#: src/ashywall/ui/window.py:744
 msgid "Applying wallpapers is not available"
 msgstr "Anvendelse af baggrundsbilleder er ikke tilgængelig"
 
-#: src/ashywall/ui/window.py:675
+#: src/ashywall/ui/window.py:752
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "Baggrundsbilledet kunne ikke anvendes: {error}"
 
-#: src/ashywall/ui/window.py:681
+#: src/ashywall/ui/window.py:758
 msgid "Wallpaper applied"
 msgstr "Baggrundsbillede anvendt"
 
-#: src/ashywall/ui/window.py:682
+#: src/ashywall/ui/window.py:759
 msgid "Wallpaper applied to the light style"
 msgstr "Baggrundsbillede anvendt på lys stil"
 
-#: src/ashywall/ui/window.py:683
+#: src/ashywall/ui/window.py:760
 msgid "Wallpaper applied to the dark style"
 msgstr "Baggrundsbillede anvendt på mørk stil"
 
-#: src/ashywall/ui/window.py:688
+#: src/ashywall/ui/window.py:765
 msgid "Undo"
 msgstr "Fortryd"
 
-#: src/ashywall/ui/window.py:704
+#: src/ashywall/ui/window.py:781
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "Det forrige baggrundsbillede kunne ikke gendannes: {error}"
 
-#: src/ashywall/ui/window.py:712
+#: src/ashywall/ui/window.py:789
 msgid "Previous wallpaper restored"
 msgstr "Forrige baggrundsbillede gendannet"
 
-#: src/ashywall/ui/window.py:717
+#: src/ashywall/ui/window.py:805
+#, python-brace-format
+msgid "Duplicates could not be removed: {error}"
+msgstr "Dubletterne kunne ikke fjernes: {error}"
+
+#: src/ashywall/ui/window.py:816
+#, python-brace-format
+msgid "{count} file moved to the trash ({size})"
+msgid_plural "{count} files moved to the trash ({size})"
+msgstr[0] "{count} fil flyttet til papirkurven ({size})"
+msgstr[1] "{count} filer flyttet til papirkurven ({size})"
+
+#: src/ashywall/ui/window.py:824
+#, python-brace-format
+msgid "{count} file could not be moved to the trash"
+msgid_plural "{count} files could not be moved to the trash"
+msgstr[0] "{count} fil kunne ikke flyttes til papirkurven"
+msgstr[1] "{count} filer kunne ikke flyttes til papirkurven"
+
+#: src/ashywall/ui/window.py:835
 msgid "Add Folder to Library"
 msgstr "Føj mappe til bibliotek"
 
-#: src/ashywall/ui/window.py:728
+#: src/ashywall/ui/window.py:846
 msgid "Only local folders can be added"
 msgstr "Kun lokale mapper kan tilføjes"
 
-#: src/ashywall/ui/window.py:735
+#: src/ashywall/ui/window.py:853
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "Tilføjer »{name}« …"
 
-#: src/ashywall/ui/window.py:740
+#: src/ashywall/ui/window.py:858
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "»{name}« er fjernet fra biblioteket"
 
-#: src/ashywall/ui/window.py:779
+#: src/ashywall/ui/window.py:897
 msgid "Looking for wallpapers…"
 msgstr "Leder efter baggrundsbilleder …"
 
-#: src/ashywall/ui/window.py:780
+#: src/ashywall/ui/window.py:898
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "Tjekker {processed} af {total} billeder …"
 
-#: src/ashywall/ui/window.py:796
+#: src/ashywall/ui/window.py:914
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} fil kunne ikke læses"
 msgstr[1] "{count} filer kunne ikke læses"
 
-#: src/ashywall/ui/window.py:803
+#: src/ashywall/ui/window.py:921
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "Mappen blev ikke fundet: {path}"
 
-#: src/ashywall/ui/window.py:832
+#: src/ashywall/ui/window.py:950
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "Biblioteket kunne ikke opdateres: {error}"
 
-#: src/ashywall/ui/window.py:871
+#: src/ashywall/ui/window.py:990
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr ""
 "Automatisk skift stoppet: ingen baggrundsbilleder matcher indstillingerne"
 
-#: src/ashywall/ui/window.py:877
+#: src/ashywall/ui/window.py:996
 #, python-brace-format
 msgid "Automatic change could not be updated: {error}"
 msgstr "Automatisk skift kunne ikke opdateres: {error}"
 
-#: src/ashywall/ui/window.py:910
+#: src/ashywall/ui/window.py:1029
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "Automatisk skift kunne ikke starte: {error}"
 
-#: src/ashywall/ui/window.py:922
+#: src/ashywall/ui/window.py:1041
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "Det nuværende baggrundsbillede kunne ikke bevares: {error}"
 
-#: src/ashywall/ui/window.py:927
+#: src/ashywall/ui/window.py:1046
 msgid "Automatic change turned off"
 msgstr "Automatisk skift slået fra"
 
-#: src/ashywall/ui/window.py:928
+#: src/ashywall/ui/window.py:1047
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr "Automatisk skift slået fra; »{name}« forbliver baggrundsbillede"
 
-#: src/ashywall/ui/window.py:936
+#: src/ashywall/ui/window.py:1055
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "Baggrundsbilledet kunne ikke skiftes: {error}"
 
-#: src/ashywall/ui/window.py:939
+#: src/ashywall/ui/window.py:1058
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "Vises nu: {name}"

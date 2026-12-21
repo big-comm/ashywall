@@ -16,6 +16,7 @@ from ..services.package_owner import PackageInfo, package_info
 from ..services.thumbnails import render_preview
 from .background_tasks import BackgroundRunner
 from .detail_widgets import (
+    BrowsablePage,
     FavoriteButton,
     PreviewPanel,
     apply_button,
@@ -23,7 +24,6 @@ from .detail_widgets import (
     link_row,
     property_row,
 )
-from .image_viewer import open_viewer
 from .wallpaper_card import dimensions_text
 
 
@@ -43,7 +43,7 @@ def render_texture(path: Path) -> Gdk.Texture:
     return Gdk.Texture.new_from_bytes(GLib.Bytes.new(render_preview(path)))
 
 
-class DetailPage(Adw.NavigationPage):
+class DetailPage(BrowsablePage):
     __gtype_name__ = "AshyWallDetailPage"
     __gsignals__ = {
         "apply-requested": (GObject.SignalFlags.RUN_FIRST, None, (object, str)),
@@ -94,17 +94,8 @@ class DetailPage(Adw.NavigationPage):
         self.connect("hidden", lambda _page: self._cancel_pending())
         path = wallpaper.path
         self._preview.load(lambda: render_texture(path))
-        self._preview.set_fullscreen_handler(
-            lambda: open_viewer(
-                self,
-                self.wallpaper.title,
-                self.wallpaper.path,
-                self.wallpaper.width,
-                self.wallpaper.height,
-                self._preview.crops,
-                self._runner,
-            )
-        )
+        self._preview.set_fullscreen_handler(lambda: self.emit("view-requested"))
+        self._install_browsing()
 
     def _install_actions(self, apply_enabled: bool) -> None:
         group = Gio.SimpleActionGroup()

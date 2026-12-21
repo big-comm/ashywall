@@ -117,6 +117,9 @@ or loading article images and scripts.
 | --- | --- |
 | `Ctrl+F` | Search the current section |
 | `F5` or `Ctrl+R` | Refresh the library or Reading sources |
+| `Left` / `Right` | Previous or next wallpaper, in the details and in full screen |
+| `Enter` | Apply the wallpaper shown in full screen |
+| `Esc` | Leave full screen |
 | `Ctrl+,` | Open preferences |
 | `Ctrl+Q` | Quit |
 

@@ -1,5 +1,6 @@
 """Queries and small writes on the catalog used by the interface."""
 
+import json
 import os
 import sqlite3
 import time
@@ -359,6 +360,14 @@ class LibraryRepository:
         ).fetchone()
         return _wallpaper_from_row(row) if row else None
 
+    def wallpaper_at(self, path: Path) -> Wallpaper | None:
+        row = self._conn.execute(
+            f"SELECT {_WALLPAPER_COLUMNS} {_WALLPAPER_JOINS} "
+            "WHERE w.path = ? AND w.status = 'ok' ORDER BY w.id LIMIT 1",
+            (str(path),),
+        ).fetchone()
+        return _wallpaper_from_row(row) if row else None
+
     def duplicates_of(self, wallpaper: Wallpaper) -> list[Path]:
         """Other paths with byte-identical content (SHA-256 confirmed)."""
         rows = self._conn.execute(
@@ -372,6 +381,51 @@ class LibraryRepository:
             (wallpaper.id,),
         )
         return [Path(row["path"]) for row in rows]
+
+    def duplicate_groups(self) -> list[list[tuple[Path, int]]]:
+        """Personal files with the same content, the copy to keep first.
+
+        Personal folders come before downloads, then the older file.
+        """
+        rows = self._conn.execute(
+            """
+            SELECT w.path, w.file_size, w.content_hash FROM wallpapers w
+            JOIN sources s ON s.id = w.source_id
+            WHERE w.content_hash IS NOT NULL AND w.status = 'ok'
+              AND s.kind IN ('folder', 'downloads')
+            ORDER BY w.content_hash, s.kind = 'downloads', w.mtime_ns, w.path
+            """
+        )
+        groups: dict[str, dict[Path, int]] = {}
+        for row in rows:
+            group = groups.setdefault(row["content_hash"], {})
+            group.setdefault(Path(row["path"]), row["file_size"])
+        return [list(group.items()) for group in groups.values() if len(group) > 1]
+
+    def replace_path(self, old: Path, new: Path) -> None:
+        """Point what is known about ``old`` at ``new``, a copy that stays."""
+        before, after = str(old), str(new)
+        with transaction(self._conn):
+            for table in ("favorites", "collection_items"):
+                self._conn.execute(
+                    f"UPDATE OR IGNORE {table} SET item_key = ? "
+                    "WHERE origin = ? AND item_key = ?",
+                    (after, LOCAL_ORIGIN, before),
+                )
+                self._conn.execute(
+                    f"DELETE FROM {table} WHERE origin = ? AND item_key = ?",
+                    (LOCAL_ORIGIN, before),
+                )
+            self._conn.execute(
+                "UPDATE downloads SET path = ? WHERE path = ?", (after, before)
+            )
+            self._conn.execute("DELETE FROM wallpapers WHERE path = ?", (before,))
+            # "Restore Previous Wallpaper" must not bring back a missing file.
+            self._conn.execute(
+                "UPDATE desktop_history "
+                "SET previous_state = REPLACE(previous_state, ?, ?)",
+                (json.dumps(old.as_uri()), json.dumps(new.as_uri())),
+            )
 
     def mark_invalid(self, wallpaper_id: int, error: str) -> None:
         with transaction(self._conn):

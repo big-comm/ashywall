@@ -23,6 +23,14 @@ current limitations. For a visual overview and installation, see the
 - **Full-screen view** of the file at full resolution: as the desktop would
   show it, the whole image, or at actual size (one image pixel per screen
   pixel, with panning). Double-click toggles actual size at the clicked point.
+- **Browsing** from one wallpaper to the next with the arrow keys or the side
+  buttons, in the details and in full screen, following the order of the
+  gallery. In full screen, Enter applies the picture on screen, with undo,
+  and closing returns to the details of the last one seen.
+- **Remove Duplicates** lists byte-identical files in personal folders and
+  downloads and moves the selected ones to the trash. One copy always stays,
+  favorites, collections and credits follow it, and system files and the
+  pictures in use are never offered.
 - **Screen crop simulation** for the current monitor, clearly labelled as an
   approximation.
 - **Apply** to the light style, the dark style or both, with undo and

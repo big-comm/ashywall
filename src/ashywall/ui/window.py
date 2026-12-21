@@ -11,6 +11,7 @@ from ..desktop.gnome import ApplyMode, BackgroundState, DesktopError, GnomeBackg
 from ..i18n import _, ngettext
 from ..models.wallpaper import Source, SourceKind, Wallpaper
 from ..providers.base import RemotePage, RemoteProvider, RemoteSort, RemoteWallpaper
+from ..services.duplicates import RemovalSummary, find_duplicates
 from ..services.http import HttpClient
 from ..services.library_index import IndexProgress, IndexSummary
 from ..services.library_repository import (
@@ -31,16 +32,21 @@ from ..services.thumbnails import ThumbnailCache
 from .background_tasks import BackgroundRunner
 from .collections_ui import CollectionPicker, ask_collection_name, collection_error_text
 from .detail_page import DetailPage
+from .detail_widgets import BrowsablePage
 from .download_manager import DownloadManager
+from .duplicates_dialog import DuplicatesDialog
+from .entry_navigator import EntryNavigator
 from .errors import error_text
 from .explore_controller import ExploreController
 from .gallery_page import GalleryFilters, GalleryPage
+from .image_viewer import ImageViewer
 from .index_controller import IndexController
 from .library_reader import LibraryReader
 from .preferences_dialog import PreferencesDialog
 from .remote_detail_page import RemoteDetailPage
 from .rotation_dialog import RotationDialog
 from .thumbnail_loader import GalleryEntry, ThumbnailLoader
+from .viewer_session import ViewerSession
 from .window_states import (
     NEW_COLLECTION_KEY,
     READING_KEY,
@@ -118,6 +124,10 @@ class MainWindow(Adw.ApplicationWindow):
         self._unavailable_folders: tuple[Path, ...] = ()
         self._apply_after_download: dict[tuple[str, str], str] = {}
         self._auto_loads = 0
+        # Set while a detail page is open, and while the viewer is.
+        self._navigator: EntryNavigator | None = None
+        self._viewer: ImageViewer | None = None
+        # A version just created, shown as soon as the library lists it.
         self._rotation = RotationManager(
             self._repository, services.desktop, paths.slideshow_dir
         )
@@ -189,6 +199,7 @@ class MainWindow(Adw.ApplicationWindow):
         menu = Gio.Menu()
         library_section = Gio.Menu()
         library_section.append(_("Refresh Library"), "win.refresh-library")
+        library_section.append(_("Remove Duplicates…"), "win.remove-duplicates")
         library_section.append(_("Restore Previous Wallpaper"), "win.restore-wallpaper")
         menu.append_section(None, library_section)
         rotation_section = Gio.Menu()
@@ -401,6 +412,7 @@ class MainWindow(Adw.ApplicationWindow):
             local_ids=ids,
             load=self._repository.wallpapers_by_ids,
         )
+        self._update_neighbors()
 
     def _on_library_failed(self, error: Exception) -> None:
         self._toast(_("The library could not be read: {error}").format(error=error))
@@ -422,7 +434,13 @@ class MainWindow(Adw.ApplicationWindow):
             and self._repository.peek_desktop_history() is not None
         )
 
-    def _on_entry_activated(self, _gallery: GalleryPage, entry: GalleryEntry) -> None:
+    def _on_entry_activated(self, gallery: GalleryPage, entry: GalleryEntry) -> None:
+        self._navigator = EntryNavigator(gallery.model, entry, self._load_more)
+        self._navigation.push(self._detail_page(entry))
+        self._update_neighbors()
+
+    def _detail_page(self, entry: GalleryEntry) -> BrowsablePage:
+        page: BrowsablePage
         if isinstance(entry, RemoteWallpaper):
             page = RemoteDetailPage(
                 entry,
@@ -439,7 +457,7 @@ class MainWindow(Adw.ApplicationWindow):
                 self._collection_picker(lambda: page.item),
             )
             page.connect("favorite-toggled", self._on_remote_favorite_toggled)
-            page.connect("apply-requested", self._on_remote_apply_requested)
+            page.connect("apply-requested", self._on_apply_requested)
         else:
             page = DetailPage(
                 entry,
@@ -451,7 +469,65 @@ class MainWindow(Adw.ApplicationWindow):
             )
             page.connect("favorite-toggled", self._on_favorite_toggled)
             page.connect("apply-requested", self._on_apply_requested)
-        self._navigation.push(page)
+        page.connect("step-requested", lambda _page, delta: self._step(delta))
+        page.connect("view-requested", lambda _page: self._open_viewer())
+        return page
+
+    # Browsing one by one ---------------------------------------------------
+
+    def _step(self, delta: int) -> None:
+        """Show the next or previous wallpaper in place of the current one."""
+        if self._navigator is None:
+            return
+        entry = self._navigator.move(delta)
+        if entry is not None:
+            self._replace_detail_page(entry)
+
+    def _replace_detail_page(self, entry: GalleryEntry) -> None:
+        page = self._detail_page(entry)
+        self._navigation.replace([self._gallery, page])
+        self._update_neighbors()
+        # The arrow keys act on the page that has the focus.
+        page.child_focus(Gtk.DirectionType.TAB_FORWARD)
+
+    def _update_neighbors(self) -> None:
+        page = self._navigation.get_visible_page()
+        if self._navigator is not None and isinstance(page, BrowsablePage):
+            page.set_neighbors(
+                self._navigator.peek(-1) is not None,
+                self._navigator.peek(1) is not None,
+            )
+        if self._viewer is not None:
+            self._viewer.update_neighbors()
+
+    def _open_viewer(self) -> None:
+        navigator = self._navigator
+        if navigator is None or self._viewer is not None:
+            return
+        opened = navigator.current
+
+        def closed() -> None:
+            self._viewer = None
+            if navigator is self._navigator and navigator.current is not opened:
+                self._replace_detail_page(navigator.current)
+
+        session = ViewerSession(
+            navigator,
+            self._services.remote_thumbnails,
+            self._services.originals,
+            lambda origin: (
+                origin in self._providers and self._providers[origin].auto_original
+            ),
+            self._services.desktop_unavailable_reason,
+            self._apply_entry,
+            closed,
+        )
+        self._viewer = ImageViewer(
+            self, session, self._services.runner, self._services.originals_runner
+        )
+        self._viewer.insert_action_group("win", self)  # For the toasts' Undo.
+        self._viewer.fullscreen()
+        self._viewer.present()
 
     def _on_favorite_toggled(
         self, page: DetailPage, wallpaper: Wallpaper, favorite: bool
@@ -578,6 +654,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._gallery.set_loading_more(False)
         if append:
             self._gallery.append_entries(items)
+            self._update_neighbors()
         else:
             self._auto_loads = 0
             self._gallery.show_entries(
@@ -641,15 +718,15 @@ class MainWindow(Adw.ApplicationWindow):
     # Desktop -----------------------------------------------------------------
 
     def _on_apply_requested(
-        self, _page: DetailPage, wallpaper: Wallpaper, mode: str
+        self, _page: BrowsablePage, entry: GalleryEntry, mode: str
     ) -> None:
-        self._apply_file(
-            wallpaper.path, wallpaper.dark_path, mode, wallpaper.picture_options
-        )
+        self._apply_entry(entry, mode)
 
-    def _on_remote_apply_requested(
-        self, _page: RemoteDetailPage, item: RemoteWallpaper, mode: str
-    ) -> None:
+    def _apply_entry(self, entry: GalleryEntry, mode: str) -> None:
+        if isinstance(entry, Wallpaper):
+            self._apply_file(entry.path, entry.dark_path, mode, entry.picture_options)
+            return
+        item = entry
         if item.local_path is not None and item.local_path.is_file():
             self._apply_file(item.local_path, None, mode, None)
             return
@@ -682,7 +759,7 @@ class MainWindow(Adw.ApplicationWindow):
             ApplyMode.LIGHT: _("Wallpaper applied to the light style"),
             ApplyMode.DARK: _("Wallpaper applied to the dark style"),
         }
-        self._toasts.add_toast(
+        self._add_toast(
             Adw.Toast(
                 title=titles[ApplyMode(mode)],
                 button_label=_("Undo"),
@@ -710,6 +787,47 @@ class MainWindow(Adw.ApplicationWindow):
         self._sync_rotation()
         self._update_counts()
         self._toast(_("Previous wallpaper restored"))
+
+    # Duplicates --------------------------------------------------------------
+
+    def _show_duplicates(self) -> None:
+        desktop = self._services.desktop
+        in_use = desktop.files_in_use() if desktop is not None else frozenset()
+        dialog = DuplicatesDialog(
+            find_duplicates(self._repository, in_use),
+            self._services.database_path,
+            self._services.runner,
+        )
+        dialog.connect("removed", self._on_duplicates_removed)
+        dialog.connect(
+            "failed",
+            lambda _d, error: self._toast(
+                _("Duplicates could not be removed: {error}").format(error=error)
+            ),
+        )
+        dialog.present(self)
+
+    def _on_duplicates_removed(
+        self, _dialog: DuplicatesDialog, summary: RemovalSummary
+    ) -> None:
+        if summary.removed:
+            self._toast(
+                ngettext(
+                    "{count} file moved to the trash ({size})",
+                    "{count} files moved to the trash ({size})",
+                    summary.removed,
+                ).format(count=summary.removed, size=GLib.format_size(summary.freed))
+            )
+        if summary.failed:
+            self._toast(
+                ngettext(
+                    "{count} file could not be moved to the trash",
+                    "{count} files could not be moved to the trash",
+                    len(summary.failed),
+                ).format(count=len(summary.failed))
+            )
+        self.refresh_gallery()
+        self._indexer.start()
 
     # Folders -----------------------------------------------------------------
 
@@ -838,6 +956,7 @@ class MainWindow(Adw.ApplicationWindow):
             "add-folder": self.add_folder,
             "refresh": self._refresh_current,
             "refresh-library": lambda *_a: self._indexer.start(),
+            "remove-duplicates": lambda *_a: self._show_duplicates(),
             "restore-wallpaper": self._restore_previous,
             "clear-filters": lambda *_a: self._gallery.clear_filters(),
             "retry-explore": lambda *_a: self.refresh_gallery(),
@@ -959,9 +1078,11 @@ class MainWindow(Adw.ApplicationWindow):
             self._gallery.focus_search()
 
     def _toast(self, text: str) -> None:
-        self._toasts.add_toast(
-            Adw.Toast(title=GLib.markup_escape_text(text), timeout=5)
-        )
+        self._add_toast(Adw.Toast(title=GLib.markup_escape_text(text), timeout=5))
+
+    def _add_toast(self, toast: Adw.Toast) -> None:
+        # The full-screen viewer covers this window.
+        (self._viewer or self._toasts).add_toast(toast)
 
     def _on_close_request(self, _window: Adw.ApplicationWindow) -> bool:
         self.shutdown()

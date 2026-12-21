@@ -474,6 +474,10 @@ class GalleryPage(Adw.NavigationPage):
             self._status_button.set_action_name(state.action_name)
         self._stack.set_visible_child_name("status")
 
+    @property
+    def model(self) -> GalleryModel:
+        return self._store
+
     def replace_entry(self, entry: GalleryEntry) -> None:
         self._store.replace(entry)
 
