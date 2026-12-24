@@ -586,3 +586,11 @@ def test_download_from_the_preview_cache_does_not_keep_two_copies(
     saved = list((tmp_path / "downloads").iterdir())
     assert [p.read_bytes() for p in saved] == [body]
     assert not cached.exists() and len(opener.requests) == 1
+
+
+def test_booleans_are_not_page_counts() -> None:
+    payload = search_payload(listing("good01"))
+    payload["meta"].update(last_page=True, total=False)
+    page = parse_search(payload, RemoteQuery())
+    assert page.total is None
+    assert page.last_page == 1  # The query's own page, not True.

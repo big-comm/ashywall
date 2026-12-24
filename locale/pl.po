@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:24-0300\n"
+"POT-Creation-Date: 2026-12-23 21:47-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -28,19 +28,19 @@ msgstr ""
 msgid "The GNOME background settings are not installed"
 msgstr "Ustawienia tła środowiska GNOME nie są zainstalowane"
 
-#: src/ashywall/app.py:147
+#: src/ashywall/app.py:150 src/ashywall/ui/window.py:436
 msgid "The Library Could Not Be Opened"
 msgstr "Nie można otworzyć biblioteki"
 
-#: src/ashywall/app.py:166
+#: src/ashywall/app.py:169
 msgid "Browse, organize, preview and apply wallpapers"
 msgstr "Przeglądanie, porządkowanie, podgląd i ustawianie tapet"
 
-#: src/ashywall/app.py:168
+#: src/ashywall/app.py:171
 msgid "BigCommunity contributors"
 msgstr "Współtwórcy BigCommunity"
 
-#: src/ashywall/app.py:172
+#: src/ashywall/app.py:175
 msgid "Owl icon"
 msgstr "Ikona sowy"
 
@@ -80,116 +80,116 @@ msgstr "Kolekcje"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:633 src/ashywall/ui/window.py:886
+#: src/ashywall/ui/window.py:653 src/ashywall/ui/window.py:935
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: src/ashywall/ui/detail_page.py:32 src/ashywall/ui/rotation_dialog.py:29
+#: src/ashywall/ui/detail_page.py:31 src/ashywall/ui/rotation_dialog.py:29
 #: src/ashywall/ui/window_states.py:40
 msgid "System"
 msgstr "System"
 
-#: src/ashywall/ui/detail_page.py:35
+#: src/ashywall/ui/detail_page.py:34
 #, python-brace-format
 msgid "Downloaded from {provider}"
 msgstr "Pobrano z serwisu {provider}"
 
-#: src/ashywall/ui/detail_page.py:38 src/ashywall/ui/rotation_dialog.py:31
+#: src/ashywall/ui/detail_page.py:37 src/ashywall/ui/rotation_dialog.py:31
 #: src/ashywall/ui/window_states.py:51
 msgid "Downloads"
 msgstr "Pobrane"
 
-#: src/ashywall/ui/detail_page.py:39
+#: src/ashywall/ui/detail_page.py:38
 #, python-brace-format
 msgid "My folder “{name}”"
 msgstr "Mój katalog „{name}”"
 
-#: src/ashywall/ui/detail_page.py:77 src/ashywall/ui/image_viewer.py:256
-#: src/ashywall/ui/remote_detail_page.py:89
+#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:255
+#: src/ashywall/ui/remote_detail_page.py:88
 msgid "Apply"
 msgstr "Zastosuj"
 
-#: src/ashywall/ui/detail_page.py:85 src/ashywall/ui/window.py:887
+#: src/ashywall/ui/detail_page.py:84 src/ashywall/ui/window.py:936
 msgid "Move to Trash"
 msgstr "Przenieś do kosza"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:390
+#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:389
 msgid "Details"
 msgstr "Szczegóły"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:143 src/ashywall/ui/remote_detail_page.py:399
 msgid "Dimensions"
 msgstr "Wymiary"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:143 src/ashywall/ui/remote_detail_page.py:399
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} px"
 
-#: src/ashywall/ui/detail_page.py:147 src/ashywall/ui/remote_detail_page.py:403
+#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/remote_detail_page.py:402
 msgid "Aspect Ratio"
 msgstr "Proporcje obrazu"
 
-#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/detail_page.py:147 src/ashywall/ui/remote_detail_page.py:405
 msgid "File Size"
 msgstr "Rozmiar pliku"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:410
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:409
 msgid "Format"
 msgstr "Format"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/preferences_dialog.py:169
-#: src/ashywall/ui/remote_detail_page.py:407
-#: src/ashywall/ui/remote_detail_page.py:459
-#: src/ashywall/ui/rotation_dialog.py:184
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:458
+#: src/ashywall/ui/rotation_dialog.py:186
 msgid "Unknown"
 msgstr "Nieznane"
 
-#: src/ashywall/ui/detail_page.py:152 src/ashywall/ui/remote_detail_page.py:411
+#: src/ashywall/ui/detail_page.py:151 src/ashywall/ui/remote_detail_page.py:410
 msgid "Source"
 msgstr "Źródło"
 
-#: src/ashywall/ui/detail_page.py:156
+#: src/ashywall/ui/detail_page.py:155
 msgid "Location"
 msgstr "Położenie"
 
-#: src/ashywall/ui/detail_page.py:160 src/ashywall/ui/remote_detail_page.py:283
+#: src/ashywall/ui/detail_page.py:159 src/ashywall/ui/remote_detail_page.py:282
 msgid "Show in Folder"
 msgstr "Pokaż w katalogu"
 
-#: src/ashywall/ui/detail_page.py:169
+#: src/ashywall/ui/detail_page.py:168
 msgid "Dark Style Variant"
 msgstr "Wariant dla ciemnego stylu"
 
-#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:313
-#: src/ashywall/ui/detail_page.py:322
+#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:312
+#: src/ashywall/ui/detail_page.py:321
 msgid "Author"
 msgstr "Autor"
 
-#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:178
-#: src/ashywall/ui/detail_page.py:318 src/ashywall/ui/detail_page.py:322
-#: src/ashywall/ui/detail_page.py:327
+#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:177
+#: src/ashywall/ui/detail_page.py:317 src/ashywall/ui/detail_page.py:321
+#: src/ashywall/ui/detail_page.py:326
 msgid "Not provided by this source"
 msgstr "To źródło nie podaje tej informacji"
 
-#: src/ashywall/ui/detail_page.py:178 src/ashywall/ui/detail_page.py:342
-#: src/ashywall/ui/detail_page.py:344 src/ashywall/ui/detail_page.py:348
+#: src/ashywall/ui/detail_page.py:177 src/ashywall/ui/detail_page.py:341
+#: src/ashywall/ui/detail_page.py:343 src/ashywall/ui/detail_page.py:347
 msgid "License"
 msgstr "Licencja"
 
-#: src/ashywall/ui/detail_page.py:181
+#: src/ashywall/ui/detail_page.py:180
 msgid "License Text"
 msgstr "Tekst licencji"
 
-#: src/ashywall/ui/detail_page.py:192 src/ashywall/ui/detail_page.py:194
+#: src/ashywall/ui/detail_page.py:191 src/ashywall/ui/detail_page.py:193
 msgid "Identical Copies"
 msgstr "Identyczne kopie"
 
-#: src/ashywall/ui/detail_page.py:192
+#: src/ashywall/ui/detail_page.py:191
 msgid "None in the library"
 msgstr "Brak w bibliotece"
 
-#: src/ashywall/ui/detail_page.py:196
+#: src/ashywall/ui/detail_page.py:195
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
@@ -197,99 +197,99 @@ msgstr[0] "{count} inny plik o tej samej zawartości"
 msgstr[1] "{count} inne pliki o tej samej zawartości"
 msgstr[2] "{count} innych plików o tej samej zawartości"
 
-#: src/ashywall/ui/detail_page.py:223
+#: src/ashywall/ui/detail_page.py:222
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "System — pakiet {name}"
 
-#: src/ashywall/ui/detail_page.py:230
+#: src/ashywall/ui/detail_page.py:229
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license} (zadeklarowana przez pakiet {name})"
 
-#: src/ashywall/ui/detail_page.py:247
+#: src/ashywall/ui/detail_page.py:246
 msgid "Open License Text"
 msgstr "Otwórz tekst licencji"
 
-#: src/ashywall/ui/detail_page.py:317
+#: src/ashywall/ui/detail_page.py:316
 msgid "Uploaded By"
 msgstr "Przesłane przez"
 
-#: src/ashywall/ui/detail_page.py:324 src/ashywall/ui/detail_page.py:327
+#: src/ashywall/ui/detail_page.py:323 src/ashywall/ui/detail_page.py:326
 msgid "Original Source"
 msgstr "Oryginalne źródło"
 
-#: src/ashywall/ui/detail_page.py:332
+#: src/ashywall/ui/detail_page.py:331
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "Strona w serwisie {provider}"
 
-#: src/ashywall/ui/detail_page.py:338
+#: src/ashywall/ui/detail_page.py:337
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license} (zadeklarowana w pliku PKGBUILD pakietu)"
 
-#: src/ashywall/ui/detail_page.py:350
+#: src/ashywall/ui/detail_page.py:349
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr ""
 "Serwis {provider} nie podaje tej informacji. Obrazy pozostają własnością ich "
 "właścicieli."
 
-#: src/ashywall/ui/detail_widgets.py:31 src/ashywall/ui/reading_page.py:701
+#: src/ashywall/ui/detail_widgets.py:30 src/ashywall/ui/reading_page.py:701
 msgid "Open in Browser"
 msgstr "Otwórz w przeglądarce"
 
-#: src/ashywall/ui/detail_widgets.py:51
+#: src/ashywall/ui/detail_widgets.py:50
 msgid "Light and Dark Styles"
 msgstr "Jasny i ciemny styl"
 
-#: src/ashywall/ui/detail_widgets.py:52
+#: src/ashywall/ui/detail_widgets.py:51
 msgid "Light Style Only"
 msgstr "Tylko jasny styl"
 
-#: src/ashywall/ui/detail_widgets.py:53
+#: src/ashywall/ui/detail_widgets.py:52
 msgid "Dark Style Only"
 msgstr "Tylko ciemny styl"
 
-#: src/ashywall/ui/detail_widgets.py:63
+#: src/ashywall/ui/detail_widgets.py:62
 msgid "Choose light or dark style"
 msgstr "Wybierz jasny lub ciemny styl"
 
-#: src/ashywall/ui/detail_widgets.py:64
+#: src/ashywall/ui/detail_widgets.py:63
 msgid "Use for the light and dark styles"
 msgstr "Użyj dla jasnego i ciemnego stylu"
 
-#: src/ashywall/ui/detail_widgets.py:84
+#: src/ashywall/ui/detail_widgets.py:83
 msgid "Remove from Favorites"
 msgstr "Usuń z ulubionych"
 
-#: src/ashywall/ui/detail_widgets.py:84
+#: src/ashywall/ui/detail_widgets.py:83
 msgid "Add to Favorites"
 msgstr "Dodaj do ulubionych"
 
-#: src/ashywall/ui/detail_widgets.py:126
+#: src/ashywall/ui/detail_widgets.py:125
 #, python-brace-format
 msgid "Preview of {title}"
 msgstr "Podgląd: {title}"
 
-#: src/ashywall/ui/detail_widgets.py:135
+#: src/ashywall/ui/detail_widgets.py:134
 msgid "Could not load the preview"
 msgstr "Nie można wczytać podglądu"
 
-#: src/ashywall/ui/detail_widgets.py:140
+#: src/ashywall/ui/detail_widgets.py:139
 msgid "View Full Screen"
 msgstr "Wyświetl na pełnym ekranie"
 
-#: src/ashywall/ui/detail_widgets.py:188
+#: src/ashywall/ui/detail_widgets.py:187
 msgid "Simulate Screen Crop"
 msgstr "Symuluj kadrowanie ekranu"
 
-#: src/ashywall/ui/detail_widgets.py:211
+#: src/ashywall/ui/detail_widgets.py:210
 msgid "Approximation only: panels, docks and extensions are not shown"
 msgstr "Tylko przybliżenie: panele, doki i rozszerzenia nie są wyświetlane"
 
-#: src/ashywall/ui/detail_widgets.py:286
+#: src/ashywall/ui/detail_widgets.py:285
 #, python-brace-format
 msgid ""
 "Simulated for a {width} × {height} display. Panels, docks and extensions are "
@@ -324,7 +324,7 @@ msgid "Stays: {path}"
 msgstr "Zostaje: {path}"
 
 #: src/ashywall/ui/duplicates_dialog.py:92 src/ashywall/ui/gallery_page.py:437
-#: src/ashywall/ui/window.py:877
+#: src/ashywall/ui/window.py:926
 #, python-brace-format
 msgid "Move {count} File to Trash ({size})"
 msgid_plural "Move {count} Files to Trash ({size})"
@@ -336,8 +336,8 @@ msgstr[2] "Przenieś {count} plików do kosza ({size})"
 msgid "Previous Wallpaper"
 msgstr "Poprzednia tapeta"
 
-#: src/ashywall/ui/entry_navigator.py:86 src/ashywall/ui/rotation_dialog.py:101
-#: src/ashywall/ui/window.py:216
+#: src/ashywall/ui/entry_navigator.py:86 src/ashywall/ui/rotation_dialog.py:103
+#: src/ashywall/ui/window.py:220
 msgid "Next Wallpaper"
 msgstr "Następna tapeta"
 
@@ -413,8 +413,8 @@ msgid "Largest first"
 msgstr "Od największych"
 
 #: src/ashywall/ui/gallery_page.py:90 src/ashywall/ui/gallery_page.py:107
-#: src/ashywall/ui/gallery_page.py:225 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:177 src/ashywall/ui/window.py:350
+#: src/ashywall/ui/gallery_page.py:225 src/ashywall/ui/rotation_dialog.py:110
+#: src/ashywall/ui/window.py:181 src/ashywall/ui/window.py:354
 msgid "Wallpapers"
 msgstr "Tapety"
 
@@ -523,64 +523,64 @@ msgstr "Wyczyść filtry"
 msgid "Search {provider}"
 msgstr "Szukaj w serwisie {provider}"
 
-#: src/ashywall/ui/image_viewer.py:143
+#: src/ashywall/ui/image_viewer.py:142
 msgid "Could not open the image"
 msgstr "Nie można otworzyć obrazu"
 
-#: src/ashywall/ui/image_viewer.py:209
+#: src/ashywall/ui/image_viewer.py:208
 msgid "As Wallpaper"
 msgstr "Jak tapeta"
 
-#: src/ashywall/ui/image_viewer.py:210
+#: src/ashywall/ui/image_viewer.py:209
 msgid "Fill the screen, as the desktop shows it (W)"
 msgstr "Wypełnij ekran tak, jak robi to pulpit (W)"
 
-#: src/ashywall/ui/image_viewer.py:214
+#: src/ashywall/ui/image_viewer.py:213
 msgid "Whole Image"
 msgstr "Cały obraz"
 
-#: src/ashywall/ui/image_viewer.py:215
+#: src/ashywall/ui/image_viewer.py:214
 msgid "Fit the whole image on the screen (F)"
 msgstr "Zmieść cały obraz na ekranie (F)"
 
-#: src/ashywall/ui/image_viewer.py:219
+#: src/ashywall/ui/image_viewer.py:218
 msgid "Actual Size"
 msgstr "Rzeczywisty rozmiar"
 
-#: src/ashywall/ui/image_viewer.py:220
+#: src/ashywall/ui/image_viewer.py:219
 msgid "One image pixel per screen pixel (1)"
 msgstr "Jeden piksel obrazu na piksel ekranu (1)"
 
-#: src/ashywall/ui/image_viewer.py:240
+#: src/ashywall/ui/image_viewer.py:239
 msgid "Close (Esc)"
 msgstr "Zamknij (Esc)"
 
-#: src/ashywall/ui/image_viewer.py:315
+#: src/ashywall/ui/image_viewer.py:314
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "Widok pełnoekranowy: {title}"
 
-#: src/ashywall/ui/image_viewer.py:318 src/ashywall/ui/image_viewer.py:555
+#: src/ashywall/ui/image_viewer.py:317 src/ashywall/ui/image_viewer.py:554
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: src/ashywall/ui/image_viewer.py:561
+#: src/ashywall/ui/image_viewer.py:560
 msgid "reduced preview"
 msgstr "zmniejszony podgląd"
 
-#: src/ashywall/ui/image_viewer.py:564
+#: src/ashywall/ui/image_viewer.py:563
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr ""
 "wyświetlony po zmniejszeniu do {width} × {height}, aby oszczędzić pamięć"
 
-#: src/ashywall/ui/image_viewer.py:569
+#: src/ashywall/ui/image_viewer.py:568
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "{zoom}% rzeczywistego rozmiaru"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:219
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:223
 msgid "Preferences"
 msgstr "Preferencje"
 
@@ -618,7 +618,7 @@ msgstr ""
 "nie usuwa jego plików."
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:344
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:348
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "Czytanie"
@@ -976,7 +976,7 @@ msgstr "Ten artykuł ma nieprawidłowy adres."
 msgid "The article could not be opened in the browser."
 msgstr "Nie można otworzyć artykułu w przeglądarce."
 
-#: src/ashywall/ui/remote_detail_page.py:157
+#: src/ashywall/ui/remote_detail_page.py:156
 #, python-brace-format
 msgid ""
 "Reduced preview: {provider} asks apps to load originals ({size}) only when "
@@ -985,7 +985,7 @@ msgstr ""
 "Zmniejszony podgląd: serwis {provider} prosi aplikacje o wczytywanie "
 "oryginałów ({size}) tylko na życzenie użytkownika."
 
-#: src/ashywall/ui/remote_detail_page.py:164
+#: src/ashywall/ui/remote_detail_page.py:163
 #, python-brace-format
 msgid ""
 "Reduced preview: your connection is metered, so the original ({size}) is not "
@@ -994,7 +994,7 @@ msgstr ""
 "Zmniejszony podgląd: połączenie jest taryfowe, więc oryginał ({size}) nie "
 "jest wczytywany automatycznie."
 
-#: src/ashywall/ui/remote_detail_page.py:169
+#: src/ashywall/ui/remote_detail_page.py:168
 #, python-brace-format
 msgid ""
 "Reduced preview: the original is large ({size}), so it is loaded only when "
@@ -1003,26 +1003,26 @@ msgstr ""
 "Zmniejszony podgląd: oryginał jest duży ({size}), więc jest wczytywany tylko "
 "na żądanie."
 
-#: src/ashywall/ui/remote_detail_page.py:172
+#: src/ashywall/ui/remote_detail_page.py:171
 msgid "Load Full Resolution"
 msgstr "Wczytaj pełną rozdzielczość"
 
-#: src/ashywall/ui/remote_detail_page.py:180
-#: src/ashywall/ui/remote_detail_page.py:324
+#: src/ashywall/ui/remote_detail_page.py:179
+#: src/ashywall/ui/remote_detail_page.py:323
 msgid "unknown size"
 msgstr "nieznany rozmiar"
 
-#: src/ashywall/ui/remote_detail_page.py:208
+#: src/ashywall/ui/remote_detail_page.py:207
 #, python-brace-format
 msgid "Loading the full-resolution image ({size})…"
 msgstr "Wczytywanie obrazu w pełnej rozdzielczości ({size})…"
 
-#: src/ashywall/ui/remote_detail_page.py:228
+#: src/ashywall/ui/remote_detail_page.py:227
 #, python-brace-format
 msgid "Loading the full-resolution image: {received} of {total}…"
 msgstr "Wczytywanie obrazu w pełnej rozdzielczości: {received} z {total}…"
 
-#: src/ashywall/ui/remote_detail_page.py:249
+#: src/ashywall/ui/remote_detail_page.py:248
 #, python-brace-format
 msgid ""
 "Showing a reduced preview: the full-resolution image could not be loaded. "
@@ -1031,60 +1031,60 @@ msgstr ""
 "Wyświetlany jest zmniejszony podgląd: nie można wczytać obrazu w pełnej "
 "rozdzielczości. {reason}"
 
-#: src/ashywall/ui/remote_detail_page.py:252
+#: src/ashywall/ui/remote_detail_page.py:251 src/ashywall/ui/window.py:438
 #: src/ashywall/ui/window_states.py:200
 msgid "Try Again"
 msgstr "Spróbuj ponownie"
 
-#: src/ashywall/ui/remote_detail_page.py:266
-#: src/ashywall/ui/remote_detail_page.py:319
+#: src/ashywall/ui/remote_detail_page.py:265
+#: src/ashywall/ui/remote_detail_page.py:318
 msgid "Not Downloaded"
 msgstr "Niepobrana"
 
-#: src/ashywall/ui/remote_detail_page.py:267
+#: src/ashywall/ui/remote_detail_page.py:266
 msgid "Download"
 msgstr "Pobierz"
 
-#: src/ashywall/ui/remote_detail_page.py:274
+#: src/ashywall/ui/remote_detail_page.py:273
 msgid "Cancel Download"
 msgstr "Anuluj pobieranie"
 
-#: src/ashywall/ui/remote_detail_page.py:309
+#: src/ashywall/ui/remote_detail_page.py:308
 #: src/ashywall/ui/wallpaper_card.py:40
 msgid "Downloaded"
 msgstr "Pobrana"
 
-#: src/ashywall/ui/remote_detail_page.py:314
+#: src/ashywall/ui/remote_detail_page.py:313
 msgid "Downloading…"
 msgstr "Pobieranie…"
 
-#: src/ashywall/ui/remote_detail_page.py:319
+#: src/ashywall/ui/remote_detail_page.py:318
 msgid "Download Failed"
 msgstr "Pobieranie się nie powiodło"
 
-#: src/ashywall/ui/remote_detail_page.py:330
+#: src/ashywall/ui/remote_detail_page.py:329
 #, python-brace-format
 msgid "Original file: {size}. It is saved to your Downloads section."
 msgstr "Oryginalny plik: {size}. Zostanie zapisany w sekcji Pobrane."
 
-#: src/ashywall/ui/remote_detail_page.py:338
+#: src/ashywall/ui/remote_detail_page.py:337
 #, python-brace-format
 msgid "{received} of {total}"
 msgstr "{received} z {total}"
 
-#: src/ashywall/ui/remote_detail_page.py:360
+#: src/ashywall/ui/remote_detail_page.py:359
 msgid "Download cancelled"
 msgstr "Anulowano pobieranie"
 
-#: src/ashywall/ui/remote_detail_page.py:394
+#: src/ashywall/ui/remote_detail_page.py:393
 msgid "Package"
 msgstr "Pakiet"
 
-#: src/ashywall/ui/remote_detail_page.py:394
+#: src/ashywall/ui/remote_detail_page.py:393
 msgid "Description"
 msgstr "Opis"
 
-#: src/ashywall/ui/remote_detail_page.py:397
+#: src/ashywall/ui/remote_detail_page.py:396
 msgid "Featured On"
 msgstr "Data wyróżnienia"
 
@@ -1120,7 +1120,7 @@ msgstr "Ulubione"
 msgid "Automatic Change"
 msgstr "Automatyczna zmiana"
 
-#: src/ashywall/ui/rotation_dialog.py:89
+#: src/ashywall/ui/rotation_dialog.py:91
 msgid ""
 "GNOME changes the wallpaper on its own, so AshyWall does not need to stay "
 "open. New files join the list the next time AshyWall opens."
@@ -1128,47 +1128,47 @@ msgstr ""
 "Tapetę zmienia samo środowisko GNOME, więc AshyWall nie musi być otwarty. "
 "Nowe pliki trafią na listę przy następnym uruchomieniu programu AshyWall."
 
-#: src/ashywall/ui/rotation_dialog.py:94
+#: src/ashywall/ui/rotation_dialog.py:96
 msgid "Change Wallpaper Automatically"
 msgstr "Zmieniaj tapetę automatycznie"
 
-#: src/ashywall/ui/rotation_dialog.py:98
+#: src/ashywall/ui/rotation_dialog.py:100
 msgid "Now Showing"
 msgstr "Teraz wyświetlana"
 
-#: src/ashywall/ui/rotation_dialog.py:110
+#: src/ashywall/ui/rotation_dialog.py:112
 msgid "Use Wallpapers From"
 msgstr "Używaj tapet z"
 
-#: src/ashywall/ui/rotation_dialog.py:117
+#: src/ashywall/ui/rotation_dialog.py:119
 msgid "Minimum Resolution"
 msgstr "Minimalna rozdzielczość"
 
-#: src/ashywall/ui/rotation_dialog.py:122
+#: src/ashywall/ui/rotation_dialog.py:124
 msgid "Skip Portrait Images"
 msgstr "Pomijaj obrazy pionowe"
 
-#: src/ashywall/ui/rotation_dialog.py:124
+#: src/ashywall/ui/rotation_dialog.py:126
 msgid "Matching Wallpapers"
 msgstr "Pasujące tapety"
 
-#: src/ashywall/ui/rotation_dialog.py:131
+#: src/ashywall/ui/rotation_dialog.py:133
 msgid "Timing"
 msgstr "Czas"
 
-#: src/ashywall/ui/rotation_dialog.py:133
+#: src/ashywall/ui/rotation_dialog.py:135
 msgid "Change"
 msgstr "Zmieniaj"
 
-#: src/ashywall/ui/rotation_dialog.py:138
+#: src/ashywall/ui/rotation_dialog.py:140
 msgid "Shuffle"
 msgstr "Losowa kolejność"
 
-#: src/ashywall/ui/rotation_dialog.py:139
+#: src/ashywall/ui/rotation_dialog.py:141
 msgid "Otherwise wallpapers follow the library order"
 msgstr "W przeciwnym razie tapety są wyświetlane w kolejności biblioteki"
 
-#: src/ashywall/ui/rotation_dialog.py:173 src/ashywall/ui/window_states.py:222
+#: src/ashywall/ui/rotation_dialog.py:175 src/ashywall/ui/window_states.py:222
 #: src/ashywall/ui/window_states.py:228
 #, python-brace-format
 msgid "{count} wallpaper"
@@ -1177,7 +1177,7 @@ msgstr[0] "{count} tapeta"
 msgstr[1] "{count} tapety"
 msgstr[2] "{count} tapet"
 
-#: src/ashywall/ui/rotation_dialog.py:177
+#: src/ashywall/ui/rotation_dialog.py:179
 msgid "No wallpapers match: choose another source or resolution"
 msgstr "Brak pasujących tapet: wybierz inne źródło lub rozdzielczość"
 
@@ -1193,61 +1193,61 @@ msgstr "Ulubiona"
 msgid "Could not load image"
 msgstr "Nie można wczytać obrazu"
 
-#: src/ashywall/ui/window.py:210
+#: src/ashywall/ui/window.py:214
 msgid "Refresh Library"
 msgstr "Odśwież bibliotekę"
 
-#: src/ashywall/ui/window.py:211
+#: src/ashywall/ui/window.py:215
 msgid "Remove Duplicates…"
 msgstr "Usuń duplikaty…"
 
-#: src/ashywall/ui/window.py:212
+#: src/ashywall/ui/window.py:216
 msgid "Restore Previous Wallpaper"
 msgstr "Przywróć poprzednią tapetę"
 
-#: src/ashywall/ui/window.py:215
+#: src/ashywall/ui/window.py:219
 msgid "Automatic Change…"
 msgstr "Automatyczna zmiana…"
 
-#: src/ashywall/ui/window.py:220
+#: src/ashywall/ui/window.py:224
 msgid "About AshyWall"
 msgstr "O programie AshyWall"
 
-#: src/ashywall/ui/window.py:228
+#: src/ashywall/ui/window.py:232
 msgid "Main Menu"
 msgstr "Menu główne"
 
-#: src/ashywall/ui/window.py:379
+#: src/ashywall/ui/window.py:383
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "Wczytywanie serwisu {provider}…"
 
-#: src/ashywall/ui/window.py:427
+#: src/ashywall/ui/window.py:443
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "Nie można odczytać biblioteki: {error}"
 
-#: src/ashywall/ui/window.py:604
+#: src/ashywall/ui/window.py:624
 msgid "New Collection"
 msgstr "Nowa kolekcja"
 
-#: src/ashywall/ui/window.py:604
+#: src/ashywall/ui/window.py:624
 msgid "Create"
 msgstr "Utwórz"
 
-#: src/ashywall/ui/window.py:620
+#: src/ashywall/ui/window.py:640
 msgid "Rename Collection"
 msgstr "Zmień nazwę kolekcji"
 
-#: src/ashywall/ui/window.py:620
+#: src/ashywall/ui/window.py:640
 msgid "Rename"
 msgstr "Zmień nazwę"
 
-#: src/ashywall/ui/window.py:628
+#: src/ashywall/ui/window.py:648
 msgid "Delete Collection?"
 msgstr "Usunąć kolekcję?"
 
-#: src/ashywall/ui/window.py:630
+#: src/ashywall/ui/window.py:650
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
@@ -1255,73 +1255,78 @@ msgstr ""
 "Kolekcja „{name}” zostanie usunięta. Jej tapety pozostaną w bibliotece i na "
 "dysku."
 
-#: src/ashywall/ui/window.py:634
+#: src/ashywall/ui/window.py:654
 msgid "Delete"
 msgstr "Usuń"
 
-#: src/ashywall/ui/window.py:642
+#: src/ashywall/ui/window.py:665 src/ashywall/ui/window.py:1149
+#, python-brace-format
+msgid "Automatic change could not be updated: {error}"
+msgstr "Nie można zaktualizować automatycznej zmiany: {error}"
+
+#: src/ashywall/ui/window.py:671
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "Usunięto kolekcję „{name}”"
 
-#: src/ashywall/ui/window.py:723
+#: src/ashywall/ui/window.py:758
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "Ukończono pobieranie: {title}"
 
-#: src/ashywall/ui/window.py:727
+#: src/ashywall/ui/window.py:762
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "Pobieranie się nie powiodło: {reason}"
 
-#: src/ashywall/ui/window.py:746
+#: src/ashywall/ui/window.py:781
 msgid "Downloading the original before applying…"
 msgstr "Pobieranie oryginału przed ustawieniem…"
 
-#: src/ashywall/ui/window.py:755
+#: src/ashywall/ui/window.py:790
 msgid "Applying wallpapers is not available"
 msgstr "Ustawianie tapet jest niedostępne"
 
-#: src/ashywall/ui/window.py:763
+#: src/ashywall/ui/window.py:798
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "Nie można ustawić tapety: {error}"
 
-#: src/ashywall/ui/window.py:769
+#: src/ashywall/ui/window.py:804
 msgid "Wallpaper applied"
 msgstr "Ustawiono tapetę"
 
-#: src/ashywall/ui/window.py:770
+#: src/ashywall/ui/window.py:805
 msgid "Wallpaper applied to the light style"
 msgstr "Ustawiono tapetę dla jasnego stylu"
 
-#: src/ashywall/ui/window.py:771
+#: src/ashywall/ui/window.py:806
 msgid "Wallpaper applied to the dark style"
 msgstr "Ustawiono tapetę dla ciemnego stylu"
 
-#: src/ashywall/ui/window.py:776
+#: src/ashywall/ui/window.py:811
 msgid "Undo"
 msgstr "Cofnij"
 
-#: src/ashywall/ui/window.py:792
+#: src/ashywall/ui/window.py:831 src/ashywall/ui/window.py:840
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "Nie można przywrócić poprzedniej tapety: {error}"
 
-#: src/ashywall/ui/window.py:800
+#: src/ashywall/ui/window.py:849
 msgid "Previous wallpaper restored"
 msgstr "Przywrócono poprzednią tapetę"
 
-#: src/ashywall/ui/window.py:814
+#: src/ashywall/ui/window.py:863
 #, python-brace-format
 msgid "Duplicates could not be removed: {error}"
 msgstr "Nie można usunąć duplikatów: {error}"
 
-#: src/ashywall/ui/window.py:860
+#: src/ashywall/ui/window.py:909
 msgid "The current wallpaper cannot be moved to the trash"
 msgstr "Bieżącej tapety nie można przenieść do kosza"
 
-#: src/ashywall/ui/window.py:869
+#: src/ashywall/ui/window.py:918
 #, python-brace-format
 msgid "{count} of these files is in your folders."
 msgid_plural "{count} of these files are in your folders."
@@ -1329,11 +1334,11 @@ msgstr[0] "{count} z tych plików jest w Twoich katalogach."
 msgstr[1] "{count} z tych plików są w Twoich katalogach."
 msgstr[2] "{count} z tych plików jest w Twoich katalogach."
 
-#: src/ashywall/ui/window.py:874
+#: src/ashywall/ui/window.py:923
 msgid "You can restore files from the trash."
 msgstr "Pliki można przywrócić z kosza."
 
-#: src/ashywall/ui/window.py:919
+#: src/ashywall/ui/window.py:968
 #, python-brace-format
 msgid "{count} file moved to the trash ({size})"
 msgid_plural "{count} files moved to the trash ({size})"
@@ -1341,7 +1346,7 @@ msgstr[0] "Przeniesiono {count} plik do kosza ({size})"
 msgstr[1] "Przeniesiono {count} pliki do kosza ({size})"
 msgstr[2] "Przeniesiono {count} plików do kosza ({size})"
 
-#: src/ashywall/ui/window.py:927
+#: src/ashywall/ui/window.py:976
 #, python-brace-format
 msgid "{count} file could not be moved to the trash"
 msgid_plural "{count} files could not be moved to the trash"
@@ -1349,34 +1354,34 @@ msgstr[0] "Nie można przenieść {count} pliku do kosza"
 msgstr[1] "Nie można przenieść {count} plików do kosza"
 msgstr[2] "Nie można przenieść {count} plików do kosza"
 
-#: src/ashywall/ui/window.py:938
+#: src/ashywall/ui/window.py:987
 msgid "Add Folder to Library"
 msgstr "Dodaj katalog do biblioteki"
 
-#: src/ashywall/ui/window.py:949
+#: src/ashywall/ui/window.py:998
 msgid "Only local folders can be added"
 msgstr "Można dodawać tylko katalogi lokalne"
 
-#: src/ashywall/ui/window.py:956
+#: src/ashywall/ui/window.py:1005
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "Dodawanie katalogu „{name}”…"
 
-#: src/ashywall/ui/window.py:961
+#: src/ashywall/ui/window.py:1010
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "Usunięto katalog „{name}” z biblioteki"
 
-#: src/ashywall/ui/window.py:1000
+#: src/ashywall/ui/window.py:1049
 msgid "Looking for wallpapers…"
 msgstr "Wyszukiwanie tapet…"
 
-#: src/ashywall/ui/window.py:1001
+#: src/ashywall/ui/window.py:1050
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "Sprawdzanie obrazów: {processed} z {total}…"
 
-#: src/ashywall/ui/window.py:1017
+#: src/ashywall/ui/window.py:1066
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
@@ -1384,51 +1389,46 @@ msgstr[0] "{count} plik nie mógł zostać odczytany"
 msgstr[1] "{count} pliki nie mogły zostać odczytane"
 msgstr[2] "{count} plików nie mogło zostać odczytanych"
 
-#: src/ashywall/ui/window.py:1024
+#: src/ashywall/ui/window.py:1073
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "Nie odnaleziono katalogu: {path}"
 
-#: src/ashywall/ui/window.py:1054
+#: src/ashywall/ui/window.py:1103
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "Nie można zaktualizować biblioteki: {error}"
 
-#: src/ashywall/ui/window.py:1094
+#: src/ashywall/ui/window.py:1143
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr ""
 "Zatrzymano automatyczną zmianę: żadna tapeta nie pasuje do jej ustawień"
 
-#: src/ashywall/ui/window.py:1100
-#, python-brace-format
-msgid "Automatic change could not be updated: {error}"
-msgstr "Nie można zaktualizować automatycznej zmiany: {error}"
-
-#: src/ashywall/ui/window.py:1133
+#: src/ashywall/ui/window.py:1184
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "Nie można uruchomić automatycznej zmiany: {error}"
 
-#: src/ashywall/ui/window.py:1145
+#: src/ashywall/ui/window.py:1197
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "Nie można zachować obecnej tapety: {error}"
 
-#: src/ashywall/ui/window.py:1150
+#: src/ashywall/ui/window.py:1202
 msgid "Automatic change turned off"
 msgstr "Wyłączono automatyczną zmianę"
 
-#: src/ashywall/ui/window.py:1151
+#: src/ashywall/ui/window.py:1204
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr "Wyłączono automatyczną zmianę; „{name}” pozostaje tapetą"
 
-#: src/ashywall/ui/window.py:1159
+#: src/ashywall/ui/window.py:1211
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "Nie można zmienić tapety: {error}"
 
-#: src/ashywall/ui/window.py:1162
+#: src/ashywall/ui/window.py:1214
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "Teraz wyświetlana: {name}"

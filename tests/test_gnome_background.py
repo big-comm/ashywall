@@ -110,3 +110,9 @@ def test_files_in_use_include_the_lock_screen(
     lock.set_string("picture-uri", (tmp_path / "lock.png").as_uri())
     in_use = GnomeBackground(background._settings, lock).files_in_use()
     assert tmp_path / "lock.png" in in_use
+
+
+@pytest.mark.parametrize("text", ["not json", "{}", '{"unknown-key": "x"}'])
+def test_damaged_saved_states_are_refused(text):
+    with pytest.raises(DesktopError):
+        BackgroundState.from_json(text)

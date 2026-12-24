@@ -13,7 +13,6 @@ direction is decoded ahead, so moving on is immediate.
 
 import threading
 from collections.abc import Callable
-from concurrent.futures import Future
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -23,7 +22,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
 from ..i18n import _
 from ..services.thumbnails import decode_for_display
-from .background_tasks import BackgroundRunner, release_memory
+from .background_tasks import BackgroundRunner, Task, release_memory
 from .detail_widgets import apply_button
 from .entry_navigator import arrow_step, step_button
 
@@ -112,7 +111,7 @@ class ImageViewer(Adw.Window):
         self._ready: tuple[Path, Gdk.Texture] | None = None
         self._behind: tuple[Path, Gdk.Texture] | None = None
         self._shown_path: Path | None = None
-        self._ahead: Future[None] | None = None
+        self._ahead: Task | None = None
         # These describe the texture on screen, which changes after loading.
         self._width = image.width
         self._height = image.height
@@ -123,7 +122,7 @@ class ImageViewer(Adw.Window):
         self._mode = ViewMode.WALLPAPER
         self._size = (0, 0)
         self._hide_source: int | None = None
-        self._pending: Future[None] | None = None
+        self._pending: Task | None = None
         self._drag_origin = (0.0, 0.0)
         self._pointer: tuple[float, float] | None = None
         self._anchor: tuple[float, float, float, float] | None = None
@@ -382,9 +381,9 @@ class ImageViewer(Adw.Window):
         )
 
     def _stop_loading(self) -> None:
-        for future in (self._pending, self._ahead):
-            if future is not None:
-                future.cancel()
+        for task in (self._pending, self._ahead):
+            if task is not None:
+                task.cancel()
         self._pending = self._ahead = None
         if self._cancel_fetch is not None:
             self._cancel_fetch.set()
@@ -662,6 +661,8 @@ class ImageViewer(Adw.Window):
         self._schedule_hide()
 
     def _schedule_hide(self) -> None:
+        if self._texture is None and self._pending is None:
+            return  # Closed (or failed): nothing to hide later.
         if self._hide_source is not None:
             GLib.source_remove(self._hide_source)
         self._hide_source = GLib.timeout_add(CONTROLS_TIMEOUT_MS, self._hide_controls)

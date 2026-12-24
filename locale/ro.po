@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:24-0300\n"
+"POT-Creation-Date: 2026-12-23 21:47-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -31,19 +31,19 @@ msgstr ""
 msgid "The GNOME background settings are not installed"
 msgstr "Setările de fundal GNOME nu sunt instalate"
 
-#: src/ashywall/app.py:147
+#: src/ashywall/app.py:150 src/ashywall/ui/window.py:436
 msgid "The Library Could Not Be Opened"
 msgstr "Biblioteca nu a putut fi deschisă"
 
-#: src/ashywall/app.py:166
+#: src/ashywall/app.py:169
 msgid "Browse, organize, preview and apply wallpapers"
 msgstr "Răsfoiți, organizați, previzualizați și aplicați imagini de fundal"
 
-#: src/ashywall/app.py:168
+#: src/ashywall/app.py:171
 msgid "BigCommunity contributors"
 msgstr "Contribuitorii BigCommunity"
 
-#: src/ashywall/app.py:172
+#: src/ashywall/app.py:175
 msgid "Owl icon"
 msgstr "Pictograma bufniței"
 
@@ -83,116 +83,116 @@ msgstr "Colecții"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:633 src/ashywall/ui/window.py:886
+#: src/ashywall/ui/window.py:653 src/ashywall/ui/window.py:935
 msgid "Cancel"
 msgstr "Renunță"
 
-#: src/ashywall/ui/detail_page.py:32 src/ashywall/ui/rotation_dialog.py:29
+#: src/ashywall/ui/detail_page.py:31 src/ashywall/ui/rotation_dialog.py:29
 #: src/ashywall/ui/window_states.py:40
 msgid "System"
 msgstr "Sistem"
 
-#: src/ashywall/ui/detail_page.py:35
+#: src/ashywall/ui/detail_page.py:34
 #, python-brace-format
 msgid "Downloaded from {provider}"
 msgstr "Descărcată de pe {provider}"
 
-#: src/ashywall/ui/detail_page.py:38 src/ashywall/ui/rotation_dialog.py:31
+#: src/ashywall/ui/detail_page.py:37 src/ashywall/ui/rotation_dialog.py:31
 #: src/ashywall/ui/window_states.py:51
 msgid "Downloads"
 msgstr "Descărcări"
 
-#: src/ashywall/ui/detail_page.py:39
+#: src/ashywall/ui/detail_page.py:38
 #, python-brace-format
 msgid "My folder “{name}”"
 msgstr "Dosarul meu „{name}”"
 
-#: src/ashywall/ui/detail_page.py:77 src/ashywall/ui/image_viewer.py:256
-#: src/ashywall/ui/remote_detail_page.py:89
+#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:255
+#: src/ashywall/ui/remote_detail_page.py:88
 msgid "Apply"
 msgstr "Aplică"
 
-#: src/ashywall/ui/detail_page.py:85 src/ashywall/ui/window.py:887
+#: src/ashywall/ui/detail_page.py:84 src/ashywall/ui/window.py:936
 msgid "Move to Trash"
 msgstr "Mută la gunoi"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:390
+#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:389
 msgid "Details"
 msgstr "Detalii"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:143 src/ashywall/ui/remote_detail_page.py:399
 msgid "Dimensions"
 msgstr "Dimensiuni"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:143 src/ashywall/ui/remote_detail_page.py:399
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} px"
 
-#: src/ashywall/ui/detail_page.py:147 src/ashywall/ui/remote_detail_page.py:403
+#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/remote_detail_page.py:402
 msgid "Aspect Ratio"
 msgstr "Proporție"
 
-#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/detail_page.py:147 src/ashywall/ui/remote_detail_page.py:405
 msgid "File Size"
 msgstr "Mărime fișier"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:410
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:409
 msgid "Format"
 msgstr "Format"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/preferences_dialog.py:169
-#: src/ashywall/ui/remote_detail_page.py:407
-#: src/ashywall/ui/remote_detail_page.py:459
-#: src/ashywall/ui/rotation_dialog.py:184
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:458
+#: src/ashywall/ui/rotation_dialog.py:186
 msgid "Unknown"
 msgstr "Necunoscut"
 
-#: src/ashywall/ui/detail_page.py:152 src/ashywall/ui/remote_detail_page.py:411
+#: src/ashywall/ui/detail_page.py:151 src/ashywall/ui/remote_detail_page.py:410
 msgid "Source"
 msgstr "Sursă"
 
-#: src/ashywall/ui/detail_page.py:156
+#: src/ashywall/ui/detail_page.py:155
 msgid "Location"
 msgstr "Locație"
 
-#: src/ashywall/ui/detail_page.py:160 src/ashywall/ui/remote_detail_page.py:283
+#: src/ashywall/ui/detail_page.py:159 src/ashywall/ui/remote_detail_page.py:282
 msgid "Show in Folder"
 msgstr "Arată în dosar"
 
-#: src/ashywall/ui/detail_page.py:169
+#: src/ashywall/ui/detail_page.py:168
 msgid "Dark Style Variant"
 msgstr "Variantă pentru stilul întunecos"
 
-#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:313
-#: src/ashywall/ui/detail_page.py:322
+#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:312
+#: src/ashywall/ui/detail_page.py:321
 msgid "Author"
 msgstr "Autor"
 
-#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:178
-#: src/ashywall/ui/detail_page.py:318 src/ashywall/ui/detail_page.py:322
-#: src/ashywall/ui/detail_page.py:327
+#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:177
+#: src/ashywall/ui/detail_page.py:317 src/ashywall/ui/detail_page.py:321
+#: src/ashywall/ui/detail_page.py:326
 msgid "Not provided by this source"
 msgstr "Nu este furnizat de această sursă"
 
-#: src/ashywall/ui/detail_page.py:178 src/ashywall/ui/detail_page.py:342
-#: src/ashywall/ui/detail_page.py:344 src/ashywall/ui/detail_page.py:348
+#: src/ashywall/ui/detail_page.py:177 src/ashywall/ui/detail_page.py:341
+#: src/ashywall/ui/detail_page.py:343 src/ashywall/ui/detail_page.py:347
 msgid "License"
 msgstr "Licență"
 
-#: src/ashywall/ui/detail_page.py:181
+#: src/ashywall/ui/detail_page.py:180
 msgid "License Text"
 msgstr "Textul licenței"
 
-#: src/ashywall/ui/detail_page.py:192 src/ashywall/ui/detail_page.py:194
+#: src/ashywall/ui/detail_page.py:191 src/ashywall/ui/detail_page.py:193
 msgid "Identical Copies"
 msgstr "Copii identice"
 
-#: src/ashywall/ui/detail_page.py:192
+#: src/ashywall/ui/detail_page.py:191
 msgid "None in the library"
 msgstr "Niciuna în bibliotecă"
 
-#: src/ashywall/ui/detail_page.py:196
+#: src/ashywall/ui/detail_page.py:195
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
@@ -200,99 +200,99 @@ msgstr[0] "{count} alt fișier cu același conținut"
 msgstr[1] "{count} alte fișiere cu același conținut"
 msgstr[2] "{count} de alte fișiere cu același conținut"
 
-#: src/ashywall/ui/detail_page.py:223
+#: src/ashywall/ui/detail_page.py:222
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "Sistem — pachetul {name}"
 
-#: src/ashywall/ui/detail_page.py:230
+#: src/ashywall/ui/detail_page.py:229
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license} (declarată de pachetul {name})"
 
-#: src/ashywall/ui/detail_page.py:247
+#: src/ashywall/ui/detail_page.py:246
 msgid "Open License Text"
 msgstr "Deschide textul licenței"
 
-#: src/ashywall/ui/detail_page.py:317
+#: src/ashywall/ui/detail_page.py:316
 msgid "Uploaded By"
 msgstr "Încărcată de"
 
-#: src/ashywall/ui/detail_page.py:324 src/ashywall/ui/detail_page.py:327
+#: src/ashywall/ui/detail_page.py:323 src/ashywall/ui/detail_page.py:326
 msgid "Original Source"
 msgstr "Sursa originală"
 
-#: src/ashywall/ui/detail_page.py:332
+#: src/ashywall/ui/detail_page.py:331
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "Pagina de pe {provider}"
 
-#: src/ashywall/ui/detail_page.py:338
+#: src/ashywall/ui/detail_page.py:337
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license} (declarată în PKGBUILD-ul pachetului)"
 
-#: src/ashywall/ui/detail_page.py:350
+#: src/ashywall/ui/detail_page.py:349
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr ""
 "Nu este furnizată de {provider}. Imaginile rămân proprietatea deținătorilor "
 "lor."
 
-#: src/ashywall/ui/detail_widgets.py:31 src/ashywall/ui/reading_page.py:701
+#: src/ashywall/ui/detail_widgets.py:30 src/ashywall/ui/reading_page.py:701
 msgid "Open in Browser"
 msgstr "Deschide în navigator"
 
-#: src/ashywall/ui/detail_widgets.py:51
+#: src/ashywall/ui/detail_widgets.py:50
 msgid "Light and Dark Styles"
 msgstr "Stilurile luminos și întunecos"
 
-#: src/ashywall/ui/detail_widgets.py:52
+#: src/ashywall/ui/detail_widgets.py:51
 msgid "Light Style Only"
 msgstr "Doar stilul luminos"
 
-#: src/ashywall/ui/detail_widgets.py:53
+#: src/ashywall/ui/detail_widgets.py:52
 msgid "Dark Style Only"
 msgstr "Doar stilul întunecos"
 
-#: src/ashywall/ui/detail_widgets.py:63
+#: src/ashywall/ui/detail_widgets.py:62
 msgid "Choose light or dark style"
 msgstr "Alegeți stilul luminos sau întunecos"
 
-#: src/ashywall/ui/detail_widgets.py:64
+#: src/ashywall/ui/detail_widgets.py:63
 msgid "Use for the light and dark styles"
 msgstr "Folosește pentru stilurile luminos și întunecos"
 
-#: src/ashywall/ui/detail_widgets.py:84
+#: src/ashywall/ui/detail_widgets.py:83
 msgid "Remove from Favorites"
 msgstr "Elimină din favorite"
 
-#: src/ashywall/ui/detail_widgets.py:84
+#: src/ashywall/ui/detail_widgets.py:83
 msgid "Add to Favorites"
 msgstr "Adaugă la favorite"
 
-#: src/ashywall/ui/detail_widgets.py:126
+#: src/ashywall/ui/detail_widgets.py:125
 #, python-brace-format
 msgid "Preview of {title}"
 msgstr "Previzualizare pentru {title}"
 
-#: src/ashywall/ui/detail_widgets.py:135
+#: src/ashywall/ui/detail_widgets.py:134
 msgid "Could not load the preview"
 msgstr "Previzualizarea nu a putut fi încărcată"
 
-#: src/ashywall/ui/detail_widgets.py:140
+#: src/ashywall/ui/detail_widgets.py:139
 msgid "View Full Screen"
 msgstr "Vizualizează pe ecran complet"
 
-#: src/ashywall/ui/detail_widgets.py:188
+#: src/ashywall/ui/detail_widgets.py:187
 msgid "Simulate Screen Crop"
 msgstr "Simulează decuparea ecranului"
 
-#: src/ashywall/ui/detail_widgets.py:211
+#: src/ashywall/ui/detail_widgets.py:210
 msgid "Approximation only: panels, docks and extensions are not shown"
 msgstr "Doar o aproximare: panourile, dock-urile și extensiile nu sunt afișate"
 
-#: src/ashywall/ui/detail_widgets.py:286
+#: src/ashywall/ui/detail_widgets.py:285
 #, python-brace-format
 msgid ""
 "Simulated for a {width} × {height} display. Panels, docks and extensions are "
@@ -327,7 +327,7 @@ msgid "Stays: {path}"
 msgstr "Rămâne: {path}"
 
 #: src/ashywall/ui/duplicates_dialog.py:92 src/ashywall/ui/gallery_page.py:437
-#: src/ashywall/ui/window.py:877
+#: src/ashywall/ui/window.py:926
 #, python-brace-format
 msgid "Move {count} File to Trash ({size})"
 msgid_plural "Move {count} Files to Trash ({size})"
@@ -339,8 +339,8 @@ msgstr[2] "Mută {count} de fișiere la gunoi ({size})"
 msgid "Previous Wallpaper"
 msgstr "Imaginea de fundal anterioară"
 
-#: src/ashywall/ui/entry_navigator.py:86 src/ashywall/ui/rotation_dialog.py:101
-#: src/ashywall/ui/window.py:216
+#: src/ashywall/ui/entry_navigator.py:86 src/ashywall/ui/rotation_dialog.py:103
+#: src/ashywall/ui/window.py:220
 msgid "Next Wallpaper"
 msgstr "Următoarea imagine de fundal"
 
@@ -419,8 +419,8 @@ msgid "Largest first"
 msgstr "Cele mai mari întâi"
 
 #: src/ashywall/ui/gallery_page.py:90 src/ashywall/ui/gallery_page.py:107
-#: src/ashywall/ui/gallery_page.py:225 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:177 src/ashywall/ui/window.py:350
+#: src/ashywall/ui/gallery_page.py:225 src/ashywall/ui/rotation_dialog.py:110
+#: src/ashywall/ui/window.py:181 src/ashywall/ui/window.py:354
 msgid "Wallpapers"
 msgstr "Imagini de fundal"
 
@@ -529,63 +529,63 @@ msgstr "Șterge filtrele"
 msgid "Search {provider}"
 msgstr "Caută pe {provider}"
 
-#: src/ashywall/ui/image_viewer.py:143
+#: src/ashywall/ui/image_viewer.py:142
 msgid "Could not open the image"
 msgstr "Imaginea nu a putut fi deschisă"
 
-#: src/ashywall/ui/image_viewer.py:209
+#: src/ashywall/ui/image_viewer.py:208
 msgid "As Wallpaper"
 msgstr "Ca imagine de fundal"
 
-#: src/ashywall/ui/image_viewer.py:210
+#: src/ashywall/ui/image_viewer.py:209
 msgid "Fill the screen, as the desktop shows it (W)"
 msgstr "Umple ecranul, așa cum îl arată desktopul (W)"
 
-#: src/ashywall/ui/image_viewer.py:214
+#: src/ashywall/ui/image_viewer.py:213
 msgid "Whole Image"
 msgstr "Imaginea întreagă"
 
-#: src/ashywall/ui/image_viewer.py:215
+#: src/ashywall/ui/image_viewer.py:214
 msgid "Fit the whole image on the screen (F)"
 msgstr "Încadrează imaginea întreagă pe ecran (F)"
 
-#: src/ashywall/ui/image_viewer.py:219
+#: src/ashywall/ui/image_viewer.py:218
 msgid "Actual Size"
 msgstr "Mărime reală"
 
-#: src/ashywall/ui/image_viewer.py:220
+#: src/ashywall/ui/image_viewer.py:219
 msgid "One image pixel per screen pixel (1)"
 msgstr "Un pixel al imaginii pentru fiecare pixel al ecranului (1)"
 
-#: src/ashywall/ui/image_viewer.py:240
+#: src/ashywall/ui/image_viewer.py:239
 msgid "Close (Esc)"
 msgstr "Închide (Esc)"
 
-#: src/ashywall/ui/image_viewer.py:315
+#: src/ashywall/ui/image_viewer.py:314
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "Vizualizare pe ecran complet pentru {title}"
 
-#: src/ashywall/ui/image_viewer.py:318 src/ashywall/ui/image_viewer.py:555
+#: src/ashywall/ui/image_viewer.py:317 src/ashywall/ui/image_viewer.py:554
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: src/ashywall/ui/image_viewer.py:561
+#: src/ashywall/ui/image_viewer.py:560
 msgid "reduced preview"
 msgstr "previzualizare redusă"
 
-#: src/ashywall/ui/image_viewer.py:564
+#: src/ashywall/ui/image_viewer.py:563
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr "afișată redusă la {width} × {height} pentru a economisi memorie"
 
-#: src/ashywall/ui/image_viewer.py:569
+#: src/ashywall/ui/image_viewer.py:568
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "{zoom}% din mărimea reală"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:219
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:223
 msgid "Preferences"
 msgstr "Preferințe"
 
@@ -623,7 +623,7 @@ msgstr ""
 "șterge niciodată fișierele."
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:344
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:348
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "Lectură"
@@ -977,7 +977,7 @@ msgstr "Acest articol are o adresă nevalidă."
 msgid "The article could not be opened in the browser."
 msgstr "Articolul nu a putut fi deschis în navigator."
 
-#: src/ashywall/ui/remote_detail_page.py:157
+#: src/ashywall/ui/remote_detail_page.py:156
 #, python-brace-format
 msgid ""
 "Reduced preview: {provider} asks apps to load originals ({size}) only when "
@@ -986,7 +986,7 @@ msgstr ""
 "Previzualizare redusă: {provider} cere aplicațiilor să încarce originalele "
 "({size}) doar când le doriți."
 
-#: src/ashywall/ui/remote_detail_page.py:164
+#: src/ashywall/ui/remote_detail_page.py:163
 #, python-brace-format
 msgid ""
 "Reduced preview: your connection is metered, so the original ({size}) is not "
@@ -995,7 +995,7 @@ msgstr ""
 "Previzualizare redusă: conexiunea este limitată, așa că originalul ({size}) "
 "nu este încărcat automat."
 
-#: src/ashywall/ui/remote_detail_page.py:169
+#: src/ashywall/ui/remote_detail_page.py:168
 #, python-brace-format
 msgid ""
 "Reduced preview: the original is large ({size}), so it is loaded only when "
@@ -1004,26 +1004,26 @@ msgstr ""
 "Previzualizare redusă: originalul este mare ({size}), așa că este încărcat "
 "doar la cerere."
 
-#: src/ashywall/ui/remote_detail_page.py:172
+#: src/ashywall/ui/remote_detail_page.py:171
 msgid "Load Full Resolution"
 msgstr "Încarcă la rezoluție completă"
 
-#: src/ashywall/ui/remote_detail_page.py:180
-#: src/ashywall/ui/remote_detail_page.py:324
+#: src/ashywall/ui/remote_detail_page.py:179
+#: src/ashywall/ui/remote_detail_page.py:323
 msgid "unknown size"
 msgstr "mărime necunoscută"
 
-#: src/ashywall/ui/remote_detail_page.py:208
+#: src/ashywall/ui/remote_detail_page.py:207
 #, python-brace-format
 msgid "Loading the full-resolution image ({size})…"
 msgstr "Se încarcă imaginea la rezoluție completă ({size})…"
 
-#: src/ashywall/ui/remote_detail_page.py:228
+#: src/ashywall/ui/remote_detail_page.py:227
 #, python-brace-format
 msgid "Loading the full-resolution image: {received} of {total}…"
 msgstr "Se încarcă imaginea la rezoluție completă: {received} din {total}…"
 
-#: src/ashywall/ui/remote_detail_page.py:249
+#: src/ashywall/ui/remote_detail_page.py:248
 #, python-brace-format
 msgid ""
 "Showing a reduced preview: the full-resolution image could not be loaded. "
@@ -1032,60 +1032,60 @@ msgstr ""
 "Se afișează o previzualizare redusă: imaginea la rezoluție completă nu a "
 "putut fi încărcată. {reason}"
 
-#: src/ashywall/ui/remote_detail_page.py:252
+#: src/ashywall/ui/remote_detail_page.py:251 src/ashywall/ui/window.py:438
 #: src/ashywall/ui/window_states.py:200
 msgid "Try Again"
 msgstr "Reîncearcă"
 
-#: src/ashywall/ui/remote_detail_page.py:266
-#: src/ashywall/ui/remote_detail_page.py:319
+#: src/ashywall/ui/remote_detail_page.py:265
+#: src/ashywall/ui/remote_detail_page.py:318
 msgid "Not Downloaded"
 msgstr "Nedescărcată"
 
-#: src/ashywall/ui/remote_detail_page.py:267
+#: src/ashywall/ui/remote_detail_page.py:266
 msgid "Download"
 msgstr "Descarcă"
 
-#: src/ashywall/ui/remote_detail_page.py:274
+#: src/ashywall/ui/remote_detail_page.py:273
 msgid "Cancel Download"
 msgstr "Anulează descărcarea"
 
-#: src/ashywall/ui/remote_detail_page.py:309
+#: src/ashywall/ui/remote_detail_page.py:308
 #: src/ashywall/ui/wallpaper_card.py:40
 msgid "Downloaded"
 msgstr "Descărcată"
 
-#: src/ashywall/ui/remote_detail_page.py:314
+#: src/ashywall/ui/remote_detail_page.py:313
 msgid "Downloading…"
 msgstr "Se descarcă…"
 
-#: src/ashywall/ui/remote_detail_page.py:319
+#: src/ashywall/ui/remote_detail_page.py:318
 msgid "Download Failed"
 msgstr "Descărcare eșuată"
 
-#: src/ashywall/ui/remote_detail_page.py:330
+#: src/ashywall/ui/remote_detail_page.py:329
 #, python-brace-format
 msgid "Original file: {size}. It is saved to your Downloads section."
 msgstr "Fișier original: {size}. Este salvat în secțiunea Descărcări."
 
-#: src/ashywall/ui/remote_detail_page.py:338
+#: src/ashywall/ui/remote_detail_page.py:337
 #, python-brace-format
 msgid "{received} of {total}"
 msgstr "{received} din {total}"
 
-#: src/ashywall/ui/remote_detail_page.py:360
+#: src/ashywall/ui/remote_detail_page.py:359
 msgid "Download cancelled"
 msgstr "Descărcare anulată"
 
-#: src/ashywall/ui/remote_detail_page.py:394
+#: src/ashywall/ui/remote_detail_page.py:393
 msgid "Package"
 msgstr "Pachet"
 
-#: src/ashywall/ui/remote_detail_page.py:394
+#: src/ashywall/ui/remote_detail_page.py:393
 msgid "Description"
 msgstr "Descriere"
 
-#: src/ashywall/ui/remote_detail_page.py:397
+#: src/ashywall/ui/remote_detail_page.py:396
 msgid "Featured On"
 msgstr "Prezentată pe"
 
@@ -1121,7 +1121,7 @@ msgstr "Favorite"
 msgid "Automatic Change"
 msgstr "Schimbare automată"
 
-#: src/ashywall/ui/rotation_dialog.py:89
+#: src/ashywall/ui/rotation_dialog.py:91
 msgid ""
 "GNOME changes the wallpaper on its own, so AshyWall does not need to stay "
 "open. New files join the list the next time AshyWall opens."
@@ -1130,47 +1130,47 @@ msgstr ""
 "rămână deschis. Fișierele noi intră în listă la următoarea deschidere a "
 "AshyWall."
 
-#: src/ashywall/ui/rotation_dialog.py:94
+#: src/ashywall/ui/rotation_dialog.py:96
 msgid "Change Wallpaper Automatically"
 msgstr "Schimbă automat imaginea de fundal"
 
-#: src/ashywall/ui/rotation_dialog.py:98
+#: src/ashywall/ui/rotation_dialog.py:100
 msgid "Now Showing"
 msgstr "Afișată acum"
 
-#: src/ashywall/ui/rotation_dialog.py:110
+#: src/ashywall/ui/rotation_dialog.py:112
 msgid "Use Wallpapers From"
 msgstr "Folosește imagini de fundal din"
 
-#: src/ashywall/ui/rotation_dialog.py:117
+#: src/ashywall/ui/rotation_dialog.py:119
 msgid "Minimum Resolution"
 msgstr "Rezoluție minimă"
 
-#: src/ashywall/ui/rotation_dialog.py:122
+#: src/ashywall/ui/rotation_dialog.py:124
 msgid "Skip Portrait Images"
 msgstr "Omite imaginile portret"
 
-#: src/ashywall/ui/rotation_dialog.py:124
+#: src/ashywall/ui/rotation_dialog.py:126
 msgid "Matching Wallpapers"
 msgstr "Imagini de fundal corespunzătoare"
 
-#: src/ashywall/ui/rotation_dialog.py:131
+#: src/ashywall/ui/rotation_dialog.py:133
 msgid "Timing"
 msgstr "Temporizare"
 
-#: src/ashywall/ui/rotation_dialog.py:133
+#: src/ashywall/ui/rotation_dialog.py:135
 msgid "Change"
 msgstr "Schimbă"
 
-#: src/ashywall/ui/rotation_dialog.py:138
+#: src/ashywall/ui/rotation_dialog.py:140
 msgid "Shuffle"
 msgstr "Ordine aleatorie"
 
-#: src/ashywall/ui/rotation_dialog.py:139
+#: src/ashywall/ui/rotation_dialog.py:141
 msgid "Otherwise wallpapers follow the library order"
 msgstr "Altfel, imaginile de fundal urmează ordinea din bibliotecă"
 
-#: src/ashywall/ui/rotation_dialog.py:173 src/ashywall/ui/window_states.py:222
+#: src/ashywall/ui/rotation_dialog.py:175 src/ashywall/ui/window_states.py:222
 #: src/ashywall/ui/window_states.py:228
 #, python-brace-format
 msgid "{count} wallpaper"
@@ -1179,7 +1179,7 @@ msgstr[0] "{count} imagine de fundal"
 msgstr[1] "{count} imagini de fundal"
 msgstr[2] "{count} de imagini de fundal"
 
-#: src/ashywall/ui/rotation_dialog.py:177
+#: src/ashywall/ui/rotation_dialog.py:179
 msgid "No wallpapers match: choose another source or resolution"
 msgstr ""
 "Nicio imagine de fundal nu corespunde: alegeți altă sursă sau altă rezoluție"
@@ -1196,134 +1196,139 @@ msgstr "Favorită"
 msgid "Could not load image"
 msgstr "Imaginea nu a putut fi încărcată"
 
-#: src/ashywall/ui/window.py:210
+#: src/ashywall/ui/window.py:214
 msgid "Refresh Library"
 msgstr "Reîmprospătează biblioteca"
 
-#: src/ashywall/ui/window.py:211
+#: src/ashywall/ui/window.py:215
 msgid "Remove Duplicates…"
 msgstr "Elimină duplicatele…"
 
-#: src/ashywall/ui/window.py:212
+#: src/ashywall/ui/window.py:216
 msgid "Restore Previous Wallpaper"
 msgstr "Restaurează imaginea de fundal anterioară"
 
-#: src/ashywall/ui/window.py:215
+#: src/ashywall/ui/window.py:219
 msgid "Automatic Change…"
 msgstr "Schimbare automată…"
 
-#: src/ashywall/ui/window.py:220
+#: src/ashywall/ui/window.py:224
 msgid "About AshyWall"
 msgstr "Despre AshyWall"
 
-#: src/ashywall/ui/window.py:228
+#: src/ashywall/ui/window.py:232
 msgid "Main Menu"
 msgstr "Meniu principal"
 
-#: src/ashywall/ui/window.py:379
+#: src/ashywall/ui/window.py:383
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "Se încarcă {provider}…"
 
-#: src/ashywall/ui/window.py:427
+#: src/ashywall/ui/window.py:443
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "Biblioteca nu a putut fi citită: {error}"
 
-#: src/ashywall/ui/window.py:604
+#: src/ashywall/ui/window.py:624
 msgid "New Collection"
 msgstr "Colecție nouă"
 
-#: src/ashywall/ui/window.py:604
+#: src/ashywall/ui/window.py:624
 msgid "Create"
 msgstr "Creează"
 
-#: src/ashywall/ui/window.py:620
+#: src/ashywall/ui/window.py:640
 msgid "Rename Collection"
 msgstr "Redenumește colecția"
 
-#: src/ashywall/ui/window.py:620
+#: src/ashywall/ui/window.py:640
 msgid "Rename"
 msgstr "Redenumește"
 
-#: src/ashywall/ui/window.py:628
+#: src/ashywall/ui/window.py:648
 msgid "Delete Collection?"
 msgstr "Ștergeți colecția?"
 
-#: src/ashywall/ui/window.py:630
+#: src/ashywall/ui/window.py:650
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
 msgstr ""
 "„{name}” va fi ștearsă. Imaginile de fundal rămân în bibliotecă și pe disc."
 
-#: src/ashywall/ui/window.py:634
+#: src/ashywall/ui/window.py:654
 msgid "Delete"
 msgstr "Șterge"
 
-#: src/ashywall/ui/window.py:642
+#: src/ashywall/ui/window.py:665 src/ashywall/ui/window.py:1149
+#, python-brace-format
+msgid "Automatic change could not be updated: {error}"
+msgstr "Schimbarea automată nu a putut fi actualizată: {error}"
+
+#: src/ashywall/ui/window.py:671
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "Colecția „{name}” a fost ștearsă"
 
-#: src/ashywall/ui/window.py:723
+#: src/ashywall/ui/window.py:758
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "Descărcare finalizată: {title}"
 
-#: src/ashywall/ui/window.py:727
+#: src/ashywall/ui/window.py:762
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "Descărcare eșuată: {reason}"
 
-#: src/ashywall/ui/window.py:746
+#: src/ashywall/ui/window.py:781
 msgid "Downloading the original before applying…"
 msgstr "Se descarcă originalul înainte de aplicare…"
 
-#: src/ashywall/ui/window.py:755
+#: src/ashywall/ui/window.py:790
 msgid "Applying wallpapers is not available"
 msgstr "Aplicarea imaginilor de fundal nu este disponibilă"
 
-#: src/ashywall/ui/window.py:763
+#: src/ashywall/ui/window.py:798
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "Imaginea de fundal nu a putut fi aplicată: {error}"
 
-#: src/ashywall/ui/window.py:769
+#: src/ashywall/ui/window.py:804
 msgid "Wallpaper applied"
 msgstr "Imagine de fundal aplicată"
 
-#: src/ashywall/ui/window.py:770
+#: src/ashywall/ui/window.py:805
 msgid "Wallpaper applied to the light style"
 msgstr "Imagine de fundal aplicată stilului luminos"
 
-#: src/ashywall/ui/window.py:771
+#: src/ashywall/ui/window.py:806
 msgid "Wallpaper applied to the dark style"
 msgstr "Imagine de fundal aplicată stilului întunecos"
 
-#: src/ashywall/ui/window.py:776
+#: src/ashywall/ui/window.py:811
 msgid "Undo"
 msgstr "Anulează"
 
-#: src/ashywall/ui/window.py:792
+#: src/ashywall/ui/window.py:831 src/ashywall/ui/window.py:840
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "Imaginea de fundal anterioară nu a putut fi restaurată: {error}"
 
-#: src/ashywall/ui/window.py:800
+#: src/ashywall/ui/window.py:849
 msgid "Previous wallpaper restored"
 msgstr "Imaginea de fundal anterioară a fost restaurată"
 
-#: src/ashywall/ui/window.py:814
+#: src/ashywall/ui/window.py:863
 #, python-brace-format
 msgid "Duplicates could not be removed: {error}"
 msgstr "Duplicatele nu au putut fi eliminate: {error}"
 
-#: src/ashywall/ui/window.py:860
+#: src/ashywall/ui/window.py:909
 msgid "The current wallpaper cannot be moved to the trash"
 msgstr "Imaginea de fundal curentă nu poate fi mutată la gunoi"
 
-#: src/ashywall/ui/window.py:869
+#: src/ashywall/ui/window.py:918
 #, python-brace-format
 msgid "{count} of these files is in your folders."
 msgid_plural "{count} of these files are in your folders."
@@ -1331,11 +1336,11 @@ msgstr[0] "{count} dintre aceste fișiere este în dosarele dvs."
 msgstr[1] "{count} dintre aceste fișiere sunt în dosarele dvs."
 msgstr[2] "{count} dintre aceste fișiere sunt în dosarele dvs."
 
-#: src/ashywall/ui/window.py:874
+#: src/ashywall/ui/window.py:923
 msgid "You can restore files from the trash."
 msgstr "Puteți restaura fișierele din gunoi."
 
-#: src/ashywall/ui/window.py:919
+#: src/ashywall/ui/window.py:968
 #, python-brace-format
 msgid "{count} file moved to the trash ({size})"
 msgid_plural "{count} files moved to the trash ({size})"
@@ -1343,7 +1348,7 @@ msgstr[0] "{count} fișier a fost mutat la gunoi ({size})"
 msgstr[1] "{count} fișiere au fost mutate la gunoi ({size})"
 msgstr[2] "{count} de fișiere au fost mutate la gunoi ({size})"
 
-#: src/ashywall/ui/window.py:927
+#: src/ashywall/ui/window.py:976
 #, python-brace-format
 msgid "{count} file could not be moved to the trash"
 msgid_plural "{count} files could not be moved to the trash"
@@ -1351,34 +1356,34 @@ msgstr[0] "{count} fișier nu a putut fi mutat la gunoi"
 msgstr[1] "{count} fișiere nu au putut fi mutate la gunoi"
 msgstr[2] "{count} de fișiere nu au putut fi mutate la gunoi"
 
-#: src/ashywall/ui/window.py:938
+#: src/ashywall/ui/window.py:987
 msgid "Add Folder to Library"
 msgstr "Adaugă un dosar în bibliotecă"
 
-#: src/ashywall/ui/window.py:949
+#: src/ashywall/ui/window.py:998
 msgid "Only local folders can be added"
 msgstr "Pot fi adăugate doar dosare locale"
 
-#: src/ashywall/ui/window.py:956
+#: src/ashywall/ui/window.py:1005
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "Se adaugă „{name}”…"
 
-#: src/ashywall/ui/window.py:961
+#: src/ashywall/ui/window.py:1010
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "„{name}” a fost eliminat din bibliotecă"
 
-#: src/ashywall/ui/window.py:1000
+#: src/ashywall/ui/window.py:1049
 msgid "Looking for wallpapers…"
 msgstr "Se caută imagini de fundal…"
 
-#: src/ashywall/ui/window.py:1001
+#: src/ashywall/ui/window.py:1050
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "Se verifică {processed} din {total} imagini…"
 
-#: src/ashywall/ui/window.py:1017
+#: src/ashywall/ui/window.py:1066
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
@@ -1386,53 +1391,48 @@ msgstr[0] "{count} fișier nu a putut fi citit"
 msgstr[1] "{count} fișiere nu au putut fi citite"
 msgstr[2] "{count} de fișiere nu au putut fi citite"
 
-#: src/ashywall/ui/window.py:1024
+#: src/ashywall/ui/window.py:1073
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "Dosarul nu a fost găsit: {path}"
 
-#: src/ashywall/ui/window.py:1054
+#: src/ashywall/ui/window.py:1103
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "Biblioteca nu a putut fi actualizată: {error}"
 
-#: src/ashywall/ui/window.py:1094
+#: src/ashywall/ui/window.py:1143
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr ""
 "Schimbarea automată a fost oprită: nicio imagine de fundal nu corespunde "
 "setărilor"
 
-#: src/ashywall/ui/window.py:1100
-#, python-brace-format
-msgid "Automatic change could not be updated: {error}"
-msgstr "Schimbarea automată nu a putut fi actualizată: {error}"
-
-#: src/ashywall/ui/window.py:1133
+#: src/ashywall/ui/window.py:1184
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "Schimbarea automată nu a putut porni: {error}"
 
-#: src/ashywall/ui/window.py:1145
+#: src/ashywall/ui/window.py:1197
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "Imaginea de fundal actuală nu a putut fi păstrată: {error}"
 
-#: src/ashywall/ui/window.py:1150
+#: src/ashywall/ui/window.py:1202
 msgid "Automatic change turned off"
 msgstr "Schimbarea automată a fost dezactivată"
 
-#: src/ashywall/ui/window.py:1151
+#: src/ashywall/ui/window.py:1204
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr ""
 "Schimbarea automată a fost dezactivată; „{name}” rămâne imaginea de fundal"
 
-#: src/ashywall/ui/window.py:1159
+#: src/ashywall/ui/window.py:1211
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "Imaginea de fundal nu a putut fi schimbată: {error}"
 
-#: src/ashywall/ui/window.py:1162
+#: src/ashywall/ui/window.py:1214
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "Afișată acum: {name}"

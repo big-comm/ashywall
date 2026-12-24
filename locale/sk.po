@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:24-0300\n"
+"POT-Creation-Date: 2026-12-23 21:47-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -27,19 +27,19 @@ msgstr ""
 msgid "The GNOME background settings are not installed"
 msgstr "Nastavenia pozadia prostredia GNOME nie sú nainštalované"
 
-#: src/ashywall/app.py:147
+#: src/ashywall/app.py:150 src/ashywall/ui/window.py:436
 msgid "The Library Could Not Be Opened"
 msgstr "Knižnicu sa nepodarilo otvoriť"
 
-#: src/ashywall/app.py:166
+#: src/ashywall/app.py:169
 msgid "Browse, organize, preview and apply wallpapers"
 msgstr "Prehliadať, usporadúvať, zobrazovať a nastavovať tapety"
 
-#: src/ashywall/app.py:168
+#: src/ashywall/app.py:171
 msgid "BigCommunity contributors"
 msgstr "Prispievatelia BigCommunity"
 
-#: src/ashywall/app.py:172
+#: src/ashywall/app.py:175
 msgid "Owl icon"
 msgstr "Ikona sovy"
 
@@ -79,116 +79,116 @@ msgstr "Kolekcie"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:633 src/ashywall/ui/window.py:886
+#: src/ashywall/ui/window.py:653 src/ashywall/ui/window.py:935
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: src/ashywall/ui/detail_page.py:32 src/ashywall/ui/rotation_dialog.py:29
+#: src/ashywall/ui/detail_page.py:31 src/ashywall/ui/rotation_dialog.py:29
 #: src/ashywall/ui/window_states.py:40
 msgid "System"
 msgstr "Systém"
 
-#: src/ashywall/ui/detail_page.py:35
+#: src/ashywall/ui/detail_page.py:34
 #, python-brace-format
 msgid "Downloaded from {provider}"
 msgstr "Stiahnuté zo služby {provider}"
 
-#: src/ashywall/ui/detail_page.py:38 src/ashywall/ui/rotation_dialog.py:31
+#: src/ashywall/ui/detail_page.py:37 src/ashywall/ui/rotation_dialog.py:31
 #: src/ashywall/ui/window_states.py:51
 msgid "Downloads"
 msgstr "Stiahnuté"
 
-#: src/ashywall/ui/detail_page.py:39
+#: src/ashywall/ui/detail_page.py:38
 #, python-brace-format
 msgid "My folder “{name}”"
 msgstr "Môj priečinok „{name}“"
 
-#: src/ashywall/ui/detail_page.py:77 src/ashywall/ui/image_viewer.py:256
-#: src/ashywall/ui/remote_detail_page.py:89
+#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:255
+#: src/ashywall/ui/remote_detail_page.py:88
 msgid "Apply"
 msgstr "Použiť"
 
-#: src/ashywall/ui/detail_page.py:85 src/ashywall/ui/window.py:887
+#: src/ashywall/ui/detail_page.py:84 src/ashywall/ui/window.py:936
 msgid "Move to Trash"
 msgstr "Presunúť do koša"
 
-#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:390
+#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:389
 msgid "Details"
 msgstr "Podrobnosti"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:143 src/ashywall/ui/remote_detail_page.py:399
 msgid "Dimensions"
 msgstr "Rozmery"
 
-#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:143 src/ashywall/ui/remote_detail_page.py:399
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} px"
 
-#: src/ashywall/ui/detail_page.py:147 src/ashywall/ui/remote_detail_page.py:403
+#: src/ashywall/ui/detail_page.py:146 src/ashywall/ui/remote_detail_page.py:402
 msgid "Aspect Ratio"
 msgstr "Pomer strán"
 
-#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/detail_page.py:147 src/ashywall/ui/remote_detail_page.py:405
 msgid "File Size"
 msgstr "Veľkosť súboru"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:410
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:409
 msgid "Format"
 msgstr "Formát"
 
-#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/preferences_dialog.py:169
-#: src/ashywall/ui/remote_detail_page.py:407
-#: src/ashywall/ui/remote_detail_page.py:459
-#: src/ashywall/ui/rotation_dialog.py:184
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/remote_detail_page.py:458
+#: src/ashywall/ui/rotation_dialog.py:186
 msgid "Unknown"
 msgstr "Neznáme"
 
-#: src/ashywall/ui/detail_page.py:152 src/ashywall/ui/remote_detail_page.py:411
+#: src/ashywall/ui/detail_page.py:151 src/ashywall/ui/remote_detail_page.py:410
 msgid "Source"
 msgstr "Zdroj"
 
-#: src/ashywall/ui/detail_page.py:156
+#: src/ashywall/ui/detail_page.py:155
 msgid "Location"
 msgstr "Umiestnenie"
 
-#: src/ashywall/ui/detail_page.py:160 src/ashywall/ui/remote_detail_page.py:283
+#: src/ashywall/ui/detail_page.py:159 src/ashywall/ui/remote_detail_page.py:282
 msgid "Show in Folder"
 msgstr "Zobraziť v priečinku"
 
-#: src/ashywall/ui/detail_page.py:169
+#: src/ashywall/ui/detail_page.py:168
 msgid "Dark Style Variant"
 msgstr "Variant pre tmavý štýl"
 
-#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:313
-#: src/ashywall/ui/detail_page.py:322
+#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:312
+#: src/ashywall/ui/detail_page.py:321
 msgid "Author"
 msgstr "Autor"
 
-#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:178
-#: src/ashywall/ui/detail_page.py:318 src/ashywall/ui/detail_page.py:322
-#: src/ashywall/ui/detail_page.py:327
+#: src/ashywall/ui/detail_page.py:175 src/ashywall/ui/detail_page.py:177
+#: src/ashywall/ui/detail_page.py:317 src/ashywall/ui/detail_page.py:321
+#: src/ashywall/ui/detail_page.py:326
 msgid "Not provided by this source"
 msgstr "Tento zdroj túto informáciu neuvádza"
 
-#: src/ashywall/ui/detail_page.py:178 src/ashywall/ui/detail_page.py:342
-#: src/ashywall/ui/detail_page.py:344 src/ashywall/ui/detail_page.py:348
+#: src/ashywall/ui/detail_page.py:177 src/ashywall/ui/detail_page.py:341
+#: src/ashywall/ui/detail_page.py:343 src/ashywall/ui/detail_page.py:347
 msgid "License"
 msgstr "Licencia"
 
-#: src/ashywall/ui/detail_page.py:181
+#: src/ashywall/ui/detail_page.py:180
 msgid "License Text"
 msgstr "Text licencie"
 
-#: src/ashywall/ui/detail_page.py:192 src/ashywall/ui/detail_page.py:194
+#: src/ashywall/ui/detail_page.py:191 src/ashywall/ui/detail_page.py:193
 msgid "Identical Copies"
 msgstr "Identické kópie"
 
-#: src/ashywall/ui/detail_page.py:192
+#: src/ashywall/ui/detail_page.py:191
 msgid "None in the library"
 msgstr "Žiadne v knižnici"
 
-#: src/ashywall/ui/detail_page.py:196
+#: src/ashywall/ui/detail_page.py:195
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
@@ -196,99 +196,99 @@ msgstr[0] "{count} ďalší súbor s rovnakým obsahom"
 msgstr[1] "{count} ďalšie súbory s rovnakým obsahom"
 msgstr[2] "{count} ďalších súborov s rovnakým obsahom"
 
-#: src/ashywall/ui/detail_page.py:223
+#: src/ashywall/ui/detail_page.py:222
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "Systém — balík {name}"
 
-#: src/ashywall/ui/detail_page.py:230
+#: src/ashywall/ui/detail_page.py:229
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license} (deklarované balíkom {name})"
 
-#: src/ashywall/ui/detail_page.py:247
+#: src/ashywall/ui/detail_page.py:246
 msgid "Open License Text"
 msgstr "Otvoriť text licencie"
 
-#: src/ashywall/ui/detail_page.py:317
+#: src/ashywall/ui/detail_page.py:316
 msgid "Uploaded By"
 msgstr "Nahrané používateľom"
 
-#: src/ashywall/ui/detail_page.py:324 src/ashywall/ui/detail_page.py:327
+#: src/ashywall/ui/detail_page.py:323 src/ashywall/ui/detail_page.py:326
 msgid "Original Source"
 msgstr "Pôvodný zdroj"
 
-#: src/ashywall/ui/detail_page.py:332
+#: src/ashywall/ui/detail_page.py:331
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "Stránka v službe {provider}"
 
-#: src/ashywall/ui/detail_page.py:338
+#: src/ashywall/ui/detail_page.py:337
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license} (deklarované v súbore PKGBUILD balíka)"
 
-#: src/ashywall/ui/detail_page.py:350
+#: src/ashywall/ui/detail_page.py:349
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr ""
 "Služba {provider} túto informáciu neuvádza. Obrázky zostávajú majetkom ich "
 "vlastníkov."
 
-#: src/ashywall/ui/detail_widgets.py:31 src/ashywall/ui/reading_page.py:701
+#: src/ashywall/ui/detail_widgets.py:30 src/ashywall/ui/reading_page.py:701
 msgid "Open in Browser"
 msgstr "Otvoriť v prehliadači"
 
-#: src/ashywall/ui/detail_widgets.py:51
+#: src/ashywall/ui/detail_widgets.py:50
 msgid "Light and Dark Styles"
 msgstr "Svetlý a tmavý štýl"
 
-#: src/ashywall/ui/detail_widgets.py:52
+#: src/ashywall/ui/detail_widgets.py:51
 msgid "Light Style Only"
 msgstr "Iba svetlý štýl"
 
-#: src/ashywall/ui/detail_widgets.py:53
+#: src/ashywall/ui/detail_widgets.py:52
 msgid "Dark Style Only"
 msgstr "Iba tmavý štýl"
 
-#: src/ashywall/ui/detail_widgets.py:63
+#: src/ashywall/ui/detail_widgets.py:62
 msgid "Choose light or dark style"
 msgstr "Vybrať svetlý alebo tmavý štýl"
 
-#: src/ashywall/ui/detail_widgets.py:64
+#: src/ashywall/ui/detail_widgets.py:63
 msgid "Use for the light and dark styles"
 msgstr "Použiť pre svetlý aj tmavý štýl"
 
-#: src/ashywall/ui/detail_widgets.py:84
+#: src/ashywall/ui/detail_widgets.py:83
 msgid "Remove from Favorites"
 msgstr "Odobrať z obľúbených"
 
-#: src/ashywall/ui/detail_widgets.py:84
+#: src/ashywall/ui/detail_widgets.py:83
 msgid "Add to Favorites"
 msgstr "Pridať do obľúbených"
 
-#: src/ashywall/ui/detail_widgets.py:126
+#: src/ashywall/ui/detail_widgets.py:125
 #, python-brace-format
 msgid "Preview of {title}"
 msgstr "Ukážka: {title}"
 
-#: src/ashywall/ui/detail_widgets.py:135
+#: src/ashywall/ui/detail_widgets.py:134
 msgid "Could not load the preview"
 msgstr "Ukážku sa nepodarilo načítať"
 
-#: src/ashywall/ui/detail_widgets.py:140
+#: src/ashywall/ui/detail_widgets.py:139
 msgid "View Full Screen"
 msgstr "Zobraziť na celú obrazovku"
 
-#: src/ashywall/ui/detail_widgets.py:188
+#: src/ashywall/ui/detail_widgets.py:187
 msgid "Simulate Screen Crop"
 msgstr "Simulovať orezanie obrazovky"
 
-#: src/ashywall/ui/detail_widgets.py:211
+#: src/ashywall/ui/detail_widgets.py:210
 msgid "Approximation only: panels, docks and extensions are not shown"
 msgstr "Iba približne: panely, doky a rozšírenia sa nezobrazujú"
 
-#: src/ashywall/ui/detail_widgets.py:286
+#: src/ashywall/ui/detail_widgets.py:285
 #, python-brace-format
 msgid ""
 "Simulated for a {width} × {height} display. Panels, docks and extensions are "
@@ -325,7 +325,7 @@ msgid "Stays: {path}"
 msgstr "Zostane: {path}"
 
 #: src/ashywall/ui/duplicates_dialog.py:92 src/ashywall/ui/gallery_page.py:437
-#: src/ashywall/ui/window.py:877
+#: src/ashywall/ui/window.py:926
 #, python-brace-format
 msgid "Move {count} File to Trash ({size})"
 msgid_plural "Move {count} Files to Trash ({size})"
@@ -337,8 +337,8 @@ msgstr[2] "Presunúť {count} súborov do koša ({size})"
 msgid "Previous Wallpaper"
 msgstr "Predchádzajúca tapeta"
 
-#: src/ashywall/ui/entry_navigator.py:86 src/ashywall/ui/rotation_dialog.py:101
-#: src/ashywall/ui/window.py:216
+#: src/ashywall/ui/entry_navigator.py:86 src/ashywall/ui/rotation_dialog.py:103
+#: src/ashywall/ui/window.py:220
 msgid "Next Wallpaper"
 msgstr "Ďalšia tapeta"
 
@@ -412,8 +412,8 @@ msgid "Largest first"
 msgstr "Od najväčších"
 
 #: src/ashywall/ui/gallery_page.py:90 src/ashywall/ui/gallery_page.py:107
-#: src/ashywall/ui/gallery_page.py:225 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:177 src/ashywall/ui/window.py:350
+#: src/ashywall/ui/gallery_page.py:225 src/ashywall/ui/rotation_dialog.py:110
+#: src/ashywall/ui/window.py:181 src/ashywall/ui/window.py:354
 msgid "Wallpapers"
 msgstr "Tapety"
 
@@ -522,63 +522,63 @@ msgstr "Vymazať filtre"
 msgid "Search {provider}"
 msgstr "Hľadať v službe {provider}"
 
-#: src/ashywall/ui/image_viewer.py:143
+#: src/ashywall/ui/image_viewer.py:142
 msgid "Could not open the image"
 msgstr "Obrázok sa nepodarilo otvoriť"
 
-#: src/ashywall/ui/image_viewer.py:209
+#: src/ashywall/ui/image_viewer.py:208
 msgid "As Wallpaper"
 msgstr "Ako tapeta"
 
-#: src/ashywall/ui/image_viewer.py:210
+#: src/ashywall/ui/image_viewer.py:209
 msgid "Fill the screen, as the desktop shows it (W)"
 msgstr "Vyplniť obrazovku tak, ako ju zobrazuje pracovná plocha (W)"
 
-#: src/ashywall/ui/image_viewer.py:214
+#: src/ashywall/ui/image_viewer.py:213
 msgid "Whole Image"
 msgstr "Celý obrázok"
 
-#: src/ashywall/ui/image_viewer.py:215
+#: src/ashywall/ui/image_viewer.py:214
 msgid "Fit the whole image on the screen (F)"
 msgstr "Prispôsobiť celý obrázok obrazovke (F)"
 
-#: src/ashywall/ui/image_viewer.py:219
+#: src/ashywall/ui/image_viewer.py:218
 msgid "Actual Size"
 msgstr "Skutočná veľkosť"
 
-#: src/ashywall/ui/image_viewer.py:220
+#: src/ashywall/ui/image_viewer.py:219
 msgid "One image pixel per screen pixel (1)"
 msgstr "Jeden pixel obrázka na pixel obrazovky (1)"
 
-#: src/ashywall/ui/image_viewer.py:240
+#: src/ashywall/ui/image_viewer.py:239
 msgid "Close (Esc)"
 msgstr "Zavrieť (Esc)"
 
-#: src/ashywall/ui/image_viewer.py:315
+#: src/ashywall/ui/image_viewer.py:314
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "Zobrazenie na celú obrazovku: {title}"
 
-#: src/ashywall/ui/image_viewer.py:318 src/ashywall/ui/image_viewer.py:555
+#: src/ashywall/ui/image_viewer.py:317 src/ashywall/ui/image_viewer.py:554
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: src/ashywall/ui/image_viewer.py:561
+#: src/ashywall/ui/image_viewer.py:560
 msgid "reduced preview"
 msgstr "zmenšený náhľad"
 
-#: src/ashywall/ui/image_viewer.py:564
+#: src/ashywall/ui/image_viewer.py:563
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr "zobrazené zmenšené na {width} × {height} kvôli úspore pamäte"
 
-#: src/ashywall/ui/image_viewer.py:569
+#: src/ashywall/ui/image_viewer.py:568
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "{zoom} % skutočnej veľkosti"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:219
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:223
 msgid "Preferences"
 msgstr "Nastavenia"
 
@@ -616,7 +616,7 @@ msgstr ""
 "jeho súbory nikdy neodstránia."
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:344
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:348
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "Čítanie"
@@ -971,7 +971,7 @@ msgstr "Tento článok má neplatnú adresu."
 msgid "The article could not be opened in the browser."
 msgstr "Článok sa nepodarilo otvoriť v prehliadači."
 
-#: src/ashywall/ui/remote_detail_page.py:157
+#: src/ashywall/ui/remote_detail_page.py:156
 #, python-brace-format
 msgid ""
 "Reduced preview: {provider} asks apps to load originals ({size}) only when "
@@ -980,7 +980,7 @@ msgstr ""
 "Zmenšená ukážka: služba {provider} žiada aplikácie, aby originály ({size}) "
 "načítavali iba vtedy, keď o ne máte záujem."
 
-#: src/ashywall/ui/remote_detail_page.py:164
+#: src/ashywall/ui/remote_detail_page.py:163
 #, python-brace-format
 msgid ""
 "Reduced preview: your connection is metered, so the original ({size}) is not "
@@ -989,7 +989,7 @@ msgstr ""
 "Zmenšená ukážka: pripojenie je merané, preto sa originál ({size}) nenačíta "
 "automaticky."
 
-#: src/ashywall/ui/remote_detail_page.py:169
+#: src/ashywall/ui/remote_detail_page.py:168
 #, python-brace-format
 msgid ""
 "Reduced preview: the original is large ({size}), so it is loaded only when "
@@ -998,26 +998,26 @@ msgstr ""
 "Zmenšená ukážka: originál je veľký ({size}), preto sa načíta iba na "
 "požiadanie."
 
-#: src/ashywall/ui/remote_detail_page.py:172
+#: src/ashywall/ui/remote_detail_page.py:171
 msgid "Load Full Resolution"
 msgstr "Načítať v plnom rozlíšení"
 
-#: src/ashywall/ui/remote_detail_page.py:180
-#: src/ashywall/ui/remote_detail_page.py:324
+#: src/ashywall/ui/remote_detail_page.py:179
+#: src/ashywall/ui/remote_detail_page.py:323
 msgid "unknown size"
 msgstr "neznáma veľkosť"
 
-#: src/ashywall/ui/remote_detail_page.py:208
+#: src/ashywall/ui/remote_detail_page.py:207
 #, python-brace-format
 msgid "Loading the full-resolution image ({size})…"
 msgstr "Načítava sa obrázok v plnom rozlíšení ({size})…"
 
-#: src/ashywall/ui/remote_detail_page.py:228
+#: src/ashywall/ui/remote_detail_page.py:227
 #, python-brace-format
 msgid "Loading the full-resolution image: {received} of {total}…"
 msgstr "Načítava sa obrázok v plnom rozlíšení: {received} z {total}…"
 
-#: src/ashywall/ui/remote_detail_page.py:249
+#: src/ashywall/ui/remote_detail_page.py:248
 #, python-brace-format
 msgid ""
 "Showing a reduced preview: the full-resolution image could not be loaded. "
@@ -1026,60 +1026,60 @@ msgstr ""
 "Zobrazuje sa zmenšená ukážka: obrázok v plnom rozlíšení sa nepodarilo "
 "načítať. {reason}"
 
-#: src/ashywall/ui/remote_detail_page.py:252
+#: src/ashywall/ui/remote_detail_page.py:251 src/ashywall/ui/window.py:438
 #: src/ashywall/ui/window_states.py:200
 msgid "Try Again"
 msgstr "Skúsiť znova"
 
-#: src/ashywall/ui/remote_detail_page.py:266
-#: src/ashywall/ui/remote_detail_page.py:319
+#: src/ashywall/ui/remote_detail_page.py:265
+#: src/ashywall/ui/remote_detail_page.py:318
 msgid "Not Downloaded"
 msgstr "Nestiahnutá"
 
-#: src/ashywall/ui/remote_detail_page.py:267
+#: src/ashywall/ui/remote_detail_page.py:266
 msgid "Download"
 msgstr "Stiahnuť"
 
-#: src/ashywall/ui/remote_detail_page.py:274
+#: src/ashywall/ui/remote_detail_page.py:273
 msgid "Cancel Download"
 msgstr "Zrušiť sťahovanie"
 
-#: src/ashywall/ui/remote_detail_page.py:309
+#: src/ashywall/ui/remote_detail_page.py:308
 #: src/ashywall/ui/wallpaper_card.py:40
 msgid "Downloaded"
 msgstr "Stiahnutá"
 
-#: src/ashywall/ui/remote_detail_page.py:314
+#: src/ashywall/ui/remote_detail_page.py:313
 msgid "Downloading…"
 msgstr "Sťahuje sa…"
 
-#: src/ashywall/ui/remote_detail_page.py:319
+#: src/ashywall/ui/remote_detail_page.py:318
 msgid "Download Failed"
 msgstr "Sťahovanie zlyhalo"
 
-#: src/ashywall/ui/remote_detail_page.py:330
+#: src/ashywall/ui/remote_detail_page.py:329
 #, python-brace-format
 msgid "Original file: {size}. It is saved to your Downloads section."
 msgstr "Pôvodný súbor: {size}. Uloží sa do sekcie Stiahnuté."
 
-#: src/ashywall/ui/remote_detail_page.py:338
+#: src/ashywall/ui/remote_detail_page.py:337
 #, python-brace-format
 msgid "{received} of {total}"
 msgstr "{received} z {total}"
 
-#: src/ashywall/ui/remote_detail_page.py:360
+#: src/ashywall/ui/remote_detail_page.py:359
 msgid "Download cancelled"
 msgstr "Sťahovanie zrušené"
 
-#: src/ashywall/ui/remote_detail_page.py:394
+#: src/ashywall/ui/remote_detail_page.py:393
 msgid "Package"
 msgstr "Balík"
 
-#: src/ashywall/ui/remote_detail_page.py:394
+#: src/ashywall/ui/remote_detail_page.py:393
 msgid "Description"
 msgstr "Popis"
 
-#: src/ashywall/ui/remote_detail_page.py:397
+#: src/ashywall/ui/remote_detail_page.py:396
 msgid "Featured On"
 msgstr "Dátum zverejnenia"
 
@@ -1115,7 +1115,7 @@ msgstr "Obľúbené"
 msgid "Automatic Change"
 msgstr "Automatická zmena"
 
-#: src/ashywall/ui/rotation_dialog.py:89
+#: src/ashywall/ui/rotation_dialog.py:91
 msgid ""
 "GNOME changes the wallpaper on its own, so AshyWall does not need to stay "
 "open. New files join the list the next time AshyWall opens."
@@ -1123,47 +1123,47 @@ msgstr ""
 "Tapetu mení samotné prostredie GNOME, takže AshyWall nemusí zostať otvorený. "
 "Nové súbory sa do zoznamu pridajú pri ďalšom spustení aplikácie AshyWall."
 
-#: src/ashywall/ui/rotation_dialog.py:94
+#: src/ashywall/ui/rotation_dialog.py:96
 msgid "Change Wallpaper Automatically"
 msgstr "Meniť tapetu automaticky"
 
-#: src/ashywall/ui/rotation_dialog.py:98
+#: src/ashywall/ui/rotation_dialog.py:100
 msgid "Now Showing"
 msgstr "Práve zobrazená"
 
-#: src/ashywall/ui/rotation_dialog.py:110
+#: src/ashywall/ui/rotation_dialog.py:112
 msgid "Use Wallpapers From"
 msgstr "Použiť tapety z"
 
-#: src/ashywall/ui/rotation_dialog.py:117
+#: src/ashywall/ui/rotation_dialog.py:119
 msgid "Minimum Resolution"
 msgstr "Minimálne rozlíšenie"
 
-#: src/ashywall/ui/rotation_dialog.py:122
+#: src/ashywall/ui/rotation_dialog.py:124
 msgid "Skip Portrait Images"
 msgstr "Preskakovať obrázky na výšku"
 
-#: src/ashywall/ui/rotation_dialog.py:124
+#: src/ashywall/ui/rotation_dialog.py:126
 msgid "Matching Wallpapers"
 msgstr "Zodpovedajúce tapety"
 
-#: src/ashywall/ui/rotation_dialog.py:131
+#: src/ashywall/ui/rotation_dialog.py:133
 msgid "Timing"
 msgstr "Načasovanie"
 
-#: src/ashywall/ui/rotation_dialog.py:133
+#: src/ashywall/ui/rotation_dialog.py:135
 msgid "Change"
 msgstr "Meniť"
 
-#: src/ashywall/ui/rotation_dialog.py:138
+#: src/ashywall/ui/rotation_dialog.py:140
 msgid "Shuffle"
 msgstr "Náhodné poradie"
 
-#: src/ashywall/ui/rotation_dialog.py:139
+#: src/ashywall/ui/rotation_dialog.py:141
 msgid "Otherwise wallpapers follow the library order"
 msgstr "Inak sa tapety striedajú v poradí knižnice"
 
-#: src/ashywall/ui/rotation_dialog.py:173 src/ashywall/ui/window_states.py:222
+#: src/ashywall/ui/rotation_dialog.py:175 src/ashywall/ui/window_states.py:222
 #: src/ashywall/ui/window_states.py:228
 #, python-brace-format
 msgid "{count} wallpaper"
@@ -1172,7 +1172,7 @@ msgstr[0] "{count} tapeta"
 msgstr[1] "{count} tapety"
 msgstr[2] "{count} tapiet"
 
-#: src/ashywall/ui/rotation_dialog.py:177
+#: src/ashywall/ui/rotation_dialog.py:179
 msgid "No wallpapers match: choose another source or resolution"
 msgstr "Žiadne tapety nezodpovedajú: vyberte iný zdroj alebo rozlíšenie"
 
@@ -1188,134 +1188,139 @@ msgstr "Obľúbená"
 msgid "Could not load image"
 msgstr "Obrázok sa nepodarilo načítať"
 
-#: src/ashywall/ui/window.py:210
+#: src/ashywall/ui/window.py:214
 msgid "Refresh Library"
 msgstr "Obnoviť knižnicu"
 
-#: src/ashywall/ui/window.py:211
+#: src/ashywall/ui/window.py:215
 msgid "Remove Duplicates…"
 msgstr "Odstrániť duplikáty…"
 
-#: src/ashywall/ui/window.py:212
+#: src/ashywall/ui/window.py:216
 msgid "Restore Previous Wallpaper"
 msgstr "Vrátiť predchádzajúcu tapetu"
 
-#: src/ashywall/ui/window.py:215
+#: src/ashywall/ui/window.py:219
 msgid "Automatic Change…"
 msgstr "Automatická zmena…"
 
-#: src/ashywall/ui/window.py:220
+#: src/ashywall/ui/window.py:224
 msgid "About AshyWall"
 msgstr "O aplikácii AshyWall"
 
-#: src/ashywall/ui/window.py:228
+#: src/ashywall/ui/window.py:232
 msgid "Main Menu"
 msgstr "Hlavná ponuka"
 
-#: src/ashywall/ui/window.py:379
+#: src/ashywall/ui/window.py:383
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "Načítava sa služba {provider}…"
 
-#: src/ashywall/ui/window.py:427
+#: src/ashywall/ui/window.py:443
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "Knižnicu sa nepodarilo prečítať: {error}"
 
-#: src/ashywall/ui/window.py:604
+#: src/ashywall/ui/window.py:624
 msgid "New Collection"
 msgstr "Nová kolekcia"
 
-#: src/ashywall/ui/window.py:604
+#: src/ashywall/ui/window.py:624
 msgid "Create"
 msgstr "Vytvoriť"
 
-#: src/ashywall/ui/window.py:620
+#: src/ashywall/ui/window.py:640
 msgid "Rename Collection"
 msgstr "Premenovať kolekciu"
 
-#: src/ashywall/ui/window.py:620
+#: src/ashywall/ui/window.py:640
 msgid "Rename"
 msgstr "Premenovať"
 
-#: src/ashywall/ui/window.py:628
+#: src/ashywall/ui/window.py:648
 msgid "Delete Collection?"
 msgstr "Odstrániť kolekciu?"
 
-#: src/ashywall/ui/window.py:630
+#: src/ashywall/ui/window.py:650
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
 msgstr ""
 "Kolekcia „{name}“ bude odstránená. Jej tapety zostanú v knižnici aj na disku."
 
-#: src/ashywall/ui/window.py:634
+#: src/ashywall/ui/window.py:654
 msgid "Delete"
 msgstr "Odstrániť"
 
-#: src/ashywall/ui/window.py:642
+#: src/ashywall/ui/window.py:665 src/ashywall/ui/window.py:1149
+#, python-brace-format
+msgid "Automatic change could not be updated: {error}"
+msgstr "Automatickú zmenu sa nepodarilo aktualizovať: {error}"
+
+#: src/ashywall/ui/window.py:671
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "Kolekcia „{name}“ bola odstránená"
 
-#: src/ashywall/ui/window.py:723
+#: src/ashywall/ui/window.py:758
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "Sťahovanie dokončené: {title}"
 
-#: src/ashywall/ui/window.py:727
+#: src/ashywall/ui/window.py:762
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "Sťahovanie zlyhalo: {reason}"
 
-#: src/ashywall/ui/window.py:746
+#: src/ashywall/ui/window.py:781
 msgid "Downloading the original before applying…"
 msgstr "Pred nastavením sa sťahuje originál…"
 
-#: src/ashywall/ui/window.py:755
+#: src/ashywall/ui/window.py:790
 msgid "Applying wallpapers is not available"
 msgstr "Nastavovanie tapiet nie je dostupné"
 
-#: src/ashywall/ui/window.py:763
+#: src/ashywall/ui/window.py:798
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "Tapetu sa nepodarilo nastaviť: {error}"
 
-#: src/ashywall/ui/window.py:769
+#: src/ashywall/ui/window.py:804
 msgid "Wallpaper applied"
 msgstr "Tapeta bola nastavená"
 
-#: src/ashywall/ui/window.py:770
+#: src/ashywall/ui/window.py:805
 msgid "Wallpaper applied to the light style"
 msgstr "Tapeta bola nastavená pre svetlý štýl"
 
-#: src/ashywall/ui/window.py:771
+#: src/ashywall/ui/window.py:806
 msgid "Wallpaper applied to the dark style"
 msgstr "Tapeta bola nastavená pre tmavý štýl"
 
-#: src/ashywall/ui/window.py:776
+#: src/ashywall/ui/window.py:811
 msgid "Undo"
 msgstr "Vrátiť"
 
-#: src/ashywall/ui/window.py:792
+#: src/ashywall/ui/window.py:831 src/ashywall/ui/window.py:840
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "Predchádzajúcu tapetu sa nepodarilo vrátiť: {error}"
 
-#: src/ashywall/ui/window.py:800
+#: src/ashywall/ui/window.py:849
 msgid "Previous wallpaper restored"
 msgstr "Predchádzajúca tapeta bola vrátená"
 
-#: src/ashywall/ui/window.py:814
+#: src/ashywall/ui/window.py:863
 #, python-brace-format
 msgid "Duplicates could not be removed: {error}"
 msgstr "Duplikáty sa nepodarilo odstrániť: {error}"
 
-#: src/ashywall/ui/window.py:860
+#: src/ashywall/ui/window.py:909
 msgid "The current wallpaper cannot be moved to the trash"
 msgstr "Aktuálnu tapetu nemožno presunúť do koša"
 
-#: src/ashywall/ui/window.py:869
+#: src/ashywall/ui/window.py:918
 #, python-brace-format
 msgid "{count} of these files is in your folders."
 msgid_plural "{count} of these files are in your folders."
@@ -1323,11 +1328,11 @@ msgstr[0] "{count} z týchto súborov je vo vašich priečinkoch."
 msgstr[1] "{count} z týchto súborov sú vo vašich priečinkoch."
 msgstr[2] "{count} z týchto súborov je vo vašich priečinkoch."
 
-#: src/ashywall/ui/window.py:874
+#: src/ashywall/ui/window.py:923
 msgid "You can restore files from the trash."
 msgstr "Súbory môžete z koša obnoviť."
 
-#: src/ashywall/ui/window.py:919
+#: src/ashywall/ui/window.py:968
 #, python-brace-format
 msgid "{count} file moved to the trash ({size})"
 msgid_plural "{count} files moved to the trash ({size})"
@@ -1335,7 +1340,7 @@ msgstr[0] "{count} súbor bol presunutý do koša ({size})"
 msgstr[1] "{count} súbory boli presunuté do koša ({size})"
 msgstr[2] "{count} súborov bolo presunutých do koša ({size})"
 
-#: src/ashywall/ui/window.py:927
+#: src/ashywall/ui/window.py:976
 #, python-brace-format
 msgid "{count} file could not be moved to the trash"
 msgid_plural "{count} files could not be moved to the trash"
@@ -1343,34 +1348,34 @@ msgstr[0] "{count} súbor sa nepodarilo presunúť do koša"
 msgstr[1] "{count} súbory sa nepodarilo presunúť do koša"
 msgstr[2] "{count} súborov sa nepodarilo presunúť do koša"
 
-#: src/ashywall/ui/window.py:938
+#: src/ashywall/ui/window.py:987
 msgid "Add Folder to Library"
 msgstr "Pridať priečinok do knižnice"
 
-#: src/ashywall/ui/window.py:949
+#: src/ashywall/ui/window.py:998
 msgid "Only local folders can be added"
 msgstr "Pridať možno iba miestne priečinky"
 
-#: src/ashywall/ui/window.py:956
+#: src/ashywall/ui/window.py:1005
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "Pridáva sa „{name}“…"
 
-#: src/ashywall/ui/window.py:961
+#: src/ashywall/ui/window.py:1010
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "Priečinok „{name}“ bol odobratý z knižnice"
 
-#: src/ashywall/ui/window.py:1000
+#: src/ashywall/ui/window.py:1049
 msgid "Looking for wallpapers…"
 msgstr "Hľadajú sa tapety…"
 
-#: src/ashywall/ui/window.py:1001
+#: src/ashywall/ui/window.py:1050
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "Kontrolujú sa obrázky: {processed} z {total}…"
 
-#: src/ashywall/ui/window.py:1017
+#: src/ashywall/ui/window.py:1066
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
@@ -1378,51 +1383,46 @@ msgstr[0] "{count} súbor sa nepodarilo prečítať"
 msgstr[1] "{count} súbory sa nepodarilo prečítať"
 msgstr[2] "{count} súborov sa nepodarilo prečítať"
 
-#: src/ashywall/ui/window.py:1024
+#: src/ashywall/ui/window.py:1073
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "Priečinok sa nenašiel: {path}"
 
-#: src/ashywall/ui/window.py:1054
+#: src/ashywall/ui/window.py:1103
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "Knižnicu sa nepodarilo aktualizovať: {error}"
 
-#: src/ashywall/ui/window.py:1094
+#: src/ashywall/ui/window.py:1143
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr ""
 "Automatická zmena bola zastavená: jej nastaveniam nezodpovedá žiadna tapeta"
 
-#: src/ashywall/ui/window.py:1100
-#, python-brace-format
-msgid "Automatic change could not be updated: {error}"
-msgstr "Automatickú zmenu sa nepodarilo aktualizovať: {error}"
-
-#: src/ashywall/ui/window.py:1133
+#: src/ashywall/ui/window.py:1184
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "Automatickú zmenu sa nepodarilo spustiť: {error}"
 
-#: src/ashywall/ui/window.py:1145
+#: src/ashywall/ui/window.py:1197
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "Aktuálnu tapetu sa nepodarilo zachovať: {error}"
 
-#: src/ashywall/ui/window.py:1150
+#: src/ashywall/ui/window.py:1202
 msgid "Automatic change turned off"
 msgstr "Automatická zmena bola vypnutá"
 
-#: src/ashywall/ui/window.py:1151
+#: src/ashywall/ui/window.py:1204
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr "Automatická zmena bola vypnutá; tapetou zostáva „{name}“"
 
-#: src/ashywall/ui/window.py:1159
+#: src/ashywall/ui/window.py:1211
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "Tapetu sa nepodarilo zmeniť: {error}"
 
-#: src/ashywall/ui/window.py:1162
+#: src/ashywall/ui/window.py:1214
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "Práve zobrazená: {name}"
