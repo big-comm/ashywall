@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:54-0300\n"
+"POT-Creation-Date: 2026-12-23 21:24-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -79,7 +79,7 @@ msgstr "Колекції"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:623
+#: src/ashywall/ui/window.py:633 src/ashywall/ui/window.py:886
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -103,88 +103,92 @@ msgstr "Завантаження"
 msgid "My folder “{name}”"
 msgstr "Моя тека «{name}»"
 
-#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:249
+#: src/ashywall/ui/detail_page.py:77 src/ashywall/ui/image_viewer.py:256
 #: src/ashywall/ui/remote_detail_page.py:89
 msgid "Apply"
 msgstr "Застосувати"
 
-#: src/ashywall/ui/detail_page.py:129 src/ashywall/ui/remote_detail_page.py:390
+#: src/ashywall/ui/detail_page.py:85 src/ashywall/ui/window.py:887
+msgid "Move to Trash"
+msgstr "Перемістити до смітника"
+
+#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:390
 msgid "Details"
 msgstr "Подробиці"
 
-#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
 msgid "Dimensions"
 msgstr "Розміри"
 
-#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} пкс"
 
-#: src/ashywall/ui/detail_page.py:135 src/ashywall/ui/remote_detail_page.py:403
+#: src/ashywall/ui/detail_page.py:147 src/ashywall/ui/remote_detail_page.py:403
 msgid "Aspect Ratio"
 msgstr "Пропорції"
 
-#: src/ashywall/ui/detail_page.py:136 src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:406
 msgid "File Size"
 msgstr "Розмір файлу"
 
-#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/remote_detail_page.py:410
+#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:410
 msgid "Format"
 msgstr "Формат"
 
-#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/preferences_dialog.py:169
 #: src/ashywall/ui/remote_detail_page.py:407
 #: src/ashywall/ui/remote_detail_page.py:459
 #: src/ashywall/ui/rotation_dialog.py:184
 msgid "Unknown"
 msgstr "Невідомо"
 
-#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:411
+#: src/ashywall/ui/detail_page.py:152 src/ashywall/ui/remote_detail_page.py:411
 msgid "Source"
 msgstr "Джерело"
 
-#: src/ashywall/ui/detail_page.py:144
+#: src/ashywall/ui/detail_page.py:156
 msgid "Location"
 msgstr "Розташування"
 
-#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:283
+#: src/ashywall/ui/detail_page.py:160 src/ashywall/ui/remote_detail_page.py:283
 msgid "Show in Folder"
 msgstr "Показати в теці"
 
-#: src/ashywall/ui/detail_page.py:157
+#: src/ashywall/ui/detail_page.py:169
 msgid "Dark Style Variant"
 msgstr "Варіант для темного стилю"
 
-#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:301
-#: src/ashywall/ui/detail_page.py:310
+#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:313
+#: src/ashywall/ui/detail_page.py:322
 msgid "Author"
 msgstr "Автор"
 
-#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:166
-#: src/ashywall/ui/detail_page.py:306 src/ashywall/ui/detail_page.py:310
-#: src/ashywall/ui/detail_page.py:315
+#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:178
+#: src/ashywall/ui/detail_page.py:318 src/ashywall/ui/detail_page.py:322
+#: src/ashywall/ui/detail_page.py:327
 msgid "Not provided by this source"
 msgstr "Це джерело не вказує"
 
-#: src/ashywall/ui/detail_page.py:166 src/ashywall/ui/detail_page.py:330
-#: src/ashywall/ui/detail_page.py:332 src/ashywall/ui/detail_page.py:336
+#: src/ashywall/ui/detail_page.py:178 src/ashywall/ui/detail_page.py:342
+#: src/ashywall/ui/detail_page.py:344 src/ashywall/ui/detail_page.py:348
 msgid "License"
 msgstr "Ліцензія"
 
-#: src/ashywall/ui/detail_page.py:169
+#: src/ashywall/ui/detail_page.py:181
 msgid "License Text"
 msgstr "Текст ліцензії"
 
-#: src/ashywall/ui/detail_page.py:180 src/ashywall/ui/detail_page.py:182
+#: src/ashywall/ui/detail_page.py:192 src/ashywall/ui/detail_page.py:194
 msgid "Identical Copies"
 msgstr "Ідентичні копії"
 
-#: src/ashywall/ui/detail_page.py:180
+#: src/ashywall/ui/detail_page.py:192
 msgid "None in the library"
 msgstr "У бібліотеці немає"
 
-#: src/ashywall/ui/detail_page.py:184
+#: src/ashywall/ui/detail_page.py:196
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
@@ -192,39 +196,39 @@ msgstr[0] "Ще {count} файл із таким самим вмістом"
 msgstr[1] "Ще {count} файли з таким самим вмістом"
 msgstr[2] "Ще {count} файлів із таким самим вмістом"
 
-#: src/ashywall/ui/detail_page.py:211
+#: src/ashywall/ui/detail_page.py:223
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "Система — пакунок {name}"
 
-#: src/ashywall/ui/detail_page.py:218
+#: src/ashywall/ui/detail_page.py:230
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license} (вказано пакунком {name})"
 
-#: src/ashywall/ui/detail_page.py:235
+#: src/ashywall/ui/detail_page.py:247
 msgid "Open License Text"
 msgstr "Відкрити текст ліцензії"
 
-#: src/ashywall/ui/detail_page.py:305
+#: src/ashywall/ui/detail_page.py:317
 msgid "Uploaded By"
 msgstr "Автор завантаження"
 
-#: src/ashywall/ui/detail_page.py:312 src/ashywall/ui/detail_page.py:315
+#: src/ashywall/ui/detail_page.py:324 src/ashywall/ui/detail_page.py:327
 msgid "Original Source"
 msgstr "Першоджерело"
 
-#: src/ashywall/ui/detail_page.py:320
+#: src/ashywall/ui/detail_page.py:332
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "Сторінка на {provider}"
 
-#: src/ashywall/ui/detail_page.py:326
+#: src/ashywall/ui/detail_page.py:338
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license} (вказано в PKGBUILD пакунка)"
 
-#: src/ashywall/ui/detail_page.py:338
+#: src/ashywall/ui/detail_page.py:350
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr ""
@@ -293,19 +297,19 @@ msgstr ""
 "Імітація для екрана {width} × {height}. Панелі, доки й розширення не "
 "показано."
 
-#: src/ashywall/ui/duplicates_dialog.py:35
+#: src/ashywall/ui/duplicates_dialog.py:29
 msgid "Remove Duplicates"
 msgstr "Вилучити дублікати"
 
-#: src/ashywall/ui/duplicates_dialog.py:49
+#: src/ashywall/ui/duplicates_dialog.py:43
 msgid "No Duplicates"
 msgstr "Дублікатів немає"
 
-#: src/ashywall/ui/duplicates_dialog.py:51
+#: src/ashywall/ui/duplicates_dialog.py:45
 msgid "There are no copies to remove from your folders and downloads."
 msgstr "У ваших теках і завантаженнях немає копій для вилучення."
 
-#: src/ashywall/ui/duplicates_dialog.py:69
+#: src/ashywall/ui/duplicates_dialog.py:63
 msgid ""
 "These files have exactly the same content as another one, which stays. "
 "Favorites, collections and credits follow it."
@@ -313,12 +317,13 @@ msgstr ""
 "Вміст цих файлів повністю збігається з іншим файлом, який залишається. "
 "Улюблені, колекції та відомості про авторів переходять до нього."
 
-#: src/ashywall/ui/duplicates_dialog.py:79
+#: src/ashywall/ui/duplicates_dialog.py:73
 #, python-brace-format
 msgid "Stays: {path}"
 msgstr "Залишається: {path}"
 
-#: src/ashywall/ui/duplicates_dialog.py:98
+#: src/ashywall/ui/duplicates_dialog.py:92 src/ashywall/ui/gallery_page.py:437
+#: src/ashywall/ui/window.py:877
 #, python-brace-format
 msgid "Move {count} File to Trash ({size})"
 msgid_plural "Move {count} Files to Trash ({size})"
@@ -326,12 +331,12 @@ msgstr[0] "Перемістити {count} файл до смітника ({size}
 msgstr[1] "Перемістити {count} файли до смітника ({size})"
 msgstr[2] "Перемістити {count} файлів до смітника ({size})"
 
-#: src/ashywall/ui/entry_navigator.py:87
+#: src/ashywall/ui/entry_navigator.py:86
 msgid "Previous Wallpaper"
 msgstr "Попередні шпалери"
 
-#: src/ashywall/ui/entry_navigator.py:87 src/ashywall/ui/rotation_dialog.py:101
-#: src/ashywall/ui/window.py:207
+#: src/ashywall/ui/entry_navigator.py:86 src/ashywall/ui/rotation_dialog.py:101
+#: src/ashywall/ui/window.py:216
 msgid "Next Wallpaper"
 msgstr "Наступні шпалери"
 
@@ -369,126 +374,134 @@ msgstr "Сервіс зараз недоступний (HTTP {status}). Спро
 msgid "The server answered with an error ({status})."
 msgstr "Сервер відповів помилкою ({status})."
 
-#: src/ashywall/ui/gallery_page.py:61
+#: src/ashywall/ui/gallery_page.py:62
 msgid "Top this month"
 msgstr "Найкращі за місяць"
 
-#: src/ashywall/ui/gallery_page.py:62
+#: src/ashywall/ui/gallery_page.py:63
 msgid "Latest"
 msgstr "Найновіші"
 
-#: src/ashywall/ui/gallery_page.py:63
+#: src/ashywall/ui/gallery_page.py:64
 msgid "Most viewed"
 msgstr "Найбільше переглядів"
 
-#: src/ashywall/ui/gallery_page.py:64
+#: src/ashywall/ui/gallery_page.py:65
 msgid "Most favorited"
 msgstr "Найбільше в улюблених"
 
-#: src/ashywall/ui/gallery_page.py:65
+#: src/ashywall/ui/gallery_page.py:66
 msgid "Random"
 msgstr "Випадкові"
 
-#: src/ashywall/ui/gallery_page.py:66
+#: src/ashywall/ui/gallery_page.py:67
 msgid "Relevance"
 msgstr "Релевантність"
 
-#: src/ashywall/ui/gallery_page.py:71
+#: src/ashywall/ui/gallery_page.py:72
 msgid "Name"
 msgstr "Назва"
 
-#: src/ashywall/ui/gallery_page.py:71
+#: src/ashywall/ui/gallery_page.py:72
 msgid "Recently modified"
 msgstr "Нещодавно змінені"
 
-#: src/ashywall/ui/gallery_page.py:71
+#: src/ashywall/ui/gallery_page.py:72
 msgid "Largest first"
 msgstr "Спочатку найбільші"
 
-#: src/ashywall/ui/gallery_page.py:87 src/ashywall/ui/gallery_page.py:99
-#: src/ashywall/ui/gallery_page.py:191 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:168 src/ashywall/ui/window.py:341
+#: src/ashywall/ui/gallery_page.py:90 src/ashywall/ui/gallery_page.py:107
+#: src/ashywall/ui/gallery_page.py:225 src/ashywall/ui/rotation_dialog.py:108
+#: src/ashywall/ui/window.py:177 src/ashywall/ui/window.py:350
 msgid "Wallpapers"
 msgstr "Шпалери"
 
-#: src/ashywall/ui/gallery_page.py:103
+#: src/ashywall/ui/gallery_page.py:111
 msgid "Search"
 msgstr "Пошук"
 
-#: src/ashywall/ui/gallery_page.py:107
+#: src/ashywall/ui/gallery_page.py:115
 msgid "Filters and sorting"
 msgstr "Фільтри й сортування"
 
-#: src/ashywall/ui/gallery_page.py:112 src/ashywall/ui/preferences_dialog.py:55
+#: src/ashywall/ui/gallery_page.py:120 src/ashywall/ui/preferences_dialog.py:55
 #: src/ashywall/ui/window_states.py:116
 msgid "Add Folder"
 msgstr "Додати теку"
 
-#: src/ashywall/ui/gallery_page.py:117
+#: src/ashywall/ui/gallery_page.py:125
 msgid "Rename Collection…"
 msgstr "Перейменувати колекцію…"
 
-#: src/ashywall/ui/gallery_page.py:118
+#: src/ashywall/ui/gallery_page.py:126
 msgid "Delete Collection…"
 msgstr "Видалити колекцію…"
 
-#: src/ashywall/ui/gallery_page.py:121
+#: src/ashywall/ui/gallery_page.py:129
 msgid "Collection Options"
 msgstr "Параметри колекції"
 
-#: src/ashywall/ui/gallery_page.py:131 src/ashywall/ui/gallery_page.py:420
+#: src/ashywall/ui/gallery_page.py:139
+msgid "Select Wallpapers"
+msgstr "Вибрати шпалери"
+
+#: src/ashywall/ui/gallery_page.py:148 src/ashywall/ui/gallery_page.py:518
 msgid "Search by name or path"
 msgstr "Пошук за назвою або шляхом"
 
-#: src/ashywall/ui/gallery_page.py:233
+#: src/ashywall/ui/gallery_page.py:249
+msgid "Select All"
+msgstr "Вибрати все"
+
+#: src/ashywall/ui/gallery_page.py:280
 msgid "Any orientation"
 msgstr "Будь-яка орієнтація"
 
-#: src/ashywall/ui/gallery_page.py:233
+#: src/ashywall/ui/gallery_page.py:280
 msgid "Landscape"
 msgstr "Альбомна"
 
-#: src/ashywall/ui/gallery_page.py:233
+#: src/ashywall/ui/gallery_page.py:280
 msgid "Portrait"
 msgstr "Портретна"
 
-#: src/ashywall/ui/gallery_page.py:233
+#: src/ashywall/ui/gallery_page.py:280
 msgid "Square"
 msgstr "Квадратна"
 
-#: src/ashywall/ui/gallery_page.py:237 src/ashywall/ui/rotation_dialog.py:39
+#: src/ashywall/ui/gallery_page.py:284 src/ashywall/ui/rotation_dialog.py:39
 msgid "Any resolution"
 msgstr "Будь-яка роздільність"
 
-#: src/ashywall/ui/gallery_page.py:238 src/ashywall/ui/rotation_dialog.py:40
+#: src/ashywall/ui/gallery_page.py:285 src/ashywall/ui/rotation_dialog.py:40
 msgid "Full HD or larger"
 msgstr "Full HD або більше"
 
-#: src/ashywall/ui/gallery_page.py:239 src/ashywall/ui/rotation_dialog.py:41
+#: src/ashywall/ui/gallery_page.py:286 src/ashywall/ui/rotation_dialog.py:41
 msgid "QHD or larger"
 msgstr "QHD або більше"
 
-#: src/ashywall/ui/gallery_page.py:240 src/ashywall/ui/rotation_dialog.py:42
+#: src/ashywall/ui/gallery_page.py:287 src/ashywall/ui/rotation_dialog.py:42
 msgid "4K or larger"
 msgstr "4K або більше"
 
-#: src/ashywall/ui/gallery_page.py:241 src/ashywall/ui/rotation_dialog.py:43
+#: src/ashywall/ui/gallery_page.py:288 src/ashywall/ui/rotation_dialog.py:43
 msgid "8K or larger"
 msgstr "8K або більше"
 
-#: src/ashywall/ui/gallery_page.py:254
+#: src/ashywall/ui/gallery_page.py:301
 msgid "Orientation"
 msgstr "Орієнтація"
 
-#: src/ashywall/ui/gallery_page.py:255
+#: src/ashywall/ui/gallery_page.py:302
 msgid "Resolution"
 msgstr "Роздільність"
 
-#: src/ashywall/ui/gallery_page.py:256
+#: src/ashywall/ui/gallery_page.py:303
 msgid "Sort by"
 msgstr "Сортування"
 
-#: src/ashywall/ui/gallery_page.py:270
+#: src/ashywall/ui/gallery_page.py:317
 msgid ""
 "Resolution compares the long side and the short side in either orientation; "
 "4K means at least 3840 × 2160 px. Pixel size does not show whether an image "
@@ -498,73 +511,73 @@ msgstr ""
 "орієнтації; 4K означає щонайменше 3840 × 2160 пкс. Розмір у пікселях не "
 "показує, чи було зображення збільшено."
 
-#: src/ashywall/ui/gallery_page.py:281 src/ashywall/ui/window_states.py:110
+#: src/ashywall/ui/gallery_page.py:328 src/ashywall/ui/window_states.py:110
 #: src/ashywall/ui/window_states.py:173
 msgid "Clear Filters"
 msgstr "Скинути фільтри"
 
-#: src/ashywall/ui/gallery_page.py:418
+#: src/ashywall/ui/gallery_page.py:516
 #, python-brace-format
 msgid "Search {provider}"
 msgstr "Пошук на {provider}"
 
-#: src/ashywall/ui/image_viewer.py:136
+#: src/ashywall/ui/image_viewer.py:143
 msgid "Could not open the image"
 msgstr "Не вдалося відкрити зображення"
 
-#: src/ashywall/ui/image_viewer.py:202
+#: src/ashywall/ui/image_viewer.py:209
 msgid "As Wallpaper"
 msgstr "Як шпалери"
 
-#: src/ashywall/ui/image_viewer.py:203
+#: src/ashywall/ui/image_viewer.py:210
 msgid "Fill the screen, as the desktop shows it (W)"
 msgstr "Заповнити екран, як на стільниці (W)"
 
-#: src/ashywall/ui/image_viewer.py:207
+#: src/ashywall/ui/image_viewer.py:214
 msgid "Whole Image"
 msgstr "Зображення повністю"
 
-#: src/ashywall/ui/image_viewer.py:208
+#: src/ashywall/ui/image_viewer.py:215
 msgid "Fit the whole image on the screen (F)"
 msgstr "Вмістити все зображення на екрані (F)"
 
-#: src/ashywall/ui/image_viewer.py:212
+#: src/ashywall/ui/image_viewer.py:219
 msgid "Actual Size"
 msgstr "Справжній розмір"
 
-#: src/ashywall/ui/image_viewer.py:213
+#: src/ashywall/ui/image_viewer.py:220
 msgid "One image pixel per screen pixel (1)"
 msgstr "Один піксель зображення на піксель екрана (1)"
 
-#: src/ashywall/ui/image_viewer.py:233
+#: src/ashywall/ui/image_viewer.py:240
 msgid "Close (Esc)"
 msgstr "Закрити (Esc)"
 
-#: src/ashywall/ui/image_viewer.py:308
+#: src/ashywall/ui/image_viewer.py:315
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "Повноекранний перегляд: {title}"
 
-#: src/ashywall/ui/image_viewer.py:311 src/ashywall/ui/image_viewer.py:529
+#: src/ashywall/ui/image_viewer.py:318 src/ashywall/ui/image_viewer.py:555
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} пкс"
 
-#: src/ashywall/ui/image_viewer.py:535
+#: src/ashywall/ui/image_viewer.py:561
 msgid "reduced preview"
 msgstr "зменшений перегляд"
 
-#: src/ashywall/ui/image_viewer.py:538
+#: src/ashywall/ui/image_viewer.py:564
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr "зменшено до {width} × {height} для економії пам'яті"
 
-#: src/ashywall/ui/image_viewer.py:543
+#: src/ashywall/ui/image_viewer.py:569
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "{zoom}% від справжнього розміру"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:210
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:219
 msgid "Preferences"
 msgstr "Параметри"
 
@@ -602,7 +615,7 @@ msgstr ""
 "ніколи не видаляє її файли."
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:335
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:344
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "Читання"
@@ -1160,69 +1173,69 @@ msgstr "Немає відповідних шпалер: виберіть інш�
 msgid "Online, not downloaded"
 msgstr "Онлайн, не завантажено"
 
-#: src/ashywall/ui/wallpaper_card.py:123
+#: src/ashywall/ui/wallpaper_card.py:131
 msgid "Favorite"
 msgstr "В улюблених"
 
-#: src/ashywall/ui/wallpaper_card.py:159
+#: src/ashywall/ui/wallpaper_card.py:184
 msgid "Could not load image"
 msgstr "Не вдалося завантажити зображення"
 
-#: src/ashywall/ui/window.py:201
+#: src/ashywall/ui/window.py:210
 msgid "Refresh Library"
 msgstr "Оновити бібліотеку"
 
-#: src/ashywall/ui/window.py:202
+#: src/ashywall/ui/window.py:211
 msgid "Remove Duplicates…"
 msgstr "Вилучити дублікати…"
 
-#: src/ashywall/ui/window.py:203
+#: src/ashywall/ui/window.py:212
 msgid "Restore Previous Wallpaper"
 msgstr "Відновити попередні шпалери"
 
-#: src/ashywall/ui/window.py:206
+#: src/ashywall/ui/window.py:215
 msgid "Automatic Change…"
 msgstr "Автоматична зміна…"
 
-#: src/ashywall/ui/window.py:211
+#: src/ashywall/ui/window.py:220
 msgid "About AshyWall"
 msgstr "Про AshyWall"
 
-#: src/ashywall/ui/window.py:219
+#: src/ashywall/ui/window.py:228
 msgid "Main Menu"
 msgstr "Головне меню"
 
-#: src/ashywall/ui/window.py:370
+#: src/ashywall/ui/window.py:379
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "Завантаження {provider}…"
 
-#: src/ashywall/ui/window.py:418
+#: src/ashywall/ui/window.py:427
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "Не вдалося прочитати бібліотеку: {error}"
 
-#: src/ashywall/ui/window.py:594
+#: src/ashywall/ui/window.py:604
 msgid "New Collection"
 msgstr "Нова колекція"
 
-#: src/ashywall/ui/window.py:594
+#: src/ashywall/ui/window.py:604
 msgid "Create"
 msgstr "Створити"
 
-#: src/ashywall/ui/window.py:610
+#: src/ashywall/ui/window.py:620
 msgid "Rename Collection"
 msgstr "Перейменувати колекцію"
 
-#: src/ashywall/ui/window.py:610
+#: src/ashywall/ui/window.py:620
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: src/ashywall/ui/window.py:618
+#: src/ashywall/ui/window.py:628
 msgid "Delete Collection?"
 msgstr "Видалити колекцію?"
 
-#: src/ashywall/ui/window.py:620
+#: src/ashywall/ui/window.py:630
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
@@ -1230,69 +1243,85 @@ msgstr ""
 "Колекцію «{name}» буде видалено. Її шпалери залишаться в бібліотеці та на "
 "диску."
 
-#: src/ashywall/ui/window.py:624
+#: src/ashywall/ui/window.py:634
 msgid "Delete"
 msgstr "Видалити"
 
-#: src/ashywall/ui/window.py:632
+#: src/ashywall/ui/window.py:642
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "Колекцію «{name}» видалено"
 
-#: src/ashywall/ui/window.py:712
+#: src/ashywall/ui/window.py:723
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "Завантаження завершено: {title}"
 
-#: src/ashywall/ui/window.py:716
+#: src/ashywall/ui/window.py:727
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "Помилка завантаження: {reason}"
 
-#: src/ashywall/ui/window.py:735
+#: src/ashywall/ui/window.py:746
 msgid "Downloading the original before applying…"
 msgstr "Завантаження оригіналу перед застосуванням…"
 
-#: src/ashywall/ui/window.py:744
+#: src/ashywall/ui/window.py:755
 msgid "Applying wallpapers is not available"
 msgstr "Застосування шпалер недоступне"
 
-#: src/ashywall/ui/window.py:752
+#: src/ashywall/ui/window.py:763
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "Не вдалося застосувати шпалери: {error}"
 
-#: src/ashywall/ui/window.py:758
+#: src/ashywall/ui/window.py:769
 msgid "Wallpaper applied"
 msgstr "Шпалери застосовано"
 
-#: src/ashywall/ui/window.py:759
+#: src/ashywall/ui/window.py:770
 msgid "Wallpaper applied to the light style"
 msgstr "Шпалери застосовано до світлого стилю"
 
-#: src/ashywall/ui/window.py:760
+#: src/ashywall/ui/window.py:771
 msgid "Wallpaper applied to the dark style"
 msgstr "Шпалери застосовано до темного стилю"
 
-#: src/ashywall/ui/window.py:765
+#: src/ashywall/ui/window.py:776
 msgid "Undo"
 msgstr "Повернути"
 
-#: src/ashywall/ui/window.py:781
+#: src/ashywall/ui/window.py:792
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "Не вдалося відновити попередні шпалери: {error}"
 
-#: src/ashywall/ui/window.py:789
+#: src/ashywall/ui/window.py:800
 msgid "Previous wallpaper restored"
 msgstr "Попередні шпалери відновлено"
 
-#: src/ashywall/ui/window.py:805
+#: src/ashywall/ui/window.py:814
 #, python-brace-format
 msgid "Duplicates could not be removed: {error}"
 msgstr "Не вдалося вилучити дублікати: {error}"
 
-#: src/ashywall/ui/window.py:816
+#: src/ashywall/ui/window.py:860
+msgid "The current wallpaper cannot be moved to the trash"
+msgstr "Поточні шпалери не можна перемістити до смітника"
+
+#: src/ashywall/ui/window.py:869
+#, python-brace-format
+msgid "{count} of these files is in your folders."
+msgid_plural "{count} of these files are in your folders."
+msgstr[0] "{count} із цих файлів є у ваших теках."
+msgstr[1] "{count} із цих файлів є у ваших теках."
+msgstr[2] "{count} із цих файлів є у ваших теках."
+
+#: src/ashywall/ui/window.py:874
+msgid "You can restore files from the trash."
+msgstr "Файли можна відновити зі смітника."
+
+#: src/ashywall/ui/window.py:919
 #, python-brace-format
 msgid "{count} file moved to the trash ({size})"
 msgid_plural "{count} files moved to the trash ({size})"
@@ -1300,7 +1329,7 @@ msgstr[0] "{count} файл переміщено до смітника ({size})"
 msgstr[1] "{count} файли переміщено до смітника ({size})"
 msgstr[2] "{count} файлів переміщено до смітника ({size})"
 
-#: src/ashywall/ui/window.py:824
+#: src/ashywall/ui/window.py:927
 #, python-brace-format
 msgid "{count} file could not be moved to the trash"
 msgid_plural "{count} files could not be moved to the trash"
@@ -1308,34 +1337,34 @@ msgstr[0] "Не вдалося перемістити до смітника {cou
 msgstr[1] "Не вдалося перемістити до смітника {count} файли"
 msgstr[2] "Не вдалося перемістити до смітника {count} файлів"
 
-#: src/ashywall/ui/window.py:835
+#: src/ashywall/ui/window.py:938
 msgid "Add Folder to Library"
 msgstr "Додати теку до бібліотеки"
 
-#: src/ashywall/ui/window.py:846
+#: src/ashywall/ui/window.py:949
 msgid "Only local folders can be added"
 msgstr "Можна додавати лише локальні теки"
 
-#: src/ashywall/ui/window.py:853
+#: src/ashywall/ui/window.py:956
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "Додавання «{name}»…"
 
-#: src/ashywall/ui/window.py:858
+#: src/ashywall/ui/window.py:961
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "Теку «{name}» вилучено з бібліотеки"
 
-#: src/ashywall/ui/window.py:897
+#: src/ashywall/ui/window.py:1000
 msgid "Looking for wallpapers…"
 msgstr "Пошук шпалер…"
 
-#: src/ashywall/ui/window.py:898
+#: src/ashywall/ui/window.py:1001
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "Перевірка зображень: {processed} з {total}…"
 
-#: src/ashywall/ui/window.py:914
+#: src/ashywall/ui/window.py:1017
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
@@ -1343,51 +1372,51 @@ msgstr[0] "Не вдалося прочитати {count} файл"
 msgstr[1] "Не вдалося прочитати {count} файли"
 msgstr[2] "Не вдалося прочитати {count} файлів"
 
-#: src/ashywall/ui/window.py:921
+#: src/ashywall/ui/window.py:1024
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "Теку не знайдено: {path}"
 
-#: src/ashywall/ui/window.py:950
+#: src/ashywall/ui/window.py:1054
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "Не вдалося оновити бібліотеку: {error}"
 
-#: src/ashywall/ui/window.py:990
+#: src/ashywall/ui/window.py:1094
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr ""
 "Автоматичну зміну зупинено: немає шпалер, що відповідають її налаштуванням"
 
-#: src/ashywall/ui/window.py:996
+#: src/ashywall/ui/window.py:1100
 #, python-brace-format
 msgid "Automatic change could not be updated: {error}"
 msgstr "Не вдалося оновити автоматичну зміну: {error}"
 
-#: src/ashywall/ui/window.py:1029
+#: src/ashywall/ui/window.py:1133
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "Не вдалося запустити автоматичну зміну: {error}"
 
-#: src/ashywall/ui/window.py:1041
+#: src/ashywall/ui/window.py:1145
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "Не вдалося зберегти поточні шпалери: {error}"
 
-#: src/ashywall/ui/window.py:1046
+#: src/ashywall/ui/window.py:1150
 msgid "Automatic change turned off"
 msgstr "Автоматичну зміну вимкнено"
 
-#: src/ashywall/ui/window.py:1047
+#: src/ashywall/ui/window.py:1151
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr "Автоматичну зміну вимкнено; на стільниці залишається «{name}»"
 
-#: src/ashywall/ui/window.py:1055
+#: src/ashywall/ui/window.py:1159
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "Не вдалося змінити шпалери: {error}"
 
-#: src/ashywall/ui/window.py:1058
+#: src/ashywall/ui/window.py:1162
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "Зараз на екрані: {name}"

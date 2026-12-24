@@ -1,5 +1,7 @@
 """Main window: sidebar navigation, gallery/detail stack, indexing status and actions."""
 
+import logging
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -11,7 +13,7 @@ from ..desktop.gnome import ApplyMode, BackgroundState, DesktopError, GnomeBackg
 from ..i18n import _, ngettext
 from ..models.wallpaper import Source, SourceKind, Wallpaper
 from ..providers.base import RemotePage, RemoteProvider, RemoteSort, RemoteWallpaper
-from ..services.duplicates import RemovalSummary, find_duplicates
+from ..services.duplicates import find_duplicates
 from ..services.http import HttpClient
 from ..services.image_probe import ImageProbeError
 from ..services.library_index import IndexProgress, IndexSummary
@@ -30,6 +32,7 @@ from ..services.rotation import (
     RotationState,
 )
 from ..services.thumbnails import ThumbnailCache
+from ..services.trash import RemovalSummary, move_to_trash, trash_files
 from .background_tasks import BackgroundRunner, release_memory
 from .collections_ui import CollectionPicker, ask_collection_name, collection_error_text
 from .detail_page import DetailPage
@@ -64,6 +67,8 @@ from .window_states import (
 
 if TYPE_CHECKING:
     from .reading_page import ReadingPage
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -154,13 +159,16 @@ class MainWindow(Adw.ApplicationWindow):
             services.originals.cached,
         )
 
-        self._gallery = GalleryPage(services.loader, self._on_unreadable)
+        self._gallery = GalleryPage(
+            services.loader, self._on_unreadable, services.repository.total_size
+        )
         # Search and filters change what is shown, not the sidebar counts.
         self._gallery.connect(
             "query-changed", lambda _page: self.refresh_gallery(counts=False)
         )
         self._gallery.connect("entry-activated", self._on_entry_activated)
         self._gallery.connect("load-more", lambda _page: self._load_more())
+        self._gallery.connect("trash-requested", self._on_gallery_trash_requested)
         self._navigation = Adw.NavigationView()
         self._navigation.add(self._gallery)
         self._navigation.connect("popped", lambda *_args: self._update_counts())
@@ -469,6 +477,7 @@ class MainWindow(Adw.ApplicationWindow):
                 self._collection_picker(lambda: page.wallpaper),
             )
             page.connect("favorite-toggled", self._on_favorite_toggled)
+            page.connect("trash-requested", self._on_detail_trash_requested)
             page.connect("apply-requested", self._on_apply_requested)
         page.connect("step-requested", lambda _page, delta: self._step(delta))
         page.connect("view-requested", lambda _page: self._open_viewer())
@@ -793,10 +802,8 @@ class MainWindow(Adw.ApplicationWindow):
     # Duplicates --------------------------------------------------------------
 
     def _show_duplicates(self) -> None:
-        desktop = self._services.desktop
-        in_use = desktop.files_in_use() if desktop is not None else frozenset()
         dialog = DuplicatesDialog(
-            find_duplicates(self._repository, in_use),
+            find_duplicates(self._repository, self._files_in_use()),
             self._services.database_path,
             self._services.runner,
         )
@@ -812,6 +819,100 @@ class MainWindow(Adw.ApplicationWindow):
     def _on_duplicates_removed(
         self, _dialog: DuplicatesDialog, summary: RemovalSummary
     ) -> None:
+        self._after_removal(summary)
+
+    # Removing files ----------------------------------------------------------
+
+    def _files_in_use(self) -> frozenset[Path]:
+        """Pictures on screen now, which must not lose their file."""
+        desktop = self._services.desktop
+        in_use = desktop.files_in_use() if desktop is not None else frozenset()
+        state = self._rotation.active_state()
+        if state is not None:
+            in_use |= {self._rotation.current_path(state)}
+        return in_use
+
+    def _on_gallery_trash_requested(self, gallery: GalleryPage, ids: list[int]) -> None:
+        wallpapers = list(self._repository.wallpapers_by_ids(ids).values())
+        self._confirm_trash(wallpapers, gallery.stop_selecting)
+
+    def _on_detail_trash_requested(
+        self, page: DetailPage, wallpaper: Wallpaper
+    ) -> None:
+        def removed() -> None:
+            if self._navigation.get_visible_page() is not page:
+                return
+            navigator = self._navigator
+            entry = (navigator.move(1) or navigator.move(-1)) if navigator else None
+            if entry is not None:
+                self._replace_detail_page(entry)
+            else:
+                self._navigation.pop()
+
+        self._confirm_trash([wallpaper], removed)
+
+    def _confirm_trash(
+        self, wallpapers: list[Wallpaper], on_removed: Callable[[], None]
+    ) -> None:
+        in_use = self._files_in_use()
+        chosen = [w for w in wallpapers if w.path not in in_use]
+        if len(chosen) < len(wallpapers):
+            self._toast(_("The current wallpaper cannot be moved to the trash"))
+        if not chosen:
+            return
+        lines = []
+        if len(chosen) == 1:
+            lines.append(paths.display_path(chosen[0].path))
+        elif personal := sum(w.source_kind is SourceKind.FOLDER for w in chosen):
+            lines.append(
+                ngettext(
+                    "{count} of these files is in your folders.",
+                    "{count} of these files are in your folders.",
+                    personal,
+                ).format(count=personal)
+            )
+        lines.append(_("You can restore files from the trash."))
+        dialog = Adw.AlertDialog(
+            heading=ngettext(
+                "Move {count} File to Trash ({size})",
+                "Move {count} Files to Trash ({size})",
+                len(chosen),
+            ).format(
+                count=len(chosen),
+                size=GLib.format_size(sum(w.file_size for w in chosen)),
+            ),
+            body="\n\n".join(lines),
+        )
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("trash", _("Move to Trash"))
+        dialog.set_response_appearance("trash", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+        files = [w.path for w in chosen]
+
+        def done(summary: RemovalSummary) -> None:
+            if summary.removed:
+                on_removed()
+            self._after_removal(summary)
+
+        def failed(error: Exception) -> None:
+            log.warning("Moving files to the trash failed: %s", error)
+            self._after_removal(RemovalSummary(failed=tuple(files)))
+
+        def on_response(_dialog: Adw.AlertDialog, response: str) -> None:
+            if response == "trash":
+                self._services.runner.submit(
+                    lambda: trash_files(
+                        self._services.database_path, files, move_to_trash
+                    ),
+                    done,
+                    failed,
+                )
+
+        dialog.connect("response", on_response)
+        dialog.present(self)
+
+    def _after_removal(self, summary: RemovalSummary) -> None:
         if summary.removed:
             self._toast(
                 ngettext(

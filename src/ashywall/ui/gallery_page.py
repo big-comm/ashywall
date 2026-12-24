@@ -4,13 +4,14 @@ The same page shows the local library and online results; the window tells
 it which sort options apply and feeds it entries.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
-from gi.repository import Adw, Gio, GObject, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
-from ..i18n import _
+from ..i18n import _, ngettext
 from ..models.resolution import TIERS, Orientation, ResolutionTier
+from ..models.wallpaper import Wallpaper
 from ..providers.base import RemoteSort
 from ..services.library_repository import LibraryQuery, Section, SortOrder
 from .gallery_model import GalleryModel, LoadRows
@@ -77,14 +78,21 @@ class GalleryPage(Adw.NavigationPage):
         "query-changed": (GObject.SignalFlags.RUN_FIRST, None, ()),
         "entry-activated": (GObject.SignalFlags.RUN_FIRST, None, (object,)),
         "load-more": (GObject.SignalFlags.RUN_FIRST, None, ()),
+        "trash-requested": (GObject.SignalFlags.RUN_FIRST, None, (object,)),
     }
 
     def __init__(
         self,
         loader: ThumbnailLoader,
         on_unreadable: Callable[[GalleryEntry, Exception], None],
+        size_of: Callable[[Iterable[int]], int],
     ) -> None:
         super().__init__(title=_("Wallpapers"), tag="gallery")
+        self._size_of = size_of
+        # Ids of the library rows picked in selection mode, and the live cells.
+        self._selecting = False
+        self._selected: set[int] = set()
+        self._cards: list[WallpaperCard] = []
         self._section = Section.ALL
         self._collection_id: int | None = None
         self._remote = False
@@ -126,6 +134,15 @@ class GalleryPage(Adw.NavigationPage):
         header.pack_start(self._collection_button)
         header.pack_end(self._filter_button)
         header.pack_end(self._search_button)
+        self._select_button = Gtk.ToggleButton(
+            icon_name="selection-mode-symbolic",
+            tooltip_text=_("Select Wallpapers"),
+            visible=False,
+        )
+        self._select_button.connect(
+            "toggled", lambda button: self._set_selecting(button.get_active())
+        )
+        header.pack_end(self._select_button)
 
         self._search_entry = Gtk.SearchEntry(
             placeholder_text=_("Search by name or path"),
@@ -159,6 +176,9 @@ class GalleryPage(Adw.NavigationPage):
         toolbar = Adw.ToolbarView(content=self._stack)
         toolbar.add_top_bar(header)
         toolbar.add_top_bar(self._search_bar)
+        toolbar.add_bottom_bar(self._build_selection_bar())
+        toolbar.set_reveal_bottom_bars(False)
+        self._toolbar = toolbar
         self.set_child(toolbar)
 
     # Construction ----------------------------------------------------------
@@ -169,13 +189,24 @@ class GalleryPage(Adw.NavigationPage):
         on_unreadable: Callable[[GalleryEntry, Exception], None],
     ) -> Gtk.Widget:
         factory = Gtk.SignalListItemFactory()
-        factory.connect(
-            "setup",
-            lambda _f, item: item.set_child(WallpaperCard(loader, on_unreadable)),
-        )
-        factory.connect(
-            "bind", lambda _f, item: item.get_child().bind(item.get_item().entry)
-        )
+
+        def setup(_factory: Gtk.SignalListItemFactory, item: Gtk.ListItem) -> None:
+            card = WallpaperCard(loader, on_unreadable)
+            self._cards.append(card)
+            item.set_child(card)
+
+        def bind(_factory: Gtk.SignalListItemFactory, item: Gtk.ListItem) -> None:
+            card = item.get_child()
+            card.bind(item.get_item().entry)
+            self._update_card(card)
+
+        def teardown(_factory: Gtk.SignalListItemFactory, item: Gtk.ListItem) -> None:
+            if (card := item.get_child()) in self._cards:
+                self._cards.remove(card)
+
+        factory.connect("setup", setup)
+        factory.connect("bind", bind)
+        factory.connect("teardown", teardown)
         factory.connect("unbind", lambda _f, item: item.get_child().unbind())
         self._grid = Gtk.GridView(
             model=Gtk.NoSelection(model=self._store),
@@ -188,6 +219,9 @@ class GalleryPage(Adw.NavigationPage):
         )
         self._grid.add_css_class("wallpaper-grid")
         self._grid.connect("activate", self._on_activate)
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", self._on_grid_key)
+        self._grid.add_controller(keys)
         self._grid.update_property([Gtk.AccessibleProperty.LABEL], [_("Wallpapers")])
         self._scrolled = Gtk.ScrolledWindow(
             child=self._grid, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True
@@ -209,6 +243,19 @@ class GalleryPage(Adw.NavigationPage):
         overlay = Gtk.Overlay(child=self._scrolled)
         overlay.add_overlay(self._more_spinner)
         return overlay
+
+    def _build_selection_bar(self) -> Gtk.Widget:
+        bar = Gtk.ActionBar()
+        select_all = Gtk.Button(label=_("Select All"))
+        select_all.connect("clicked", lambda _b: self._select_all())
+        self._trash_button = Gtk.Button()
+        self._trash_button.add_css_class("destructive-action")
+        self._trash_button.connect(
+            "clicked", lambda _b: self.emit("trash-requested", sorted(self._selected))
+        )
+        bar.pack_start(select_all)
+        bar.pack_end(self._trash_button)
+        return bar
 
     def _build_loading(self) -> Gtk.Widget:
         self._loading_label = Gtk.Label(wrap=True, justify=Gtk.Justification.CENTER)
@@ -363,6 +410,55 @@ class GalleryPage(Adw.NavigationPage):
         self._search_button.set_active(True)
         self._search_entry.grab_focus()
 
+    # Selection -------------------------------------------------------------
+
+    def stop_selecting(self) -> None:
+        self._select_button.set_active(False)
+
+    def _set_selecting(self, selecting: bool) -> None:
+        self._selecting = selecting
+        self._selected.clear()
+        self._toolbar.set_reveal_bottom_bars(selecting)
+        self._selection_changed()
+
+    def _select_all(self) -> None:
+        self._selected = set(self._store.local_ids)
+        self._selection_changed()
+
+    def _selection_changed(self) -> None:
+        for card in self._cards:
+            self._update_card(card)
+        if not self._selecting:
+            return
+        count = len(self._selected)
+        self._trash_button.set_sensitive(count > 0)
+        self._trash_button.set_label(
+            ngettext(
+                "Move {count} File to Trash ({size})",
+                "Move {count} Files to Trash ({size})",
+                count,
+            ).format(count=count, size=GLib.format_size(self._size_of(self._selected)))
+        )
+
+    def _update_card(self, card: WallpaperCard) -> None:
+        entry = card.entry
+        card.show_selection(
+            self._selecting,
+            isinstance(entry, Wallpaper) and entry.id in self._selected,
+        )
+
+    def _on_grid_key(
+        self,
+        _controller: Gtk.EventControllerKey,
+        keyval: int,
+        _keycode: int,
+        _state: Gdk.ModifierType,
+    ) -> bool:
+        if keyval != Gdk.KEY_Escape or not self._selecting:
+            return False
+        self.stop_selecting()
+        return True
+
     # Content ---------------------------------------------------------------
 
     def set_section(
@@ -382,6 +478,8 @@ class GalleryPage(Adw.NavigationPage):
         self._window_title.set_title(title)
         self._add_folder_button.set_visible(section is Section.FOLDERS)
         self._collection_button.set_visible(section is Section.COLLECTION)
+        self.stop_selecting()
+        self._select_button.set_visible(section is Section.DOWNLOADS)
         self._filter_button.set_sensitive(True)
         sorts = sorts if remote else ()
         if remote != self._remote or sorts != self._remote_sorts:
@@ -435,8 +533,15 @@ class GalleryPage(Adw.NavigationPage):
         """Show ``local_ids`` (rows read by ``load`` as they scroll in), then ``entries``."""
         self._store.reset(local_ids or [], load, entries)
         shown = self._store.get_n_items() > 0
+        self._select_button.set_sensitive(shown)
         if shown:
             self._stack.set_visible_child_name("grid")
+        else:
+            self.stop_selecting()
+        if self._selecting:
+            # Only what is on the list can be removed: a search may hide the rest.
+            self._selected.intersection_update(self._store.local_ids)
+            self._selection_changed()
         self._window_title.set_subtitle(subtitle)
         if not shown:
             self.show_status(empty_state)
@@ -483,5 +588,10 @@ class GalleryPage(Adw.NavigationPage):
 
     def _on_activate(self, _grid: Gtk.GridView, position: int) -> None:
         entry = self._store.entry_at(position)
-        if entry is not None:
+        if entry is None:
+            return
+        if not self._selecting:
             self.emit("entry-activated", entry)
+        elif isinstance(entry, Wallpaper):
+            self._selected.symmetric_difference_update({entry.id})
+            self._selection_changed()

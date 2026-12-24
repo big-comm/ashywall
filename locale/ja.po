@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ashywall 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:54-0300\n"
+"POT-Creation-Date: 2026-12-23 21:24-0300\n"
 "PO-Revision-Date: 2026-11-01 12:00-0300\n"
 "Last-Translator: BigCommunity contributors\n"
 "Language-Team: BigCommunity\n"
@@ -78,7 +78,7 @@ msgstr "コレクション"
 #: src/ashywall/ui/collections_ui.py:139
 #: src/ashywall/ui/preferences_dialog.py:126
 #: src/ashywall/ui/reading_page.py:625 src/ashywall/ui/reading_page.py:654
-#: src/ashywall/ui/window.py:623
+#: src/ashywall/ui/window.py:633 src/ashywall/ui/window.py:886
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -102,126 +102,130 @@ msgstr "ダウンロード"
 msgid "My folder “{name}”"
 msgstr "マイフォルダー “{name}”"
 
-#: src/ashywall/ui/detail_page.py:76 src/ashywall/ui/image_viewer.py:249
+#: src/ashywall/ui/detail_page.py:77 src/ashywall/ui/image_viewer.py:256
 #: src/ashywall/ui/remote_detail_page.py:89
 msgid "Apply"
 msgstr "適用"
 
-#: src/ashywall/ui/detail_page.py:129 src/ashywall/ui/remote_detail_page.py:390
+#: src/ashywall/ui/detail_page.py:85 src/ashywall/ui/window.py:887
+msgid "Move to Trash"
+msgstr "ゴミ箱に移動"
+
+#: src/ashywall/ui/detail_page.py:141 src/ashywall/ui/remote_detail_page.py:390
 msgid "Details"
 msgstr "詳細"
 
-#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
 msgid "Dimensions"
 msgstr "画像サイズ"
 
-#: src/ashywall/ui/detail_page.py:132 src/ashywall/ui/remote_detail_page.py:400
+#: src/ashywall/ui/detail_page.py:144 src/ashywall/ui/remote_detail_page.py:400
 #, python-brace-format
 msgid "{size} px"
 msgstr "{size} px"
 
-#: src/ashywall/ui/detail_page.py:135 src/ashywall/ui/remote_detail_page.py:403
+#: src/ashywall/ui/detail_page.py:147 src/ashywall/ui/remote_detail_page.py:403
 msgid "Aspect Ratio"
 msgstr "アスペクト比"
 
-#: src/ashywall/ui/detail_page.py:136 src/ashywall/ui/remote_detail_page.py:406
+#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:406
 msgid "File Size"
 msgstr "ファイルサイズ"
 
-#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/remote_detail_page.py:410
+#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/remote_detail_page.py:410
 msgid "Format"
 msgstr "形式"
 
-#: src/ashywall/ui/detail_page.py:137 src/ashywall/ui/preferences_dialog.py:169
+#: src/ashywall/ui/detail_page.py:149 src/ashywall/ui/preferences_dialog.py:169
 #: src/ashywall/ui/remote_detail_page.py:407
 #: src/ashywall/ui/remote_detail_page.py:459
 #: src/ashywall/ui/rotation_dialog.py:184
 msgid "Unknown"
 msgstr "不明"
 
-#: src/ashywall/ui/detail_page.py:140 src/ashywall/ui/remote_detail_page.py:411
+#: src/ashywall/ui/detail_page.py:152 src/ashywall/ui/remote_detail_page.py:411
 msgid "Source"
 msgstr "入手元"
 
-#: src/ashywall/ui/detail_page.py:144
+#: src/ashywall/ui/detail_page.py:156
 msgid "Location"
 msgstr "場所"
 
-#: src/ashywall/ui/detail_page.py:148 src/ashywall/ui/remote_detail_page.py:283
+#: src/ashywall/ui/detail_page.py:160 src/ashywall/ui/remote_detail_page.py:283
 msgid "Show in Folder"
 msgstr "フォルダーで表示"
 
-#: src/ashywall/ui/detail_page.py:157
+#: src/ashywall/ui/detail_page.py:169
 msgid "Dark Style Variant"
 msgstr "ダークスタイル用のバリアント"
 
-#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:301
-#: src/ashywall/ui/detail_page.py:310
+#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:313
+#: src/ashywall/ui/detail_page.py:322
 msgid "Author"
 msgstr "作者"
 
-#: src/ashywall/ui/detail_page.py:164 src/ashywall/ui/detail_page.py:166
-#: src/ashywall/ui/detail_page.py:306 src/ashywall/ui/detail_page.py:310
-#: src/ashywall/ui/detail_page.py:315
+#: src/ashywall/ui/detail_page.py:176 src/ashywall/ui/detail_page.py:178
+#: src/ashywall/ui/detail_page.py:318 src/ashywall/ui/detail_page.py:322
+#: src/ashywall/ui/detail_page.py:327
 msgid "Not provided by this source"
 msgstr "この入手元からは提供されていません"
 
-#: src/ashywall/ui/detail_page.py:166 src/ashywall/ui/detail_page.py:330
-#: src/ashywall/ui/detail_page.py:332 src/ashywall/ui/detail_page.py:336
+#: src/ashywall/ui/detail_page.py:178 src/ashywall/ui/detail_page.py:342
+#: src/ashywall/ui/detail_page.py:344 src/ashywall/ui/detail_page.py:348
 msgid "License"
 msgstr "ライセンス"
 
-#: src/ashywall/ui/detail_page.py:169
+#: src/ashywall/ui/detail_page.py:181
 msgid "License Text"
 msgstr "ライセンス本文"
 
-#: src/ashywall/ui/detail_page.py:180 src/ashywall/ui/detail_page.py:182
+#: src/ashywall/ui/detail_page.py:192 src/ashywall/ui/detail_page.py:194
 msgid "Identical Copies"
 msgstr "同一のコピー"
 
-#: src/ashywall/ui/detail_page.py:180
+#: src/ashywall/ui/detail_page.py:192
 msgid "None in the library"
 msgstr "ライブラリにはありません"
 
-#: src/ashywall/ui/detail_page.py:184
+#: src/ashywall/ui/detail_page.py:196
 #, python-brace-format
 msgid "{count} other file with the same content"
 msgid_plural "{count} other files with the same content"
 msgstr[0] "同じ内容の他のファイル {count} 個"
 
-#: src/ashywall/ui/detail_page.py:211
+#: src/ashywall/ui/detail_page.py:223
 #, python-brace-format
 msgid "System — package {name}"
 msgstr "システム — パッケージ {name}"
 
-#: src/ashywall/ui/detail_page.py:218
+#: src/ashywall/ui/detail_page.py:230
 #, python-brace-format
 msgid "{license} (declared by the package {name})"
 msgstr "{license} (パッケージ {name} による宣言)"
 
-#: src/ashywall/ui/detail_page.py:235
+#: src/ashywall/ui/detail_page.py:247
 msgid "Open License Text"
 msgstr "ライセンス本文を開く"
 
-#: src/ashywall/ui/detail_page.py:305
+#: src/ashywall/ui/detail_page.py:317
 msgid "Uploaded By"
 msgstr "アップロード者"
 
-#: src/ashywall/ui/detail_page.py:312 src/ashywall/ui/detail_page.py:315
+#: src/ashywall/ui/detail_page.py:324 src/ashywall/ui/detail_page.py:327
 msgid "Original Source"
 msgstr "元の出典"
 
-#: src/ashywall/ui/detail_page.py:320
+#: src/ashywall/ui/detail_page.py:332
 #, python-brace-format
 msgid "Page on {provider}"
 msgstr "{provider} のページ"
 
-#: src/ashywall/ui/detail_page.py:326
+#: src/ashywall/ui/detail_page.py:338
 #, python-brace-format
 msgid "{license} (declared in the package's PKGBUILD)"
 msgstr "{license} (パッケージの PKGBUILD で宣言)"
 
-#: src/ashywall/ui/detail_page.py:338
+#: src/ashywall/ui/detail_page.py:350
 #, python-brace-format
 msgid "Not provided by {provider}. Images remain the property of their owners."
 msgstr ""
@@ -290,19 +294,19 @@ msgstr ""
 "{width} × {height} のディスプレイでのシミュレーションです。パネル、ドック、拡"
 "張機能は表示されません。"
 
-#: src/ashywall/ui/duplicates_dialog.py:35
+#: src/ashywall/ui/duplicates_dialog.py:29
 msgid "Remove Duplicates"
 msgstr "重複を削除"
 
-#: src/ashywall/ui/duplicates_dialog.py:49
+#: src/ashywall/ui/duplicates_dialog.py:43
 msgid "No Duplicates"
 msgstr "重複はありません"
 
-#: src/ashywall/ui/duplicates_dialog.py:51
+#: src/ashywall/ui/duplicates_dialog.py:45
 msgid "There are no copies to remove from your folders and downloads."
 msgstr "フォルダーとダウンロードに削除できるコピーはありません。"
 
-#: src/ashywall/ui/duplicates_dialog.py:69
+#: src/ashywall/ui/duplicates_dialog.py:63
 msgid ""
 "These files have exactly the same content as another one, which stays. "
 "Favorites, collections and credits follow it."
@@ -310,23 +314,24 @@ msgstr ""
 "これらのファイルは、残される別のファイルとまったく同じ内容です。お気に入り、"
 "コレクション、クレジットはそのファイルに引き継がれます。"
 
-#: src/ashywall/ui/duplicates_dialog.py:79
+#: src/ashywall/ui/duplicates_dialog.py:73
 #, python-brace-format
 msgid "Stays: {path}"
 msgstr "残すファイル: {path}"
 
-#: src/ashywall/ui/duplicates_dialog.py:98
+#: src/ashywall/ui/duplicates_dialog.py:92 src/ashywall/ui/gallery_page.py:437
+#: src/ashywall/ui/window.py:877
 #, python-brace-format
 msgid "Move {count} File to Trash ({size})"
 msgid_plural "Move {count} Files to Trash ({size})"
 msgstr[0] "{count} 個のファイルをゴミ箱に移動 ({size})"
 
-#: src/ashywall/ui/entry_navigator.py:87
+#: src/ashywall/ui/entry_navigator.py:86
 msgid "Previous Wallpaper"
 msgstr "前の壁紙"
 
-#: src/ashywall/ui/entry_navigator.py:87 src/ashywall/ui/rotation_dialog.py:101
-#: src/ashywall/ui/window.py:207
+#: src/ashywall/ui/entry_navigator.py:86 src/ashywall/ui/rotation_dialog.py:101
+#: src/ashywall/ui/window.py:216
 msgid "Next Wallpaper"
 msgstr "次の壁紙"
 
@@ -365,126 +370,134 @@ msgstr ""
 msgid "The server answered with an error ({status})."
 msgstr "サーバーがエラーを返しました ({status})。"
 
-#: src/ashywall/ui/gallery_page.py:61
+#: src/ashywall/ui/gallery_page.py:62
 msgid "Top this month"
 msgstr "今月の人気"
 
-#: src/ashywall/ui/gallery_page.py:62
+#: src/ashywall/ui/gallery_page.py:63
 msgid "Latest"
 msgstr "最新"
 
-#: src/ashywall/ui/gallery_page.py:63
+#: src/ashywall/ui/gallery_page.py:64
 msgid "Most viewed"
 msgstr "閲覧数の多い順"
 
-#: src/ashywall/ui/gallery_page.py:64
+#: src/ashywall/ui/gallery_page.py:65
 msgid "Most favorited"
 msgstr "お気に入り数の多い順"
 
-#: src/ashywall/ui/gallery_page.py:65
+#: src/ashywall/ui/gallery_page.py:66
 msgid "Random"
 msgstr "ランダム"
 
-#: src/ashywall/ui/gallery_page.py:66
+#: src/ashywall/ui/gallery_page.py:67
 msgid "Relevance"
 msgstr "関連度"
 
-#: src/ashywall/ui/gallery_page.py:71
+#: src/ashywall/ui/gallery_page.py:72
 msgid "Name"
 msgstr "名前"
 
-#: src/ashywall/ui/gallery_page.py:71
+#: src/ashywall/ui/gallery_page.py:72
 msgid "Recently modified"
 msgstr "更新日時の新しい順"
 
-#: src/ashywall/ui/gallery_page.py:71
+#: src/ashywall/ui/gallery_page.py:72
 msgid "Largest first"
 msgstr "サイズの大きい順"
 
-#: src/ashywall/ui/gallery_page.py:87 src/ashywall/ui/gallery_page.py:99
-#: src/ashywall/ui/gallery_page.py:191 src/ashywall/ui/rotation_dialog.py:108
-#: src/ashywall/ui/window.py:168 src/ashywall/ui/window.py:341
+#: src/ashywall/ui/gallery_page.py:90 src/ashywall/ui/gallery_page.py:107
+#: src/ashywall/ui/gallery_page.py:225 src/ashywall/ui/rotation_dialog.py:108
+#: src/ashywall/ui/window.py:177 src/ashywall/ui/window.py:350
 msgid "Wallpapers"
 msgstr "壁紙"
 
-#: src/ashywall/ui/gallery_page.py:103
+#: src/ashywall/ui/gallery_page.py:111
 msgid "Search"
 msgstr "検索"
 
-#: src/ashywall/ui/gallery_page.py:107
+#: src/ashywall/ui/gallery_page.py:115
 msgid "Filters and sorting"
 msgstr "フィルターと並べ替え"
 
-#: src/ashywall/ui/gallery_page.py:112 src/ashywall/ui/preferences_dialog.py:55
+#: src/ashywall/ui/gallery_page.py:120 src/ashywall/ui/preferences_dialog.py:55
 #: src/ashywall/ui/window_states.py:116
 msgid "Add Folder"
 msgstr "フォルダーを追加"
 
-#: src/ashywall/ui/gallery_page.py:117
+#: src/ashywall/ui/gallery_page.py:125
 msgid "Rename Collection…"
 msgstr "コレクションの名前を変更…"
 
-#: src/ashywall/ui/gallery_page.py:118
+#: src/ashywall/ui/gallery_page.py:126
 msgid "Delete Collection…"
 msgstr "コレクションを削除…"
 
-#: src/ashywall/ui/gallery_page.py:121
+#: src/ashywall/ui/gallery_page.py:129
 msgid "Collection Options"
 msgstr "コレクションのオプション"
 
-#: src/ashywall/ui/gallery_page.py:131 src/ashywall/ui/gallery_page.py:420
+#: src/ashywall/ui/gallery_page.py:139
+msgid "Select Wallpapers"
+msgstr "壁紙を選択"
+
+#: src/ashywall/ui/gallery_page.py:148 src/ashywall/ui/gallery_page.py:518
 msgid "Search by name or path"
 msgstr "名前またはパスで検索"
 
-#: src/ashywall/ui/gallery_page.py:233
+#: src/ashywall/ui/gallery_page.py:249
+msgid "Select All"
+msgstr "すべて選択"
+
+#: src/ashywall/ui/gallery_page.py:280
 msgid "Any orientation"
 msgstr "すべての向き"
 
-#: src/ashywall/ui/gallery_page.py:233
+#: src/ashywall/ui/gallery_page.py:280
 msgid "Landscape"
 msgstr "横向き"
 
-#: src/ashywall/ui/gallery_page.py:233
+#: src/ashywall/ui/gallery_page.py:280
 msgid "Portrait"
 msgstr "縦向き"
 
-#: src/ashywall/ui/gallery_page.py:233
+#: src/ashywall/ui/gallery_page.py:280
 msgid "Square"
 msgstr "正方形"
 
-#: src/ashywall/ui/gallery_page.py:237 src/ashywall/ui/rotation_dialog.py:39
+#: src/ashywall/ui/gallery_page.py:284 src/ashywall/ui/rotation_dialog.py:39
 msgid "Any resolution"
 msgstr "すべての解像度"
 
-#: src/ashywall/ui/gallery_page.py:238 src/ashywall/ui/rotation_dialog.py:40
+#: src/ashywall/ui/gallery_page.py:285 src/ashywall/ui/rotation_dialog.py:40
 msgid "Full HD or larger"
 msgstr "Full HD 以上"
 
-#: src/ashywall/ui/gallery_page.py:239 src/ashywall/ui/rotation_dialog.py:41
+#: src/ashywall/ui/gallery_page.py:286 src/ashywall/ui/rotation_dialog.py:41
 msgid "QHD or larger"
 msgstr "QHD 以上"
 
-#: src/ashywall/ui/gallery_page.py:240 src/ashywall/ui/rotation_dialog.py:42
+#: src/ashywall/ui/gallery_page.py:287 src/ashywall/ui/rotation_dialog.py:42
 msgid "4K or larger"
 msgstr "4K 以上"
 
-#: src/ashywall/ui/gallery_page.py:241 src/ashywall/ui/rotation_dialog.py:43
+#: src/ashywall/ui/gallery_page.py:288 src/ashywall/ui/rotation_dialog.py:43
 msgid "8K or larger"
 msgstr "8K 以上"
 
-#: src/ashywall/ui/gallery_page.py:254
+#: src/ashywall/ui/gallery_page.py:301
 msgid "Orientation"
 msgstr "向き"
 
-#: src/ashywall/ui/gallery_page.py:255
+#: src/ashywall/ui/gallery_page.py:302
 msgid "Resolution"
 msgstr "解像度"
 
-#: src/ashywall/ui/gallery_page.py:256
+#: src/ashywall/ui/gallery_page.py:303
 msgid "Sort by"
 msgstr "並べ替え"
 
-#: src/ashywall/ui/gallery_page.py:270
+#: src/ashywall/ui/gallery_page.py:317
 msgid ""
 "Resolution compares the long side and the short side in either orientation; "
 "4K means at least 3840 × 2160 px. Pixel size does not show whether an image "
@@ -493,73 +506,73 @@ msgstr ""
 "解像度は向きに関係なく長辺と短辺で比較します。4K は 3840 × 2160 px 以上を意味"
 "します。ピクセル数からは、画像が拡大されたものかどうかはわかりません。"
 
-#: src/ashywall/ui/gallery_page.py:281 src/ashywall/ui/window_states.py:110
+#: src/ashywall/ui/gallery_page.py:328 src/ashywall/ui/window_states.py:110
 #: src/ashywall/ui/window_states.py:173
 msgid "Clear Filters"
 msgstr "フィルターをクリア"
 
-#: src/ashywall/ui/gallery_page.py:418
+#: src/ashywall/ui/gallery_page.py:516
 #, python-brace-format
 msgid "Search {provider}"
 msgstr "{provider} を検索"
 
-#: src/ashywall/ui/image_viewer.py:136
+#: src/ashywall/ui/image_viewer.py:143
 msgid "Could not open the image"
 msgstr "画像を開けませんでした"
 
-#: src/ashywall/ui/image_viewer.py:202
+#: src/ashywall/ui/image_viewer.py:209
 msgid "As Wallpaper"
 msgstr "壁紙表示"
 
-#: src/ashywall/ui/image_viewer.py:203
+#: src/ashywall/ui/image_viewer.py:210
 msgid "Fill the screen, as the desktop shows it (W)"
 msgstr "デスクトップと同じように画面全体に表示 (W)"
 
-#: src/ashywall/ui/image_viewer.py:207
+#: src/ashywall/ui/image_viewer.py:214
 msgid "Whole Image"
 msgstr "画像全体"
 
-#: src/ashywall/ui/image_viewer.py:208
+#: src/ashywall/ui/image_viewer.py:215
 msgid "Fit the whole image on the screen (F)"
 msgstr "画像全体を画面に収める (F)"
 
-#: src/ashywall/ui/image_viewer.py:212
+#: src/ashywall/ui/image_viewer.py:219
 msgid "Actual Size"
 msgstr "実際のサイズ"
 
-#: src/ashywall/ui/image_viewer.py:213
+#: src/ashywall/ui/image_viewer.py:220
 msgid "One image pixel per screen pixel (1)"
 msgstr "画像の 1 ピクセルを画面の 1 ピクセルで表示 (1)"
 
-#: src/ashywall/ui/image_viewer.py:233
+#: src/ashywall/ui/image_viewer.py:240
 msgid "Close (Esc)"
 msgstr "閉じる (Esc)"
 
-#: src/ashywall/ui/image_viewer.py:308
+#: src/ashywall/ui/image_viewer.py:315
 #, python-brace-format
 msgid "Full-screen view of {title}"
 msgstr "{title} の全画面表示"
 
-#: src/ashywall/ui/image_viewer.py:311 src/ashywall/ui/image_viewer.py:529
+#: src/ashywall/ui/image_viewer.py:318 src/ashywall/ui/image_viewer.py:555
 #, python-brace-format
 msgid "{width} × {height} px"
 msgstr "{width} × {height} px"
 
-#: src/ashywall/ui/image_viewer.py:535
+#: src/ashywall/ui/image_viewer.py:561
 msgid "reduced preview"
 msgstr "縮小プレビュー"
 
-#: src/ashywall/ui/image_viewer.py:538
+#: src/ashywall/ui/image_viewer.py:564
 #, python-brace-format
 msgid "shown reduced to {width} × {height} to save memory"
 msgstr "メモリ節約のため {width} × {height} に縮小して表示"
 
-#: src/ashywall/ui/image_viewer.py:543
+#: src/ashywall/ui/image_viewer.py:569
 #, python-brace-format
 msgid "{zoom}% of actual size"
 msgstr "実際のサイズの {zoom}%"
 
-#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:210
+#: src/ashywall/ui/preferences_dialog.py:28 src/ashywall/ui/window.py:219
 msgid "Preferences"
 msgstr "設定"
 
@@ -597,7 +610,7 @@ msgstr ""
 "除しても、中のファイルが削除されることはありません。"
 
 #: src/ashywall/ui/preferences_dialog.py:67 src/ashywall/ui/reading_page.py:123
-#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:335
+#: src/ashywall/ui/reading_page.py:139 src/ashywall/ui/window.py:344
 #: src/ashywall/ui/window_states.py:83
 msgid "Reading"
 msgstr "読み物"
@@ -1146,226 +1159,240 @@ msgstr "該当する壁紙がありません: 使用する壁紙か解像度を�
 msgid "Online, not downloaded"
 msgstr "オンライン、未ダウンロード"
 
-#: src/ashywall/ui/wallpaper_card.py:123
+#: src/ashywall/ui/wallpaper_card.py:131
 msgid "Favorite"
 msgstr "お気に入り"
 
-#: src/ashywall/ui/wallpaper_card.py:159
+#: src/ashywall/ui/wallpaper_card.py:184
 msgid "Could not load image"
 msgstr "画像を読み込めませんでした"
 
-#: src/ashywall/ui/window.py:201
+#: src/ashywall/ui/window.py:210
 msgid "Refresh Library"
 msgstr "ライブラリを更新"
 
-#: src/ashywall/ui/window.py:202
+#: src/ashywall/ui/window.py:211
 msgid "Remove Duplicates…"
 msgstr "重複を削除…"
 
-#: src/ashywall/ui/window.py:203
+#: src/ashywall/ui/window.py:212
 msgid "Restore Previous Wallpaper"
 msgstr "前の壁紙に戻す"
 
-#: src/ashywall/ui/window.py:206
+#: src/ashywall/ui/window.py:215
 msgid "Automatic Change…"
 msgstr "自動切り替え…"
 
-#: src/ashywall/ui/window.py:211
+#: src/ashywall/ui/window.py:220
 msgid "About AshyWall"
 msgstr "AshyWall について"
 
-#: src/ashywall/ui/window.py:219
+#: src/ashywall/ui/window.py:228
 msgid "Main Menu"
 msgstr "メインメニュー"
 
-#: src/ashywall/ui/window.py:370
+#: src/ashywall/ui/window.py:379
 #, python-brace-format
 msgid "Loading {provider}…"
 msgstr "{provider} を読み込み中…"
 
-#: src/ashywall/ui/window.py:418
+#: src/ashywall/ui/window.py:427
 #, python-brace-format
 msgid "The library could not be read: {error}"
 msgstr "ライブラリを読み込めませんでした: {error}"
 
-#: src/ashywall/ui/window.py:594
+#: src/ashywall/ui/window.py:604
 msgid "New Collection"
 msgstr "新しいコレクション"
 
-#: src/ashywall/ui/window.py:594
+#: src/ashywall/ui/window.py:604
 msgid "Create"
 msgstr "作成"
 
-#: src/ashywall/ui/window.py:610
+#: src/ashywall/ui/window.py:620
 msgid "Rename Collection"
 msgstr "コレクションの名前を変更"
 
-#: src/ashywall/ui/window.py:610
+#: src/ashywall/ui/window.py:620
 msgid "Rename"
 msgstr "名前を変更"
 
-#: src/ashywall/ui/window.py:618
+#: src/ashywall/ui/window.py:628
 msgid "Delete Collection?"
 msgstr "コレクションを削除しますか?"
 
-#: src/ashywall/ui/window.py:620
+#: src/ashywall/ui/window.py:630
 #, python-brace-format
 msgid ""
 "“{name}” will be deleted. Its wallpapers stay in your library and on disk."
 msgstr ""
 "“{name}” は削除されます。含まれている壁紙はライブラリとディスクに残ります。"
 
-#: src/ashywall/ui/window.py:624
+#: src/ashywall/ui/window.py:634
 msgid "Delete"
 msgstr "削除"
 
-#: src/ashywall/ui/window.py:632
+#: src/ashywall/ui/window.py:642
 #, python-brace-format
 msgid "Collection “{name}” deleted"
 msgstr "コレクション “{name}” を削除しました"
 
-#: src/ashywall/ui/window.py:712
+#: src/ashywall/ui/window.py:723
 #, python-brace-format
 msgid "Download complete: {title}"
 msgstr "ダウンロード完了: {title}"
 
-#: src/ashywall/ui/window.py:716
+#: src/ashywall/ui/window.py:727
 #, python-brace-format
 msgid "Download failed: {reason}"
 msgstr "ダウンロードに失敗しました: {reason}"
 
-#: src/ashywall/ui/window.py:735
+#: src/ashywall/ui/window.py:746
 msgid "Downloading the original before applying…"
 msgstr "適用する前にオリジナルをダウンロード中…"
 
-#: src/ashywall/ui/window.py:744
+#: src/ashywall/ui/window.py:755
 msgid "Applying wallpapers is not available"
 msgstr "壁紙の適用は利用できません"
 
-#: src/ashywall/ui/window.py:752
+#: src/ashywall/ui/window.py:763
 #, python-brace-format
 msgid "Could not apply the wallpaper: {error}"
 msgstr "壁紙を適用できませんでした: {error}"
 
-#: src/ashywall/ui/window.py:758
+#: src/ashywall/ui/window.py:769
 msgid "Wallpaper applied"
 msgstr "壁紙を適用しました"
 
-#: src/ashywall/ui/window.py:759
+#: src/ashywall/ui/window.py:770
 msgid "Wallpaper applied to the light style"
 msgstr "ライトスタイルに壁紙を適用しました"
 
-#: src/ashywall/ui/window.py:760
+#: src/ashywall/ui/window.py:771
 msgid "Wallpaper applied to the dark style"
 msgstr "ダークスタイルに壁紙を適用しました"
 
-#: src/ashywall/ui/window.py:765
+#: src/ashywall/ui/window.py:776
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/ashywall/ui/window.py:781
+#: src/ashywall/ui/window.py:792
 #, python-brace-format
 msgid "Could not restore the previous wallpaper: {error}"
 msgstr "前の壁紙に戻せませんでした: {error}"
 
-#: src/ashywall/ui/window.py:789
+#: src/ashywall/ui/window.py:800
 msgid "Previous wallpaper restored"
 msgstr "前の壁紙に戻しました"
 
-#: src/ashywall/ui/window.py:805
+#: src/ashywall/ui/window.py:814
 #, python-brace-format
 msgid "Duplicates could not be removed: {error}"
 msgstr "重複を削除できませんでした: {error}"
 
-#: src/ashywall/ui/window.py:816
+#: src/ashywall/ui/window.py:860
+msgid "The current wallpaper cannot be moved to the trash"
+msgstr "現在の壁紙はゴミ箱に移動できません"
+
+#: src/ashywall/ui/window.py:869
+#, python-brace-format
+msgid "{count} of these files is in your folders."
+msgid_plural "{count} of these files are in your folders."
+msgstr[0] "このうち {count} 個のファイルはマイフォルダーにあります。"
+
+#: src/ashywall/ui/window.py:874
+msgid "You can restore files from the trash."
+msgstr "ファイルはゴミ箱から元に戻せます。"
+
+#: src/ashywall/ui/window.py:919
 #, python-brace-format
 msgid "{count} file moved to the trash ({size})"
 msgid_plural "{count} files moved to the trash ({size})"
 msgstr[0] "{count} 個のファイルをゴミ箱に移動しました ({size})"
 
-#: src/ashywall/ui/window.py:824
+#: src/ashywall/ui/window.py:927
 #, python-brace-format
 msgid "{count} file could not be moved to the trash"
 msgid_plural "{count} files could not be moved to the trash"
 msgstr[0] "{count} 個のファイルをゴミ箱に移動できませんでした"
 
-#: src/ashywall/ui/window.py:835
+#: src/ashywall/ui/window.py:938
 msgid "Add Folder to Library"
 msgstr "ライブラリにフォルダーを追加"
 
-#: src/ashywall/ui/window.py:846
+#: src/ashywall/ui/window.py:949
 msgid "Only local folders can be added"
 msgstr "追加できるのはローカルフォルダーのみです"
 
-#: src/ashywall/ui/window.py:853
+#: src/ashywall/ui/window.py:956
 #, python-brace-format
 msgid "Adding “{name}”…"
 msgstr "“{name}” を追加中…"
 
-#: src/ashywall/ui/window.py:858
+#: src/ashywall/ui/window.py:961
 #, python-brace-format
 msgid "“{name}” removed from the library"
 msgstr "“{name}” をライブラリから削除しました"
 
-#: src/ashywall/ui/window.py:897
+#: src/ashywall/ui/window.py:1000
 msgid "Looking for wallpapers…"
 msgstr "壁紙を探しています…"
 
-#: src/ashywall/ui/window.py:898
+#: src/ashywall/ui/window.py:1001
 #, python-brace-format
 msgid "Checking {processed} of {total} images…"
 msgstr "{total} 枚中 {processed} 枚の画像を確認中…"
 
-#: src/ashywall/ui/window.py:914
+#: src/ashywall/ui/window.py:1017
 #, python-brace-format
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} 個のファイルを読み込めませんでした"
 
-#: src/ashywall/ui/window.py:921
+#: src/ashywall/ui/window.py:1024
 #, python-brace-format
 msgid "Folder not found: {path}"
 msgstr "フォルダーが見つかりません: {path}"
 
-#: src/ashywall/ui/window.py:950
+#: src/ashywall/ui/window.py:1054
 #, python-brace-format
 msgid "The library could not be updated: {error}"
 msgstr "ライブラリを更新できませんでした: {error}"
 
-#: src/ashywall/ui/window.py:990
+#: src/ashywall/ui/window.py:1094
 msgid "Automatic change stopped: no wallpapers match its settings"
 msgstr "自動切り替えを停止しました: 設定に該当する壁紙がありません"
 
-#: src/ashywall/ui/window.py:996
+#: src/ashywall/ui/window.py:1100
 #, python-brace-format
 msgid "Automatic change could not be updated: {error}"
 msgstr "自動切り替えを更新できませんでした: {error}"
 
-#: src/ashywall/ui/window.py:1029
+#: src/ashywall/ui/window.py:1133
 #, python-brace-format
 msgid "Automatic change could not start: {error}"
 msgstr "自動切り替えを開始できませんでした: {error}"
 
-#: src/ashywall/ui/window.py:1041
+#: src/ashywall/ui/window.py:1145
 #, python-brace-format
 msgid "Could not keep the current wallpaper: {error}"
 msgstr "現在の壁紙を維持できませんでした: {error}"
 
-#: src/ashywall/ui/window.py:1046
+#: src/ashywall/ui/window.py:1150
 msgid "Automatic change turned off"
 msgstr "自動切り替えをオフにしました"
 
-#: src/ashywall/ui/window.py:1047
+#: src/ashywall/ui/window.py:1151
 #, python-brace-format
 msgid "Automatic change turned off; “{name}” stays as the wallpaper"
 msgstr "自動切り替えをオフにしました。“{name}” が壁紙のままになります"
 
-#: src/ashywall/ui/window.py:1055
+#: src/ashywall/ui/window.py:1159
 #, python-brace-format
 msgid "Could not change the wallpaper: {error}"
 msgstr "壁紙を切り替えられませんでした: {error}"
 
-#: src/ashywall/ui/window.py:1058
+#: src/ashywall/ui/window.py:1162
 #, python-brace-format
 msgid "Now showing {name}"
 msgstr "表示中: {name}"

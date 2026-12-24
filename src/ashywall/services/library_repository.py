@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import time
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -101,7 +102,7 @@ _SECTION_KINDS: dict[Section, tuple[str, ...]] = {
     Section.ALL: ("system", "folder", "downloads"),
     Section.SYSTEM: ("system",),
     Section.FOLDERS: ("folder",),
-    Section.DOWNLOADS: ("downloads",),
+    Section.DOWNLOADS: ("folder", "downloads"),
     Section.FAVORITES: ("system", "folder", "downloads"),
     Section.COLLECTION: ("system", "folder", "downloads"),
 }
@@ -109,6 +110,15 @@ _SECTION_KINDS: dict[Section, tuple[str, ...]] = {
 COLLECTION_NAME_LIMIT = 80
 # Below SQLite's limit on bound parameters.
 _ID_BATCH = 500
+
+# A download stays one when its file is in a personal folder: Remove Duplicates
+# keeps that copy, and the record of the download follows it. Compared by path
+# because a file listed by two sources is shown from either row.
+_DOWNLOADED_SQL = (
+    "(s.kind = 'downloads' OR w.path IN (SELECT path FROM downloads) OR EXISTS ("
+    "SELECT 1 FROM wallpapers w3 JOIN sources s3 ON s3.id = w3.source_id "
+    "WHERE w3.path = w.path AND s3.kind = 'downloads'))"
+)
 
 _ORIENTATION_SQL: dict[Orientation, str] = {
     Orientation.LANDSCAPE: f"w.width > w.height * {SQUARE_TOLERANCE}",
@@ -168,6 +178,8 @@ def _where_clause(query: LibraryQuery) -> tuple[str, list[object]]:
         params += [query.min_tier.long_side, query.min_tier.short_side]
     if query.skip_portrait:
         clauses.append(f"NOT ({_ORIENTATION_SQL[Orientation.PORTRAIT]})")
+    if query.section is Section.DOWNLOADS:
+        clauses.append(_DOWNLOADED_SQL)
     if query.section is Section.FAVORITES:
         clauses.append("f.item_key IS NOT NULL")
     if query.section is Section.COLLECTION:
@@ -328,18 +340,23 @@ class LibraryRepository:
         counts[Section.ALL] = self._conn.execute(
             "SELECT COUNT(DISTINCT path) FROM wallpapers WHERE status = 'ok'"
         ).fetchone()[0]
-        # A path is unique within the system and downloads sources, and personal
-        # folders never overlap (add_folder refuses it), so rows count per kind.
+        # A path is unique within the system source, and personal folders never
+        # overlap (add_folder refuses it), so rows count per kind.
         kinds = {
             SourceKind.SYSTEM.value: Section.SYSTEM,
             SourceKind.FOLDER.value: Section.FOLDERS,
-            SourceKind.DOWNLOADS.value: Section.DOWNLOADS,
         }
         for kind, count in self._conn.execute(
             "SELECT s.kind, COUNT(*) FROM wallpapers w CROSS JOIN sources s "
             "ON s.id = w.source_id WHERE +w.status = 'ok' GROUP BY s.kind"
         ):
-            counts[kinds[kind]] = count
+            if kind in kinds:
+                counts[kinds[kind]] = count
+        counts[Section.DOWNLOADS] = self._conn.execute(
+            "SELECT COUNT(DISTINCT w.path) FROM wallpapers w "
+            "CROSS JOIN sources s ON s.id = w.source_id WHERE +w.status = 'ok' "
+            f"AND s.kind IN ('folder', 'downloads') AND {_DOWNLOADED_SQL}"
+        ).fetchone()[0]
         counts[Section.FAVORITES] = self._conn.execute(
             "SELECT (SELECT COUNT(DISTINCT w.path) FROM wallpapers w JOIN favorites f "
             "ON f.origin = ? AND f.item_key = w.path WHERE w.status = 'ok') "
@@ -426,6 +443,29 @@ class LibraryRepository:
                 "SET previous_state = REPLACE(previous_state, ?, ?)",
                 (json.dumps(old.as_uri()), json.dumps(new.as_uri())),
             )
+
+    def forget_file(self, path: Path) -> None:
+        """Drop a file that is gone; what the user said about it is kept."""
+        with transaction(self._conn):
+            self._conn.execute("DELETE FROM wallpapers WHERE path = ?", (str(path),))
+            # "Restore Previous Wallpaper" must not bring back a missing file.
+            self._conn.execute(
+                "DELETE FROM desktop_history WHERE instr(previous_state, ?) > 0",
+                (json.dumps(path.as_uri()),),
+            )
+
+    def total_size(self, ids: Iterable[int]) -> int:
+        """Bytes taken by the files of the wallpapers ``ids``."""
+        wanted, total = list(ids), 0
+        for start in range(0, len(wanted), _ID_BATCH):
+            batch = wanted[start : start + _ID_BATCH]
+            placeholders = ", ".join("?" for _ in batch)
+            total += self._conn.execute(
+                "SELECT COALESCE(SUM(file_size), 0) FROM wallpapers "
+                f"WHERE id IN ({placeholders})",
+                batch,
+            ).fetchone()[0]
+        return total
 
     def mark_invalid(self, wallpaper_id: int, error: str) -> None:
         with transaction(self._conn):

@@ -16,6 +16,7 @@ from pathlib import Path
 from .database import connect
 from .hashing import HashCancelled, content_sha256
 from .library_repository import LibraryRepository
+from .trash import RemovalSummary
 
 log = logging.getLogger(__name__)
 
@@ -27,14 +28,6 @@ class DuplicateCopy:
     path: Path
     kept: Path
     file_size: int
-
-
-@dataclass(frozen=True, slots=True)
-class RemovalSummary:
-    removed: int = 0
-    freed: int = 0
-    # Changed, missing or refused by the trash; these files were left alone.
-    failed: tuple[Path, ...] = ()
 
 
 def find_duplicates(

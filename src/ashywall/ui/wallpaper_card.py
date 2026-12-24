@@ -72,9 +72,17 @@ class WallpaperCard(Gtk.Box):
         )
         self._availability.add_css_class("card-badge")
 
+        self._check = Gtk.Image(
+            icon_name="object-select-symbolic",
+            visible=False,
+            halign=Gtk.Align.START,
+            valign=Gtk.Align.START,
+        )
+        self._check.add_css_class("card-check")
+
         frame = Gtk.Overlay(child=self._picture, overflow=Gtk.Overflow.HIDDEN)
         frame.add_css_class("thumbnail-frame")
-        for overlay in (self._broken, self._star, self._availability):
+        for overlay in (self._broken, self._star, self._availability, self._check):
             frame.add_overlay(overlay)
 
         self._title = Gtk.Label(
@@ -131,6 +139,23 @@ class WallpaperCard(Gtk.Box):
                 lambda loaded, expected=entry: self._show_texture(expected, loaded),
                 lambda error, expected=entry: self._show_broken(expected, error),
             )
+
+    @property
+    def entry(self) -> GalleryEntry | None:
+        return self._entry
+
+    def show_selection(self, selecting: bool, selected: bool) -> None:
+        """``selecting``: a check mark is offered; ``selected``: it is set."""
+        self._check.set_visible(selecting and self._entry is not None)
+        for widget in (self, self._check):
+            if selected:
+                widget.add_css_class("selected")
+            else:
+                widget.remove_css_class("selected")
+        if selecting:
+            self.update_state([Gtk.AccessibleState.SELECTED], [selected])
+        else:
+            self.reset_state(Gtk.AccessibleState.SELECTED)
 
     def _show_empty(self) -> None:
         for widget in (self._star, self._availability, self._broken):

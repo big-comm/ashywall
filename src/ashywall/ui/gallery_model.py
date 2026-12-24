@@ -102,6 +102,10 @@ class GalleryModel(GObject.Object, Gio.ListModel):
             self._online[position - len(self._ids)] = WallpaperItem(entry)
             self.items_changed(position, 1, 1)
 
+    @property
+    def local_ids(self) -> tuple[int, ...]:
+        return tuple(self._ids)
+
     def entry_at(self, position: int) -> GalleryEntry | None:
         item = self.do_get_item(position)
         return item.entry if item is not None else None

@@ -27,6 +27,10 @@ current limitations. For a visual overview and installation, see the
   buttons, in the details and in full screen, following the order of the
   gallery. In full screen, Enter applies the picture on screen, with undo,
   and closing returns to the details of the last one seen.
+- **Move to Trash** removes downloaded wallpapers: one from its details page,
+  or several in Downloads with the selection button. It asks first, says how
+  many of the files are in personal folders, and skips the current wallpaper.
+  Favorites, collections and credits come back if the file is restored.
 - **Remove Duplicates** lists byte-identical files in personal folders and
   downloads and moves the selected ones to the trash. One copy always stays,
   favorites, collections and credits follow it, and system files and the

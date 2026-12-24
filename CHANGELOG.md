@@ -7,6 +7,11 @@
 - Remove Duplicates, in the main menu, moves identical copies in personal
   folders and downloads to the trash and keeps favorites, collections and
   credits.
+- Downloaded wallpapers can be moved to the trash, one from its details or
+  several with the selection button in Downloads. The current wallpaper is
+  never removed, and a restored file gets its favorite and credits back.
+- Downloads lists every downloaded wallpaper again, including those whose
+  only copy is in a personal folder after Remove Duplicates.
 - Memory used by full-screen pictures goes back to the system when the
   viewer closes. Going back to the previous picture no longer decodes it
   again, and a decode finishing after the viewer closed stops there.

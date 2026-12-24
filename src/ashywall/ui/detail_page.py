@@ -48,6 +48,7 @@ class DetailPage(BrowsablePage):
     __gsignals__ = {
         "apply-requested": (GObject.SignalFlags.RUN_FIRST, None, (object, str)),
         "favorite-toggled": (GObject.SignalFlags.RUN_FIRST, None, (object, bool)),
+        "trash-requested": (GObject.SignalFlags.RUN_FIRST, None, (object,)),
     }
 
     def __init__(
@@ -76,6 +77,17 @@ class DetailPage(BrowsablePage):
         header.pack_end(apply_button(_("Apply"), apply_unavailable_reason))
         header.pack_end(favorite)
         header.pack_end(collection_picker)
+        downloaded = (
+            wallpaper.source_kind is SourceKind.DOWNLOADS or provenance is not None
+        )
+        if downloaded and wallpaper.source_kind is not SourceKind.SYSTEM:
+            trash = Gtk.Button(
+                icon_name="user-trash-symbolic", tooltip_text=_("Move to Trash")
+            )
+            trash.connect(
+                "clicked", lambda _b: self.emit("trash-requested", self.wallpaper)
+            )
+            header.pack_end(trash)
 
         self._preview = PreviewPanel(
             wallpaper.title,

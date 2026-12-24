@@ -3,19 +3,13 @@
 import threading
 from pathlib import Path
 
-from gi.repository import Adw, Gio, GLib, GObject, Gtk
+from gi.repository import Adw, GLib, GObject, Gtk
 
 from ..i18n import _, ngettext
 from ..paths import display_path
-from ..services.duplicates import DuplicateCopy, RemovalSummary, remove_copies
+from ..services.duplicates import DuplicateCopy, remove_copies
+from ..services.trash import RemovalSummary, move_to_trash
 from .background_tasks import BackgroundRunner
-
-
-def move_to_trash(path: Path) -> None:
-    try:
-        Gio.File.new_for_path(str(path)).trash(None)
-    except GLib.Error as error:
-        raise OSError(error.message) from error
 
 
 class DuplicatesDialog(Adw.Dialog):
